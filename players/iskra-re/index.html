@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИКЗ «Искра» · Видеопрезентация и инструкция (v2)</title>
+<style>
+:root{
+  --bg:#060b14; --panel:#0c1524; --panel-2:#111f35; --line:#1f3350;
+  --text:#eaf2fc; --muted:#8fa6c4; --accent:#5b9dff; --current:#38d6ff;
+  --radius:16px; --shadow:0 24px 60px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 600px at 72% -10%, rgba(56,214,255,.10), transparent 60%),
+    radial-gradient(900px 500px at 0% 100%, rgba(91,157,255,.08), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+[hidden]{display:none!important}
+.app{max-width:1540px;margin:0 auto;padding:22px clamp(14px,2.5vw,38px) 32px}
+.topbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.brand-mark{width:10px;height:10px;border-radius:50%;background:var(--current);box-shadow:0 0 0 4px rgba(56,214,255,.16),0 0 18px rgba(56,214,255,.8)}
+.topbar h1{font-size:clamp(18px,2vw,25px);font-weight:700;margin:0;flex:1 1 420px;line-height:1.25}
+.meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.meta span{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(16,29,49,.65);white-space:nowrap}
+
+.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
+.sidebar{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px;max-height:calc(100vh - 120px);overflow:auto;position:sticky;top:16px;
+}
+.sidebar-head{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 12px;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.chapter{margin-bottom:8px}
+.chapter-head{
+  width:100%;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;
+  padding:9px 10px;background:none;border:0;color:var(--text);text-align:left;cursor:pointer;border-radius:10px;font:inherit;
+}
+.chapter-head:hover{background:rgba(91,157,255,.09)}
+.chapter.active .chapter-head{background:rgba(56,214,255,.09)}
+.chapter.active .chapter-name{color:#fff}
+.chapter-name{font-size:13px;font-weight:650;line-height:1.35}
+.chapter-time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chapter-cues{display:none;flex-direction:column;gap:2px;margin:4px 0 6px 6px;padding-left:8px;border-left:1px solid var(--line)}
+.chapter.active .chapter-cues,.chapter.open .chapter-cues{display:flex}
+.cue-btn{
+  display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:8px;align-items:center;
+  padding:6px 8px;border:0;background:none;color:var(--muted);text-align:left;cursor:pointer;border-radius:8px;font:inherit;font-size:12px;line-height:1.3;
+}
+.cue-btn:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.cue-btn.active{background:rgba(56,214,255,.12);color:var(--text)}
+.cue-dot{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.cue-btn.active .cue-dot{background:var(--current);box-shadow:0 0 10px var(--current)}
+.cue-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cue-dur{font-size:10.5px;color:#6f86a5;font-variant-numeric:tabular-nums}
+
+.player{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.stage{position:relative;aspect-ratio:16/9;background:#050b14;overflow:hidden;cursor:pointer}
+.scene{position:absolute;inset:0}
+.scene svg{display:block;width:100%;height:100%}
+.stage-badges{position:absolute;top:12px;right:14px;display:flex;gap:8px;pointer-events:none;z-index:3}
+.badge{
+  padding:5px 10px;border-radius:999px;background:rgba(6,11,20,.72);
+  border:1px solid rgba(143,165,194,.22);color:var(--muted);font-size:11px;
+  font-variant-numeric:tabular-nums;backdrop-filter:blur(8px);
+}
+.big-play{
+  position:absolute;right:18px;bottom:16px;width:54px;height:54px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.25);background:rgba(8,16,30,.66);color:#fff;
+  font-size:20px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(10px);
+  transition:opacity .2s,transform .2s;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:4;opacity:0;
+}
+.stage:hover .big-play{opacity:1}
+.player.is-playing .big-play{opacity:0;pointer-events:none}
+
+/* Субтитры внизу (вне кадра сцены) */
+.subbar{
+  padding:14px 20px 14px;border-top:1px solid var(--line);background:rgba(9,17,31,.92);
+  min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:6px;
+}
+.player:not(.show-text) .subbar{display:none}
+.sub-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.sub-tag{color:var(--current);font-weight:700;letter-spacing:.04em}
+.sub-state{font-family:Consolas,monospace;font-size:11px;padding:2px 7px;border-radius:6px;background:rgba(56,214,255,.1);color:#9be7ff;border:1px solid rgba(56,214,255,.22)}
+.sub-text{margin:0;font-size:clamp(16px,1.45vw,20px);line-height:1.45;color:#f1f6fd;font-weight:500}
+
+.controls{display:flex;align-items:center;gap:10px;padding:10px 16px 14px;border-top:1px solid rgba(31,51,80,.6)}
+.icon-btn{
+  width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel-2);color:var(--text);cursor:pointer;font-size:15px;display:grid;place-items:center;flex:0 0 auto;
+}
+.icon-btn:hover{border-color:var(--accent);color:#fff}
+.icon-btn.text-btn[aria-pressed="true"]{border-color:var(--current);color:var(--current);background:rgba(56,214,255,.14)}
+.time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:86px;text-align:center}
+.track-wrap{flex:1;display:flex;align-items:center;min-width:90px}
+.track{position:relative;width:100%;height:22px;cursor:pointer;touch-action:none;display:flex;align-items:center}
+.track::before{content:"";position:absolute;left:0;right:0;height:6px;border-radius:999px;background:#1a2a42}
+.track-fill{position:absolute;left:0;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--current),var(--accent));width:0}
+.track-thumb{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(56,214,255,.25);left:0;transform:translateX(-50%)}
+.track-ticks{position:absolute;inset:0;pointer-events:none}
+.tick{position:absolute;top:50%;width:2px;height:12px;background:rgba(143,165,194,.45);transform:translate(-50%,-50%);border-radius:1px}
+.speed{background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 10px;font:inherit;font-size:12px;cursor:pointer}
+.vol-wrap{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.vol{width:72px;accent-color:var(--current);cursor:pointer}
+.icon-btn.muted{border-color:var(--current);color:var(--current);background:rgba(56,214,255,.14)}
+.foot{margin-top:14px;color:#687f9d;font-size:12px;line-height:1.5}
+
+.player:fullscreen{width:100vw;height:100vh;display:flex;flex-direction:column;border-radius:0;background:#050b14;border:0}
+.player:fullscreen .stage{flex:1;aspect-ratio:auto;min-height:0}
+.player:fullscreen .subbar,.player:fullscreen .controls{flex:0 0 auto}
+
+/* Режим чистого кадра 16:9 для рендера MP4 (?render=1) */
+body.render-mode{background:#050b14;overflow:hidden}
+body.render-mode .app{max-width:none;padding:0;margin:0;width:100vw;height:100vh}
+body.render-mode .topbar,
+body.render-mode .sidebar,
+body.render-mode .subbar,
+body.render-mode .controls,
+body.render-mode .foot,
+body.render-mode .stage-badges,
+body.render-mode .big-play{display:none!important}
+body.render-mode .layout{display:block;width:100vw;height:100vh}
+body.render-mode .player{border:0;border-radius:0;box-shadow:none;width:100vw;height:100vh;background:#050b14}
+body.render-mode .stage{width:100vw;height:100vh;aspect-ratio:auto;cursor:default}
+
+@media(max-width:1020px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:360px;order:2}
+  .player{order:1}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark"></span><span>НПЦ Электробезопасность · Версия 2 (краткая)</span></div>
+    <h1 id="lessonTitle">Индикатор короткого замыкания «Искра»</h1>
+    <div class="meta">
+      <span id="metaDuration">0:00</span>
+      <span id="metaStats">10 глав</span>
+      <span id="metaAudio">Без звука · темп расчётный</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-head"><span>Разделы инструкции</span><span id="chapterCount"></span></div>
+      <div id="chapterList"></div>
+    </aside>
+
+    <main class="player show-text" id="player">
+      <div class="stage" id="stage">
+        <div class="scene" id="scene"></div>
+        <div class="stage-badges">
+          <span class="badge" id="chapterBadge"></span>
+          <span class="badge" id="stepBadge"></span>
+        </div>
+        <button class="big-play" id="bigPlay" type="button" aria-label="Смотреть">▶</button>
+        <audio id="audio" preload="auto" playsinline></audio>
+      </div>
+
+      <div class="subbar" id="subbar">
+        <div class="sub-meta">
+          <span class="sub-tag" id="subChapter"></span>
+          <span class="sub-state" id="subState"></span>
+          <span id="subIndex"></span>
+        </div>
+        <p class="sub-text" id="subText"></p>
+      </div>
+
+      <div class="controls">
+        <button class="icon-btn" id="playBtn" type="button" aria-label="Воспроизвести (Пробел)">▶</button>
+        <button class="icon-btn" id="prevBtn" type="button" aria-label="Предыдущая фраза ([)" title="Предыдущая фраза ([)">⏮</button>
+        <button class="icon-btn" id="nextBtn" type="button" aria-label="Следующая фраза (])" title="Следующая фраза (])">⏭</button>
+        <div class="time" id="timeLabel">0:00 / 0:00</div>
+        <div class="track-wrap">
+          <div class="track" id="track" role="slider" aria-label="Позиция" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="track-fill" id="trackFill"></div>
+            <div class="track-ticks" id="trackTicks"></div>
+            <div class="track-thumb" id="trackThumb"></div>
+          </div>
+        </div>
+        <div class="vol-wrap" id="volWrap">
+          <button class="icon-btn" id="muteBtn" type="button" aria-label="Выключить звук (M)" title="Звук (M)">🔊</button>
+          <input class="vol" id="volRange" type="range" min="0" max="1" step="0.02" value="1" aria-label="Громкость">
+        </div>
+        <select class="speed" id="speed" aria-label="Скорость">
+          <option value="0.75">0.75×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.25">1.25×</option>
+          <option value="1.5">1.5×</option>
+        </select>
+        <button class="icon-btn text-btn" id="textBtn" type="button" aria-pressed="true" title="Показать/скрыть субтитры (T)">Т</button>
+        <button class="icon-btn" id="fsBtn" type="button" aria-label="На весь экран (F)">⛶</button>
+      </div>
+    </main>
+  </div>
+
+  <footer class="foot">Управление: Пробел — пуск/пауза · ←/→ — перемотка на 3 с · [ / ] — предыдущая/следующая фраза · T — субтитры · F — весь экран · Home/End — в начало/конец. Для экспорта в MP4: <code>?render=1</code>.</footer>
+</div>
+
+<script>
+const MANIFEST = {"title": "Индикатор короткого замыкания «Искра» · Видеоинструкция (v2)", "total_duration": 354.13, "chapters": [{"index": 0, "id": "ch_01", "title": "1. Назначение и внешний вид ИКЗ «Искра»", "start": 0.0, "end": 30.44, "duration": 30.44}, {"index": 1, "id": "ch_02", "title": "2. Устройство индикатора", "start": 30.44, "end": 63.56, "duration": 33.12}, {"index": 2, "id": "ch_03", "title": "3. Ключевые характеристики", "start": 63.56, "end": 94.98, "duration": 31.42}, {"index": 3, "id": "ch_04", "title": "4. Комплект поставки", "start": 94.98, "end": 115.23, "duration": 20.25}, {"index": 4, "id": "ch_05", "title": "5. Полный самоконтроль перед монтажом", "start": 115.23, "end": 154.51, "duration": 39.28}, {"index": 5, "id": "ch_06", "title": "6. Высота установки h от нижнего провода", "start": 154.51, "end": 187.72, "duration": 33.21}, {"index": 6, "id": "ch_07", "title": "7. Монтаж на опору, запреты и контроль", "start": 187.72, "end": 227.96, "duration": 40.24}, {"index": 7, "id": "ch_08", "title": "8. Работа при КЗ и поиск участка повреждения", "start": 227.96, "end": 284.9, "duration": 56.94}, {"index": 8, "id": "ch_09", "title": "9. Световые сигналы и управление магнитом", "start": 284.9, "end": 326.11, "duration": 41.21}, {"index": 9, "id": "ch_10", "title": "10. Эксплуатация и срок службы", "start": 326.11, "end": 354.13, "duration": 28.02}], "cues": [{"index": 0, "id": "c001", "chapter_index": 0, "chapter_title": "1. Назначение и внешний вид ИКЗ «Искра»", "scene": "intro", "state": "title_photo", "subtitle": "Стационарный индикатор короткого замыкания «Искра» от НПЦ «Электробезопасность» предназначен для локализации зоны межфазного КЗ на воздушных линиях 6–10 кВ.", "voiceover": "Стационарный индикатор короткого замыкания и́скра от научно-производственного центра «Электробезопасность» предназначен для локализации зоны межфазного короткого замыкания на воздушных линиях напряжением шесть — десять киловольт.", "start": 0.0, "end": 13.83, "duration": 13.83}, {"index": 1, "id": "c002", "chapter_index": 0, "chapter_title": "1. Назначение и внешний вид ИКЗ «Искра»", "scene": "intro", "state": "pole_vs_wire", "subtitle": "В отличие от дорогих трёхблочных систем на проводах, весь прибор «Искра» размещён в одном компактном корпусе на опоре.", "voiceover": "В отличие от дорогих трёхблочных систем на проводах, весь прибор и́скра размещён в одном компактном корпусе на опоре.", "start": 13.83, "end": 21.09, "duration": 7.26}, {"index": 2, "id": "c003", "chapter_index": 0, "chapter_title": "1. Назначение и внешний вид ИКЗ «Искра»", "scene": "intro", "state": "universal_sensor", "subtitle": "Универсальный датчик магнитного поля фиксирует замыкание любых двух фаз при вертикальном, смешанном и горизонтальном расположении проводов.", "voiceover": "Универсальный датчик магнитного поля фиксирует замыкание любых двух фаз при вертикальном, смешанном и горизонтальном расположении проводов.", "start": 21.09, "end": 30.44, "duration": 9.35}, {"index": 3, "id": "c004", "chapter_index": 1, "chapter_title": "2. Устройство индикатора", "scene": "device", "state": "housing", "subtitle": "Основу конструкции индикатора составляет герметичный цилиндрический корпус.", "voiceover": "Основу конструкции индикатора составляет герметичный цилиндрический корпус.", "start": 30.44, "end": 34.65, "duration": 4.21}, {"index": 4, "id": "c005", "chapter_index": 1, "chapter_title": "2. Устройство индикатора", "scene": "device", "state": "dome_leds", "subtitle": "В нижней части под прозрачной крышкой расположены сигнальные светодиоды с круговым обзором 360°.", "voiceover": "В нижней части под прозрачной крышкой расположены сигнальные светодиоды с круговым обзором триста шестьдесят градусов.", "start": 34.65, "end": 41.88, "duration": 7.23}, {"index": 5, "id": "c006", "chapter_index": 1, "chapter_title": "2. Устройство индикатора", "scene": "device", "state": "internals", "subtitle": "Внутри корпуса размещены печатная плата, датчик магнитного поля в виде многовитковой катушки и датчик электрического поля.", "voiceover": "Внутри корпуса размещены печатная плата, датчик магнитного поля в виде многовитковой катушки и датчик электрического поля.", "start": 41.88, "end": 49.5, "duration": 7.62}, {"index": 6, "id": "c007", "chapter_index": 1, "chapter_title": "2. Устройство индикатора", "scene": "device", "state": "battery", "subtitle": "Питание прибора осуществляется от встроенной литиевой батареи и рассчитано на весь срок службы без замены.", "voiceover": "Питание прибора осуществляется от встроенной литиевой батареи и рассчитано на весь срок службы без замены.", "start": 49.5, "end": 55.88, "duration": 6.38}, {"index": 7, "id": "c008", "chapter_index": 1, "chapter_title": "2. Устройство индикатора", "scene": "device", "state": "bracket", "subtitle": "Корпус крепится на металлический кронштейн болтовым соединением и устанавливается на опору под проводами с помощью монтажной ленты.", "voiceover": "Корпус крепится на металлический кронштейн болтовым соединением и устанавливается на опору под проводами с помощью монтажной ленты.", "start": 55.88, "end": 63.56, "duration": 7.68}, {"index": 8, "id": "c009", "chapter_index": 2, "chapter_title": "3. Ключевые характеристики", "scene": "specs", "state": "threshold", "subtitle": "Пороговый ток срабатывания индикатора «Искра» — от 50 А при длительности короткого замыкания от 20 мс.", "voiceover": "Пороговый ток срабатывания индикатора и́скра — от пятидесяти ампер при длительности короткого замыкания от двадцати миллисекунд.", "start": 63.56, "end": 70.82, "duration": 7.26}, {"index": 9, "id": "c010", "chapter_index": 2, "chapter_title": "3. Ключевые характеристики", "scene": "specs", "state": "indication_360", "subtitle": "Световая индикация — импульсная с периодом повторения вспышек 10 секунд и круговым обзором 360°.", "voiceover": "Световая индикация — импульсная с периодом повторения вспышек десять секунд и круговым обзором триста шестьдесят градусов.", "start": 70.82, "end": 78.1, "duration": 7.28}, {"index": 10, "id": "c011", "chapter_index": 2, "chapter_title": "3. Ключевые характеристики", "scene": "specs", "state": "visibility_day_night", "subtitle": "Яркие вспышки уверенно распознаются на расстоянии до 150 метров днём и до 500 метров в ночное время.", "voiceover": "Яркие вспышки уверенно распознаются на расстоянии до ста пятидесяти метров днём и до пятисот метров в ночное время.", "start": 78.1, "end": 85.6, "duration": 7.5}, {"index": 11, "id": "c012", "chapter_index": 2, "chapter_title": "3. Ключевые характеристики", "scene": "specs", "state": "duration_modes", "subtitle": "На отключённой после аварии линии сигнализация работает 24 часа, а при успешном АПВ под напряжением — 6 часов.", "voiceover": "На отключённой после аварии линии сигнализация работает двадцать четыре часа, а при успешном автоматическом повторном включении под напряжением — шесть часов.", "start": 85.6, "end": 94.98, "duration": 9.38}, {"index": 12, "id": "c013", "chapter_index": 3, "chapter_title": "4. Комплект поставки", "scene": "kit", "state": "ready_kit", "subtitle": "Прибор поставляется готовым к монтажу: индикатор со встроенной батареей, металлический кронштейн и крепёж М12.", "voiceover": "Прибор поставляется готовым к монтажу: индикатор со встроенной батареей, металлический кронштейн и крепёж эм двенадцать.", "start": 94.98, "end": 102.37, "duration": 7.39}, {"index": 13, "id": "c014", "chapter_index": 3, "chapter_title": "4. Комплект поставки", "scene": "kit", "state": "magnet_nozzle", "subtitle": "Для тестирования и управления в партию индикаторов входят две насадки с постоянным магнитом.", "voiceover": "Для тестирования и управления в партию индикаторов входят две насадки с постоянным магнитом.", "start": 102.37, "end": 107.71, "duration": 5.34}, {"index": 14, "id": "c015", "chapter_index": 3, "chapter_title": "4. Комплект поставки", "scene": "kit", "state": "tape_note", "subtitle": "Важно помнить: монтажная лента шириной 20 мм в комплект не входит и обеспечивается эксплуатирующей организацией.", "voiceover": "Важно помнить: монтажная лента шириной двадцать миллиметров в комплект не входит и обеспечивается эксплуатирующей организацией.", "start": 107.71, "end": 115.23, "duration": 7.52}, {"index": 15, "id": "c016", "chapter_index": 4, "chapter_title": "5. Полный самоконтроль перед монтажом", "scene": "pretest", "state": "em_simulation", "subtitle": "Перед установкой важно убедиться в исправности прибора: внутри «Искры» моделируется электромагнитное поле, эквивалентное току КЗ.", "voiceover": "Перед установкой важно убедиться в исправности прибора: внутри «Искры» моделируется электромагнитное поле, эквивалентное току короткого замыкания.", "start": 115.23, "end": 124.02, "duration": 8.79}, {"index": 16, "id": "c017", "chapter_index": 4, "chapter_title": "5. Полный самоконтроль перед монтажом", "scene": "pretest", "state": "em_simulation", "subtitle": "Это позволяет полностью проверить не только электронику и питание, но и оба входных датчика электрического и магнитного полей.", "voiceover": "Это позволяет полностью проверить не только электронику и питание, но и оба входных датчика электрического и магнитного полей.", "start": 124.02, "end": 131.17, "duration": 7.15}, {"index": 17, "id": "c018", "chapter_index": 4, "chapter_title": "5. Полный самоконтроль перед монтажом", "scene": "pretest", "state": "magnet_apply", "subtitle": "Для проверки кратковременно — на 1–3 секунды — поднесите насадку с магнитом к боковой площадке «ТЕСТ».", "voiceover": "Для проверки кратковременно — на одну — три секунды — поднесите насадку с магнитом к боковой площадке «тест».", "start": 131.17, "end": 138.5, "duration": 7.33}, {"index": 18, "id": "c019", "chapter_index": 4, "chapter_title": "5. Полный самоконтроль перед монтажом", "scene": "pretest", "state": "flash_white_green", "subtitle": "Исправный индикатор выдаст две серии вспышек: сначала белый — исправны все цепи и датчики, затем зелёный — батарея в норме.", "voiceover": "Исправный индикатор выдаст две серии вспышек: сначала белый — исправны все цепи и датчики, затем зелёный — батарея в норме.", "start": 138.5, "end": 146.5, "duration": 8.0}, {"index": 19, "id": "c020", "chapter_index": 4, "chapter_title": "5. Полный самоконтроль перед монтажом", "scene": "pretest", "state": "fault_return", "subtitle": "При любых других вспышках или их отсутствии прибор на опору не устанавливайте — передайте его изготовителю для проверки.", "voiceover": "При любых других вспышках или их отсутствии прибор на опору не устанавливайте — передайте его изготовителю для проверки.", "start": 146.5, "end": 154.51, "duration": 8.01}, {"index": 20, "id": "c021", "chapter_index": 5, "chapter_title": "6. Высота установки h от нижнего провода", "scene": "heights", "state": "overview", "subtitle": "Конфигурация магнитного поля зависит от подвеса проводов, поэтому расстояние h всегда отмеряют вниз от самого нижнего провода.", "voiceover": "Конфигурация магнитного поля зависит от подвеса проводов, поэтому расстояние аш всегда отмеряют вниз от самого нижнего провода.", "start": 154.51, "end": 162.66, "duration": 8.15}, {"index": 21, "id": "c022", "chapter_index": 5, "chapter_title": "6. Высота установки h от нижнего провода", "scene": "heights", "state": "vertical", "subtitle": "При вертикальном расположении фазных проводов индикатор устанавливают на расстоянии 1,0 метра от нижнего провода.", "voiceover": "При вертикальном расположении фазных проводов индикатор устанавливают на расстоянии один метр от нижнего провода.", "start": 162.66, "end": 169.08, "duration": 6.42}, {"index": 22, "id": "c023", "chapter_index": 5, "chapter_title": "6. Высота установки h от нижнего провода", "scene": "heights", "state": "mixed", "subtitle": "При смешанном расположении проводов на опоре расстояние h должно составлять 1,5 метра.", "voiceover": "При смешанном расположении проводов на опоре расстояние аш должно составлять полтора метра.", "start": 169.08, "end": 174.93, "duration": 5.85}, {"index": 23, "id": "c024", "chapter_index": 5, "chapter_title": "6. Высота установки h от нижнего провода", "scene": "heights", "state": "horizontal", "subtitle": "При горизонтальном расположении проводов индикатор также монтируют на расстоянии 1,5 метра от нижнего провода.", "voiceover": "При горизонтальном расположении проводов индикатор также монтируют на расстоянии полтора метра от нижнего провода.", "start": 174.93, "end": 181.28, "duration": 6.35}, {"index": 24, "id": "c025", "chapter_index": 5, "chapter_title": "6. Высота установки h от нижнего провода", "scene": "heights", "state": "summary_table", "subtitle": "Соблюдение этих расстояний гарантирует надёжную фиксацию замыкания любых двух фаз одним универсальным датчиком.", "voiceover": "Соблюдение этих расстояний гарантирует надёжную фиксацию замыкания любых двух фаз одним универсальным датчиком.", "start": 181.28, "end": 187.72, "duration": 6.44}, {"index": 25, "id": "c026", "chapter_index": 6, "chapter_title": "7. Монтаж на опору, запреты и контроль", "scene": "mounting", "state": "orientation", "subtitle": "Индикатор закрепляют на опоре вертикально, прозрачной крышкой вниз, строго по направлению проводов линии, притягивая кронштейн лентой 20 мм.", "voiceover": "Индикатор закрепляют на опоре вертикально, прозрачной крышкой вниз, строго по направлению проводов линии, притягивая кронштейн монтажной лентой двадцать миллиметров.", "start": 187.72, "end": 196.86, "duration": 9.14}, {"index": 26, "id": "c027", "chapter_index": 6, "chapter_title": "7. Монтаж на опору, запреты и контроль", "scene": "mounting", "state": "test_pad_inward", "subtitle": "Обязательное правило монтажа: боковая площадка корпуса с надписью «ТЕСТ» должна быть обращена к опоре.", "voiceover": "Обязательное правило монтажа: боковая площадка корпуса с надписью «тест» должна быть обращена к опоре.", "start": 196.86, "end": 204.08, "duration": 7.22}, {"index": 27, "id": "c028", "chapter_index": 6, "chapter_title": "7. Монтаж на опору, запреты и контроль", "scene": "mounting", "state": "prohibitions", "subtitle": "Не допускается установка индикатора на опоры с кабельными спусками, с разъединителями, а также на двухцепные линии.", "voiceover": "Не допускается установка индикатора на опоры с кабельными спусками, с разъединителями, а также на двухцЕпные линии.", "start": 204.08, "end": 211.34, "duration": 7.26}, {"index": 28, "id": "c029", "chapter_index": 6, "chapter_title": "7. Монтаж на опору, запреты и контроль", "scene": "mounting", "state": "post_test_rod", "subtitle": "После монтажа проверьте прибор с помощью изолирующей штанги: накрутите на резьбу М12 насадку с постоянным магнитом и поднесите снизу к площадке «ТЕСТ» до двух серий «белый — зелёный».", "voiceover": "После монтажа проверьте прибор с помощью изолирующей штанги: накрутите на её резьбовой наконечник под гайку эм двенадцать насадку с постоянным магнитом и поднесите снизу вверх к площадке «тест» до двух серий: белый — зелёный.", "start": 211.34, "end": 227.96, "duration": 16.62}, {"index": 29, "id": "c030", "chapter_index": 7, "chapter_title": "8. Работа при КЗ и поиск участка повреждения", "scene": "operation", "state": "placement", "subtitle": "Вдоль контролируемой линии 6–10 кВ индикаторы рекомендуется размещать с шагом не более 2 км, а также вблизи отпаек.", "voiceover": "Вдоль контролируемой линии шесть — десять киловольт индикаторы рекомендуется размещать с шагом не более двух километров, а также вблизи отпаек.", "start": 227.96, "end": 237.2, "duration": 9.24}, {"index": 30, "id": "c031", "chapter_index": 7, "chapter_title": "8. Работа при КЗ и поиск участка повреждения", "scene": "operation", "state": "fault_current", "subtitle": "При возникновении КЗ аварийный ток от 50 А протекает от питающей подстанции только по участку до места повреждения.", "voiceover": "При возникновении короткого замыкания аварийный ток от пятидесяти ампер протекает от питающей подстанции только по участку до места повреждения.", "start": 237.2, "end": 245.95, "duration": 8.75}, {"index": 31, "id": "c032", "chapter_index": 7, "chapter_title": "8. Работа при КЗ и поиск участка повреждения", "scene": "operation", "state": "red_flashes", "subtitle": "Все индикаторы на пути аварийного тока включают импульсную красную сигнализацию каждые 10 секунд; за местом замыкания и на здоровых отпайках приборы не срабатывают.", "voiceover": "Все индикаторы на пути аварийного тока включают импульсную красную сигнализацию каждые десять секунд; за местом замыкания и на здоровых отпайках приборы не срабатывают.", "start": 245.95, "end": 256.72, "duration": 10.77}, {"index": 32, "id": "c033", "chapter_index": 7, "chapter_title": "8. Работа при КЗ и поиск участка повреждения", "scene": "operation", "state": "patrol_locate", "subtitle": "Двигаясь от подстанции вдоль линии, персонал определяет последний сработавший и первый несработавший индикатор — зона поиска КЗ находится строго между ними.", "voiceover": "Двигаясь от подстанции вдоль линии, персонал определяет последний сработавший и первый несработавший индикатор — зона поиска повреждения находится строго между ними.", "start": 256.72, "end": 267.08, "duration": 10.36}, {"index": 33, "id": "c034", "chapter_index": 7, "chapter_title": "8. Работа при КЗ и поиск участка повреждения", "scene": "operation", "state": "reset_24h", "subtitle": "На отключённой линии аварийная сигнализация сбрасывается автоматически через 24 часа или при повторной подаче напряжения.", "voiceover": "На отключённой линии аварийная сигнализация сбрасывается автоматически через двадцать четыре часа или при повторной подаче напряжения.", "start": 267.08, "end": 274.72, "duration": 7.64}, {"index": 34, "id": "c035", "chapter_index": 7, "chapter_title": "8. Работа при КЗ и поиск участка повреждения", "scene": "operation", "state": "apv_6h", "subtitle": "Если сработало АПВ и напряжение восстановилось, вспышки сохраняются 6 часов — чтобы можно было найти место самоустранившегося замыкания.", "voiceover": "Если сработало автоматическое повторное включение и напряжение восстановилось, вспышки сохраняются шесть часов — чтобы можно было найти место самоустранившегося замыкания.", "start": 274.72, "end": 284.9, "duration": 10.18}, {"index": 35, "id": "c036", "chapter_index": 8, "chapter_title": "9. Световые сигналы и управление магнитом", "scene": "signals", "state": "all_overview", "subtitle": "Все четыре режима световой индикации и управления насадкой с магнитом на площадке «ТЕСТ» просты и наглядны.", "voiceover": "Все четыре режима световой индикации и управления насадкой с магнитом на площадке «тест» просты и наглядны.", "start": 284.9, "end": 291.17, "duration": 6.27}, {"index": 36, "id": "c037", "chapter_index": 8, "chapter_title": "9. Световые сигналы и управление магнитом", "scene": "signals", "state": "sig_red", "subtitle": "Красные вспышки каждые 10 секунд — зафиксировано КЗ: до 24 часов на отключённой линии или 6 часов после АПВ.", "voiceover": "Красные вспышки каждые десять секунд — зафиксировано короткое замыкание: до двадцати четырёх часов на отключённой линии или шесть часов после повторного включения.", "start": 291.17, "end": 300.95, "duration": 9.78}, {"index": 37, "id": "c038", "chapter_index": 8, "chapter_title": "9. Световые сигналы и управление магнитом", "scene": "signals", "state": "sig_white_green", "subtitle": "Две серии «белый, затем зелёный» при поднесении насадки с магнитом на 1–3 секунды — самоконтроль пройден, цепи и батарея исправны.", "voiceover": "Две серии «белый, затем зелёный» при поднесении насадки с магнитом на одну — три секунды — самоконтроль пройден, цепи и батарея исправны.", "start": 300.95, "end": 309.56, "duration": 8.61}, {"index": 38, "id": "c039", "chapter_index": 8, "chapter_title": "9. Световые сигналы и управление магнитом", "scene": "signals", "state": "sig_manual_reset", "subtitle": "Ручной сброс — кратковременное поднесение насадки с магнитом на штанге гасит аварию и возвращает индикатор в дежурный режим контроля тока.", "voiceover": "Ручной сброс — кратковременное поднесение насадки с магнитом на штанге гасит аварию и возвращает индикатор в дежурный режим контроля тока.", "start": 309.56, "end": 318.29, "duration": 8.73}, {"index": 39, "id": "c040", "chapter_index": 8, "chapter_title": "9. Световые сигналы и управление магнитом", "scene": "signals", "state": "sig_blue_off", "subtitle": "Синие вспышки при удержании насадки с магнитом 10–15 секунд — выключение прибора перед снятием, перевозкой и хранением.", "voiceover": "Синие вспышки при удержании насадки с магнитом десять — пятнадцать секунд — выключение прибора перед снятием, перевозкой и хранением.", "start": 318.29, "end": 326.11, "duration": 7.82}, {"index": 40, "id": "c041", "chapter_index": 9, "chapter_title": "10. Эксплуатация и срок службы", "scene": "maintenance", "state": "no_to", "subtitle": "В эксплуатации индикатор «Искра» не требует обслуживания — при плановых обходах линии достаточно осмотреть крепёж и выполнить тест насадкой с магнитом на штанге.", "voiceover": "В эксплуатации индикатор и́скра не требует обслуживания — при плановых обходах линии достаточно осмотреть крепёж и выполнить тест насадкой с магнитом на штанге.", "start": 326.11, "end": 335.58, "duration": 9.47}, {"index": 41, "id": "c042", "chapter_index": 9, "chapter_title": "10. Эксплуатация и срок службы", "scene": "maintenance", "state": "repair", "subtitle": "При обнаружении неисправности прибор снимают с опоры, выключают насадкой с магнитом до синих вспышек и передают изготовителю.", "voiceover": "При обнаружении неисправности прибор снимают с опоры, выключают насадкой с магнитом до синих вспышек и передают изготовителю.", "start": 335.58, "end": 343.32, "duration": 7.74}, {"index": 42, "id": "c043", "chapter_index": 9, "chapter_title": "10. Эксплуатация и срок службы", "scene": "maintenance", "state": "extend_10y", "subtitle": "Срок службы прибора — не менее 10 лет, а при успешном тестировании его можно продлевать и дальше.", "voiceover": "Срок службы прибора — не менее десяти лет, а при успешном тестировании его можно продлевать и дальше.", "start": 343.32, "end": 349.13, "duration": 5.81}, {"index": 43, "id": "c044", "chapter_index": 9, "chapter_title": "10. Эксплуатация и срок службы", "scene": "maintenance", "state": "outro", "subtitle": "Индикатор «Искра» — надёжное решение для сетей 6–10 кВ.", "voiceover": "Индикатор и́скра — надёжное решение для сетей шесть — десять киловольт.", "start": 349.13, "end": 354.13, "duration": 5.0}], "audio": "audio/voice.mp3?v=1796397928-8500652"};
+const ISKRA_ASSETS = {"iskra_photo": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEA3ADcAAD/2wBDAAIBAQEBAQIBAQECAgICAgQDAgICAgUEBAMEBgUGBgYFBgYGBwkIBgcJBwYGCAsICQoKCgoKBggLDAsKDAkKCgr/2wBDAQICAgICAgUDAwUKBwYHCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgr/wAARCAGzAkQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAr6vqthoemXGs6reR29rawtLcTzNhY41GWYn0AGa8ws/20v2eb248i38ZXHzPtEr6Ldqh565MXT3rs/jJpNzr/wl8T6JZ/6688P3kMfP8TQOB+tfn5avF9hiO3hudq+lFwP0O8G+PPCvxD0FPE3gvWob+xkkZFuIVI+ZThlIYAggjoRWwpZhkjFfGf7Afxgi8MfFHXPhHq07C2124F1pSs/yx3Cp8649WUDp3T3r7NoAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigCvq0C3emXFq54khZDj3Uivzb0hP9Ehj3MQIwNx+lfpTcLviKY68V+c0WmS6bd3WlXA5sLya2kX0MUjRke+CtTIDH8CXV74d/aV8J6jZyNE39v6f8y91eYRsPoQSD9a/TSvzB8TXR0Px/oWtNdLCILiJ/OzjZslDbvwzX6eJIHCsvRuRRHYlDqKKKooKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKa7gDANABKMpivgf4kaVb+Hfil4p0m3mEkcfiK8dSo+6JJWkK/hux+Fe2ftlftqWPwdspPh98O72O48USrieXhk09cfeOesh7L26nsD8v/AAmvr7xDoU2r6zfPcXV1qFxLcTTSbmeRn3FmPcliSamQHP8AxnVwlnKicGOYK3qcA4P5V+n3hq8h1DQLG/tpQ8c1nE8bL0KlAQa/NP4y2P8AxLbRwg2/amVuOxQ19H+Hf234Lb4eeHvBvw78LXEl1ZaDbw6hqWoL5cUUiRqm2NASZOQfmO0AYxuOQCPwk3sfVtFfMen/ALYnxKtdrahpen3IHVfLaPP4gn+VdNo37bOlyhV1/wADXULd2tLtZB/48Fqh8x7tRXn+hftK/CLXfkXxN9lfb8yXkLR4/Hp+tdJpHxK8Aa7L9n0fxrpd1J3jhvo2b8gaBm5RSBlblWzS5zQAUUZHrRketABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABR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B8P6xosXleF/BOm6Yh4VbXTba2A/GNFb8zVq80f4kXwCX+vRog/5ZG5dsfkD/Ou2l025gIV5Y039A7ZNMGl3NyAUeZuy+TASD+NVzC5X3OM034beJb4zTTa20StJujjOWwuOnynn8efaqurfCy5tZVa4lmfruaONVXp/tN/hXoA0a6CbZbabg/8ALS6KZ/74NNi8M6G6MtxpFgfm+bfE0p/NsVSIdO7PMZvhepmi1A2ymRflVvtkY/kcfrXSeBPAAg8VWd615p0klvcLJDbyakjFmU5HEZJyD713Fp4X0RHXyNI0/wD8E8bD/wAeJre0r4d6/qkiTeGdFzMp/dtY6CmQfqg4oJ5Dbju9YELedMgfGT5FszY+gyf5Gp7fU7nyA4huZNwzumi2MfwO3Fbngv8AZ8/aI1mQCTwlNEneS8ZYQOPc5x9Aa9M8MfsX+Kr6SO48c+M4LaPOXtdLjLseenmPjH5U7GvMeMpqVwzbWj2cZ+bFXtF8NeL/ABbIbfwr4ZvNQfdjFvCcAn1Y8D8SK+ovCf7Mnwm8KzJeLoT6hPHgrJqUnmAH12/dz+Fd5aWNrYp5Vnaxwp/dijCj8hT5Q5j5v8FfsKWuuXtjr/xouoZvs0gli0mzbIBH8Lydx0yF/OvpO3jSGBYYkCqq4VV7D0p/4UVRIUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFADSGzkVDc6daXsTQXtpFMjDDpJGGDD3BqxRQBx+qfAD4J6zDJBqPwm8OyLNzJ/xKIgSfXIUHP41zeofsV/s1alcrdSfDK3hZF2gWd3NCOuc4RwM89a9UooC7PJ5v2KP2enjZIfCM8LbcLIupTsy/8AfTn9azov2F/hFBcCSLUdYWINnyPti7fpnbmvaaKLBdnlMf7GvwUX/W6XeSeu68Iz7cAVRuv2B/2XL/UW1TUfh01xI/3o7jVrl4vp5Rk2AfQV7JRQFzj/AAp8BPhF4JO/w54DsIWH3Gkj8wp/u787fwxXVQ2NvbKEtoI41H8KKB/KpqKAEVQvSloooAKKKKACg5xxRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH/2Q=="};
+</script>
+<script>
+/* Векторные анимированные 16:9 (1280x720) сцены для облегчённой версии v2 ИКЗ «Искра».
+   Формат: полуинформационный рекламно-инструкционный ролик без канцеляризмов и паспортных мелочей. */
+'use strict';
+
+window.ISKRA_SCENES = (function () {
+  const C = {
+    bg0: '#050b14',
+    bg1: '#0b1628',
+    panel: '#0e1b30',
+    panel2: '#13243f',
+    line: '#223858',
+    wire: '#a9c1de',
+    pole: '#60748f',
+    text: '#eef4fc',
+    muted: '#9db4cf',
+    cyan: '#38d6ff',
+    blue: '#5b9dff',
+    amber: '#ffb64c',
+    red: '#ff3b53',
+    green: '#34e67a',
+    white: '#f4fbff',
+    ledBlue: '#3c8dff',
+  };
+
+  function esc(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function txt(x, y, text, o = {}) {
+    const size = o.size || 22;
+    const fill = o.fill || C.text;
+    const anchor = o.anchor || 'start';
+    const weight = o.weight || 500;
+    const family = o.mono
+      ? "Consolas, 'Courier New', monospace"
+      : "Inter, 'Segoe UI', system-ui, sans-serif";
+    const extra = o.cls ? ` class="${o.cls}"` : '';
+    const op = o.opacity != null ? ` opacity="${o.opacity}"` : '';
+    return `<text x="${x}" y="${y}" fill="${fill}" font-family="${family}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}"${extra}${op}>${esc(text)}</text>`;
+  }
+
+  function svgDefs() {
+    const markers = [
+      ['cyan', C.cyan],
+      ['amber', C.amber],
+      ['red', C.red],
+      ['green', C.green],
+      ['muted', C.muted],
+      ['wire', C.wire],
+      ['white', C.white],
+    ].map(([id, col]) =>
+      `<marker id="arr-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 Z" fill="${col}"/></marker>`
+    ).join('');
+
+    return `<defs>
+      ${markers}
+      <radialGradient id="bg-vign" cx="50%" cy="42%" r="72%">
+        <stop offset="0%" stop-color="#132542" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="#050b14" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="bg-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+        <circle cx="1.5" cy="1.5" r="1.2" fill="#172a46"/>
+      </pattern>
+      <linearGradient id="iskra-body" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#cfd8e3"/>
+        <stop offset="35%" stop-color="#f2f6fb"/>
+        <stop offset="72%" stop-color="#dde5ef"/>
+        <stop offset="100%" stop-color="#9aa9bc"/>
+      </linearGradient>
+      <linearGradient id="iskra-label" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#7ebbc9"/>
+        <stop offset="35%" stop-color="#b4e2ec"/>
+        <stop offset="75%" stop-color="#8ecad7"/>
+        <stop offset="100%" stop-color="#5d94a1"/>
+      </linearGradient>
+      <linearGradient id="iskra-dome" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#87a6c8" stop-opacity="0.34"/>
+        <stop offset="40%" stop-color="#e2f2ff" stop-opacity="0.18"/>
+        <stop offset="80%" stop-color="#9ec3e6" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#537294" stop-opacity="0.45"/>
+      </linearGradient>
+      <linearGradient id="metal-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#d6e0ec"/>
+        <stop offset="50%" stop-color="#9db0c6"/>
+        <stop offset="100%" stop-color="#718399"/>
+      </linearGradient>
+      <linearGradient id="pole-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#4e5f75"/>
+        <stop offset="45%" stop-color="#768ba6"/>
+        <stop offset="100%" stop-color="#3a4a5e"/>
+      </linearGradient>
+      <linearGradient id="tube-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#b8c4d2"/>
+        <stop offset="32%" stop-color="#f1f5f9"/>
+        <stop offset="70%" stop-color="#dce4ee"/>
+        <stop offset="100%" stop-color="#8b9ab0"/>
+      </linearGradient>
+      <linearGradient id="cap-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#94a3b8"/>
+        <stop offset="35%" stop-color="#e2e8f0"/>
+        <stop offset="72%" stop-color="#cbd5e1"/>
+        <stop offset="100%" stop-color="#64748b"/>
+      </linearGradient>
+      <filter id="glow-led" x="-160%" y="-160%" width="420%" height="420%">
+        <feGaussianBlur stdDeviation="11" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <radialGradient id="led-grad-red" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ff2640" stop-opacity="1"/>
+        <stop offset="35%" stop-color="#ff1a36" stop-opacity="0.95"/>
+        <stop offset="68%" stop-color="#e60f2c" stop-opacity="0.58"/>
+        <stop offset="100%" stop-color="#e60f2c" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="led-grad-green" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#1aff6c" stop-opacity="1"/>
+        <stop offset="35%" stop-color="#00ed58" stop-opacity="0.95"/>
+        <stop offset="68%" stop-color="#00d64d" stop-opacity="0.58"/>
+        <stop offset="100%" stop-color="#00d64d" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="led-grad-white" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+        <stop offset="36%" stop-color="#f0f8ff" stop-opacity="0.96"/>
+        <stop offset="68%" stop-color="#c9e7ff" stop-opacity="0.58"/>
+        <stop offset="100%" stop-color="#9fd3ff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="led-grad-blue" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#2680ff" stop-opacity="1"/>
+        <stop offset="35%" stop-color="#146bff" stop-opacity="0.95"/>
+        <stop offset="68%" stop-color="#0d5be6" stop-opacity="0.58"/>
+        <stop offset="100%" stop-color="#0d5be6" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="sp-flash-grad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ff2a46" stop-opacity="1"/>
+        <stop offset="38%" stop-color="#ff1d38" stop-opacity="0.96"/>
+        <stop offset="74%" stop-color="#ff1432" stop-opacity="0.64"/>
+        <stop offset="92%" stop-color="#ff1432" stop-opacity="0.24"/>
+        <stop offset="100%" stop-color="#ff1432" stop-opacity="0"/>
+      </radialGradient>
+    </defs>`;
+  }
+
+  function frame(sectionNum, title, bodyHtml) {
+    return `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      ${svgDefs()}
+      <rect width="1280" height="720" fill="${C.bg0}"/>
+      <rect width="1280" height="720" fill="url(#bg-vign)"/>
+      <rect width="1280" height="720" fill="url(#bg-grid)"/>
+      <g class="scene-head">
+        <rect x="44" y="28" width="44" height="34" rx="9" fill="rgba(56,214,255,0.14)" stroke="${C.cyan}" stroke-width="1.5"/>
+        ${txt(66, 52, sectionNum, { size: 19, fill: C.cyan, weight: 700, anchor: 'middle' })}
+        ${txt(104, 53, title, { size: 25, fill: C.text, weight: 700 })}
+        <line x1="44" y1="74" x2="1236" y2="74" stroke="${C.line}" stroke-width="1.2"/>
+      </g>
+      ${bodyHtml}
+    </svg>`;
+  }
+
+  function iskraUnit(id, x, y, opts = {}) {
+    const s = opts.scale || 1;
+    const testSide = opts.testSide || 'left';
+    const testX = testSide === 'left' ? -43 : 33;
+    const testLabelX = testSide === 'left' ? -38 : 38;
+    const showCutaway = !!opts.cutaway;
+
+    return `<g id="${id}" transform="translate(${x},${y}) scale(${s})">
+      <rect x="-13" y="0" width="26" height="14" rx="4" fill="#b9c6d6" stroke="#64748b" stroke-width="1.5"/>
+      <g class="iskra-housing">
+        <rect x="-41" y="13" width="82" height="106" rx="10" fill="url(#iskra-body)" stroke="#7c8ea3" stroke-width="1.8"/>
+        <rect x="-41" y="34" width="82" height="58" fill="url(#iskra-label)" opacity="0.94"/>
+        <text x="0" y="54" fill="#0d2332" font-family="Inter, sans-serif" font-size="14" font-weight="800" text-anchor="middle">ИСКРА</text>
+        <text x="0" y="70" fill="#13384d" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">ВЛ 6–10 кВ</text>
+        <text x="0" y="83" fill="#1b4861" font-family="Inter, sans-serif" font-size="4.8" font-weight="600" text-anchor="middle">НПЦ Электробезопасность</text>
+        <rect x="-44" y="112" width="88" height="10" rx="4" fill="#d9e2ec" stroke="#7c8ea3" stroke-width="1.5"/>
+      </g>
+      ${showCutaway ? `
+      <g class="iskra-cutaway">
+        <rect x="-32" y="20" width="64" height="86" rx="6" fill="#0b1829" stroke="${C.cyan}" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <rect x="-24" y="26" width="22" height="72" rx="3" fill="#1e6b43" stroke="#4ade80" stroke-width="1"/>
+        <g class="iskra-coil">
+          <rect x="4" y="29" width="20" height="30" rx="3" fill="#b45309" stroke="#fbbf24" stroke-width="1.2"/>
+          <line x1="6" y1="35" x2="22" y2="35" stroke="#fde68a" stroke-width="1.2"/>
+          <line x1="6" y1="41" x2="22" y2="41" stroke="#fde68a" stroke-width="1.2"/>
+          <line x1="6" y1="47" x2="22" y2="47" stroke="#fde68a" stroke-width="1.2"/>
+          <line x1="6" y1="53" x2="22" y2="53" stroke="#fde68a" stroke-width="1.2"/>
+        </g>
+        <g class="iskra-battery">
+          <rect x="4" y="64" width="20" height="32" rx="3" fill="#1e3a5f" stroke="#38d6ff" stroke-width="1.3"/>
+          <rect x="10" y="61" width="8" height="3" fill="#93c5fd"/>
+          <text x="14" y="83" fill="#e0f2fe" font-family="Inter, sans-serif" font-size="8" font-weight="700" text-anchor="middle">Li</text>
+        </g>
+      </g>` : ''}
+      <g class="iskra-testpad">
+        <rect x="${testX}" y="48" width="10" height="34" rx="4" fill="#eef6ff" stroke="#1e3a5f" stroke-width="1.8"/>
+        <text x="${testLabelX}" y="68" fill="#0f2537" font-family="Inter, sans-serif" font-size="7" font-weight="800" text-anchor="middle" transform="rotate(-90 ${testLabelX} 66)">ТЕСТ</text>
+      </g>
+      <g class="iskra-dome">
+        <path d="M-38 122 L38 122 L36 168 Q0 176 -36 168 Z" fill="url(#iskra-dome)" stroke="#8cb1d6" stroke-width="1.6"/>
+        <rect x="-20" y="124" width="40" height="34" rx="3" fill="#1a5c3a" opacity="0.88" stroke="#34d399" stroke-width="0.9"/>
+        <rect x="-14" y="128" width="8" height="12" rx="1" fill="#0f172a"/>
+        <rect x="4" y="129" width="10" height="9" rx="1" fill="#334155"/>
+        <circle class="led-core" cx="0" cy="150" r="6" fill="#475569"/>
+      </g>
+      <g class="led-fx" opacity="0">
+        <circle class="led-halo-outer" cx="0" cy="148" r="82" fill="url(#led-grad-red)" opacity="0.95"/>
+        <path class="led-dome-glow" d="M-38 122 L38 122 L36 168 Q0 176 -36 168 Z" fill="#ff203c" opacity="0.90" filter="url(#glow-led)"/>
+        <path class="led-dome-fill" d="M-38 122 L38 122 L36 168 Q0 176 -36 168 Z" fill="#ff203c" opacity="0.98"/>
+        <g class="led-rays" stroke="#ff364f" stroke-width="2.8" stroke-linecap="round" opacity="0.92">
+          <line x1="-62" y1="148" x2="-40" y2="148"/>
+          <line x1="40" y1="148" x2="62" y2="148"/>
+          <line x1="0" y1="176" x2="0" y2="200"/>
+          <line x1="-54" y1="168" x2="-34" y2="160"/>
+          <line x1="54" y1="168" x2="34" y2="160"/>
+          <line x1="-34" y1="190" x2="-20" y2="173"/>
+          <line x1="34" y1="190" x2="20" y2="173"/>
+          <line x1="-52" y1="130" x2="-36" y2="136"/>
+          <line x1="52" y1="130" x2="36" y2="136"/>
+        </g>
+      </g>
+    </g>`;
+  }
+
+  function ledStyleFor(colorHex) {
+    if (colorHex === C.green) {
+      return { grad: 'url(#led-grad-green)', fill: '#12f264', ray: '#28ff78' };
+    }
+    if (colorHex === C.white) {
+      return { grad: 'url(#led-grad-white)', fill: '#f4fbff', ray: '#ffffff' };
+    }
+    if (colorHex === C.ledBlue) {
+      return { grad: 'url(#led-grad-blue)', fill: '#1e78ff', ray: '#4a98ff' };
+    }
+    return { grad: 'url(#led-grad-red)', fill: '#ff203c', ray: '#ff4259' };
+  }
+
+  function setLed(svgRoot, selector, colorHex, intensity) {
+    const unit = svgRoot.querySelector(selector);
+    if (!unit) return;
+    const fx = unit.querySelector('.led-fx');
+    const core = unit.querySelector('.led-core');
+    if (!fx || !core) return;
+    const v = Math.max(0, Math.min(1, intensity));
+    if (v <= 0.02) {
+      fx.setAttribute('opacity', '0');
+      core.setAttribute('fill', '#475569');
+      return;
+    }
+    const st = ledStyleFor(colorHex);
+    const boosted = Math.pow(v, 0.72);
+    fx.setAttribute('opacity', boosted.toFixed(3));
+    core.setAttribute('fill', st.fill);
+    const outer = fx.querySelector('.led-halo-outer');
+    const domeGlow = fx.querySelector('.led-dome-glow');
+    const domeFill = fx.querySelector('.led-dome-fill');
+    const rays = fx.querySelector('.led-rays');
+    if (outer) outer.setAttribute('fill', st.grad);
+    if (domeGlow) domeGlow.setAttribute('fill', st.fill);
+    if (domeFill) domeFill.setAttribute('fill', st.fill);
+    if (rays) rays.setAttribute('stroke', st.ray);
+  }
+
+  function pulse(t, period = 2.5, flashDur = 0.45, phase = 0) {
+    const p = ((t + phase) % period + period) % period;
+    if (p > flashDur) return 0;
+    return Math.sin((p / flashDur) * Math.PI);
+  }
+
+  function whiteGreenCycle(t) {
+    // Раздельная ритмика: чёткая пауза 0.50 с между белой и зелёной вспышками, чтобы цвета не сливались
+    const m = ((t % 4.4) + 4.4) % 4.4;
+    if (m >= 0.15 && m < 0.65) return { color: C.white, level: Math.sin(((m - 0.15) / 0.50) * Math.PI) };
+    if (m >= 1.15 && m < 1.70) return { color: C.green, level: Math.sin(((m - 1.15) / 0.55) * Math.PI) };
+    if (m >= 2.35 && m < 2.85) return { color: C.white, level: Math.sin(((m - 2.35) / 0.50) * Math.PI) };
+    if (m >= 3.35 && m < 3.90) return { color: C.green, level: Math.sin(((m - 3.35) / 0.55) * Math.PI) };
+    return { color: C.white, level: 0 };
+  }
+
+  function bracketSvg(x0, y0, len = 185, boltXOffset = 152) {
+    return `<g class="iskra-bracket">
+      <path d="M${x0 - 8} ${y0 - 26} L${x0 + 4} ${y0 - 26} L${x0 + 4} ${y0 + 30} L${x0 - 8} ${y0 + 30} Z" fill="url(#metal-grad)" stroke="#64748b" stroke-width="1.5"/>
+      <path d="M${x0 + 4} ${y0 - 18} L${x0 + len} ${y0 - 10} L${x0 + len} ${y0 + 22} L${x0 + 4} ${y0 + 18} Z" fill="url(#metal-grad)" stroke="#64748b" stroke-width="1.5"/>
+      <rect x="${x0 + 22}" y="${y0 - 8}" width="7" height="18" rx="2" fill="#0d1829" stroke="#64748b" stroke-width="1"/>
+      <rect x="${x0 + 50}" y="${y0 - 7}" width="7" height="17" rx="2" fill="#0d1829" stroke="#64748b" stroke-width="1"/>
+      <g class="iskra-bolt">
+        <polygon points="${x0 + boltXOffset},${y0 - 3} ${x0 + boltXOffset + 9},${y0 + 2} ${x0 + boltXOffset + 9},${y0 + 12} ${x0 + boltXOffset},${y0 + 17} ${x0 + boltXOffset - 9},${y0 + 12} ${x0 + boltXOffset - 9},${y0 + 2}" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+        <circle cx="${x0 + boltXOffset}" cy="${y0 + 7}" r="3.5" fill="#94a3b8"/>
+      </g>
+    </g>`;
+  }
+
+  /* Круглая насадка из ПВХ-трубы с двумя заглушками (верхней с постоянным магнитом внутри и нижней под штангу) — по чертежу из инструкции.
+     Опорная точка: X = 0 (ось трубы), Y = 0 (верхний край верхней заглушки), высота h. */
+  function nozzleTubeSvg(o = {}) {
+    const r = o.r || 11;              // полуширина основной ПВХ-трубы
+    const capR = Math.round(r * 1.32); // полуширина верхней и нижней заглушек
+    const capH = Math.round(r * 1.15); // высота заглушки
+    const h = o.h || 78;               // полная высота насадки от верха верхней заглушки до низа нижней
+    const tubeH = Math.max(12, h - capH * 2);
+    return `<g class="pvc-nozzle">
+      <!-- основная ПВХ-труба -->
+      <rect x="${-r}" y="${capH - 1}" width="${r * 2}" height="${tubeH + 2}" fill="url(#tube-grad)" stroke="#7c8ea3" stroke-width="1.2"/>
+      <!-- верхняя заглушка (внутри вложен постоянный магнит) -->
+      <rect x="${-capR}" y="0" width="${capR * 2}" height="${capH}" rx="2.5" fill="url(#cap-grad)" stroke="#64748b" stroke-width="1.4"/>
+      <line x1="${-capR + 2}" y1="${(capH * 0.5).toFixed(1)}" x2="${capR - 2}" y2="${(capH * 0.5).toFixed(1)}" stroke="${C.amber}" stroke-width="1.8" opacity="0.75"/>
+      <!-- нижняя заглушка -->
+      <rect x="${-capR}" y="${h - capH}" width="${capR * 2}" height="${capH}" rx="2.5" fill="url(#cap-grad)" stroke="#64748b" stroke-width="1.3"/>
+    </g>`;
+  }
+
+  function show(svgRoot, sel, on) {
+    const el = svgRoot.querySelector(sel);
+    if (el) el.style.opacity = on ? '1' : '0';
+  }
+
+  function card(id, x, y, w, h, inner, o = {}) {
+    return `<g id="${id}">
+      <rect class="card-bg" x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx || 16}" fill="${o.fill || 'rgba(14,27,48,0.86)'}" stroke="${o.stroke || C.line}" stroke-width="${o.sw || 1.5}"/>
+      ${inner}
+    </g>`;
+  }
+
+  /* ======================================================================
+     1. INTRO — Назначение и внешний вид ИКЗ «Искра»
+     ====================================================================== */
+  const intro = {
+    states: ['title_photo', 'pole_vs_wire', 'universal_sensor'],
+    render(assets) {
+      const photoHref = assets.iskra_photo || '';
+      return frame('01', 'Назначение и внешний вид ИКЗ «Искра»', `
+        <g id="intro-photo">
+          <rect x="52" y="106" width="520" height="450" rx="18" fill="#ffffff" stroke="${C.cyan}" stroke-width="2"/>
+          ${photoHref ? `<image href="${photoHref}" x="66" y="122" width="492" height="370" preserveAspectRatio="xMidYMid meet"/>` : ''}
+          <rect x="66" y="498" width="492" height="46" rx="10" fill="#0c1829"/>
+          ${txt(312, 527, 'Индикатор короткого замыкания «Искра»', { size: 19, fill: C.text, weight: 700, anchor: 'middle' })}
+          <circle id="intro-photo-led" cx="445" cy="432" r="22" fill="${C.red}" opacity="0" filter="url(#glow-led)"/>
+        </g>
+
+        <g id="intro-dev-badge">
+          <rect x="52" y="574" width="520" height="92" rx="14" fill="${C.panel}" stroke="${C.line}" stroke-width="1.4"/>
+          ${txt(78, 608, 'НПЦ «Электробезопасность»', { size: 21, fill: C.cyan, weight: 700 })}
+          ${txt(78, 642, 'Стационарный индикатор для воздушных линий 6–10 кВ', { size: 17, fill: C.muted })}
+        </g>
+
+        <!-- Правая панель: назначение + наглядная мини-схема (title_photo) -->
+        <g id="intro-right-main">
+          ${card('intro-purpose', 604, 106, 628, 250, `
+            ${txt(634, 148, 'НАЗНАЧЕНИЕ ПРИБОРА', { size: 15, fill: C.cyan, weight: 700 })}
+            ${txt(634, 198, 'Быстрая локализация зоны поиска', { size: 28, fill: C.text, weight: 700 })}
+            ${txt(634, 234, 'межфазного короткого замыкания', { size: 28, fill: C.text, weight: 700 })}
+            <rect x="634" y="268" width="265" height="54" rx="10" fill="rgba(56,214,255,0.12)" stroke="${C.cyan}" stroke-width="1.4"/>
+            ${txt(766, 302, 'Воздушные линии 6–10 кВ', { size: 18.5, fill: C.cyan, weight: 700, anchor: 'middle' })}
+            <rect x="916" y="268" width="286" height="54" rx="10" fill="rgba(255,182,76,0.12)" stroke="${C.amber}" stroke-width="1.4"/>
+            ${txt(1059, 302, 'Монтаж на опору под провода', { size: 17, fill: C.amber, weight: 700, anchor: 'middle' })}
+          `)}
+
+          ${card('intro-overview-line', 604, 382, 628, 284, `
+            ${txt(634, 424, 'ПРИНЦИП ПОИСКА НА ЛИНИИ', { size: 15, fill: C.green, weight: 700 })}
+            ${txt(634, 464, 'Срабатывают только индикаторы до места КЗ', { size: 22, fill: C.text, weight: 700 })}
+            <line x1="646" y1="534" x2="1186" y2="534" stroke="${C.wire}" stroke-width="4"/>
+            <line x1="690" y1="534" x2="690" y2="612" stroke="${C.pole}" stroke-width="6"/>
+            <line x1="840" y1="534" x2="840" y2="612" stroke="${C.pole}" stroke-width="6"/>
+            <line x1="990" y1="534" x2="990" y2="612" stroke="${C.pole}" stroke-width="6"/>
+            <line x1="1140" y1="534" x2="1140" y2="612" stroke="${C.pole}" stroke-width="6"/>
+            <circle class="intro-line-led" cx="702" cy="566" r="9" fill="${C.red}"/>
+            <circle class="intro-line-led" cx="852" cy="566" r="9" fill="${C.red}"/>
+            <circle cx="1002" cy="566" r="9" fill="#475569"/>
+            <circle cx="1152" cy="566" r="9" fill="#475569"/>
+            <path d="M908 516 L924 534 L913 534 L928 554 L904 536 L915 536 Z" fill="${C.amber}"/>
+            ${txt(646, 642, 'Персонал сразу видит аварийный участок без обхода всей ВЛ', { size: 17, fill: C.muted })}
+          `)}
+        </g>
+
+        <!-- Правая панель: моноблок на опоре -->
+        <g id="intro-compare" opacity="0">
+          ${card('cmp-pole', 604, 106, 628, 560, `
+            ${txt(636, 150, 'ИКЗ «ИСКРА» НА ОПОРЕ (МОНОБЛОК)', { size: 16, fill: C.green, weight: 700 })}
+            ${txt(636, 188, 'Один компактный корпус под проводами', { size: 24, fill: C.text, weight: 700 })}
+
+            <rect x="636" y="214" width="564" height="300" rx="14" fill="#0b1729" stroke="${C.line}" stroke-width="1.4"/>
+            <rect x="854" y="232" width="38" height="266" rx="4" fill="url(#pole-grad)" stroke="#334155" stroke-width="1.5"/>
+            <path d="M873 242 L873 280" stroke="#94a3b8" stroke-width="4.5"/>
+            <path d="M857 262 L889 262 L883 276 L863 276 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.4"/>
+            <line x1="664" y1="258" x2="1172" y2="258" stroke="${C.wire}" stroke-width="4"/>
+            ${txt(664, 246, 'Провода ВЛ 6–10 кВ', { size: 14.5, fill: C.muted, weight: 600 })}
+            ${txt(838, 484, 'Опора', { size: 14.5, fill: C.muted, weight: 600, anchor: 'end' })}
+
+            <rect x="850" y="340" width="46" height="11" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+            <g transform="translate(892, 346) scale(0.72)">
+              ${bracketSvg(0, 0, 174, 144)}
+            </g>
+            ${iskraUnit('cmp-pole-iskra', 996, 361, { scale: 0.68, testSide: 'left' })}
+
+            <line x1="1032" y1="414" x2="1056" y2="414" stroke="${C.green}" stroke-width="1.8"/>
+            <circle cx="1032" cy="414" r="3.5" fill="${C.green}"/>
+            ${txt(1064, 408, 'Моноблок', { size: 16, fill: C.green, weight: 700 })}
+            ${txt(1064, 430, 'ИКЗ «Искра»', { size: 16, fill: C.text, weight: 600 })}
+
+            <rect x="636" y="534" width="564" height="106" rx="12" fill="rgba(52,230,122,0.08)" stroke="${C.green}" stroke-width="1.4"/>
+            ${txt(656, 575, '• Вся электроника, датчики и питание — в одном корпусе', { size: 18, fill: C.text, weight: 600 })}
+            ${txt(656, 613, '• Минимальная цена комплекта и простой монтаж на опоре', { size: 17.5, fill: C.green, weight: 600 })}
+          `, { stroke: C.green, sw: 2 })}
+        </g>
+
+        <!-- Правая панель: универсальный датчик -->
+        <g id="intro-universal" opacity="0">
+          ${card('univ-card', 604, 106, 628, 560, `
+            ${txt(636, 144, 'УНИВЕРСАЛЬНЫЙ ДАТЧИК МАГНИТНОГО ПОЛЯ', { size: 16, fill: C.cyan, weight: 700 })}
+            ${txt(636, 178, 'Фиксирует КЗ любых двух фаз', { size: 23, fill: C.text, weight: 700 })}
+            ${txt(636, 208, 'при любом расположении проводов', { size: 23, fill: C.text, weight: 700 })}
+
+            <g transform="translate(715, 234)">
+              <rect x="-78" y="0" width="156" height="230" rx="12" fill="#0b1729" stroke="${C.line}"/>
+              <line x1="0" y1="30" x2="0" y2="185" stroke="${C.pole}" stroke-width="9"/>
+              <line x1="-26" y1="45" x2="0" y2="45" stroke="${C.wire}" stroke-width="3"/>
+              <line x1="0" y1="72" x2="26" y2="72" stroke="${C.wire}" stroke-width="3"/>
+              <line x1="-26" y1="100" x2="0" y2="100" stroke="${C.wire}" stroke-width="3"/>
+              <circle cx="-26" cy="45" r="5" fill="${C.amber}"/>
+              <circle cx="26" cy="72" r="5" fill="${C.amber}"/>
+              <circle cx="-26" cy="100" r="5" fill="${C.amber}"/>
+              <circle class="em-wave" cx="0" cy="145" r="24" fill="none" stroke="${C.cyan}" stroke-width="1.8" stroke-dasharray="5 4"/>
+              <rect x="8" y="136" width="16" height="26" rx="4" fill="#e2e8f0" stroke="${C.cyan}" stroke-width="1.5"/>
+              ${txt(0, 212, 'Вертикальное', { size: 16, fill: C.text, weight: 600, anchor: 'middle' })}
+            </g>
+
+            <g transform="translate(918, 234)">
+              <rect x="-78" y="0" width="156" height="230" rx="12" fill="#0b1729" stroke="${C.line}"/>
+              <line x1="0" y1="30" x2="0" y2="185" stroke="${C.pole}" stroke-width="9"/>
+              <line x1="-34" y1="78" x2="34" y2="78" stroke="${C.wire}" stroke-width="3"/>
+              <circle cx="0" cy="36" r="5" fill="${C.amber}"/>
+              <circle cx="-34" cy="78" r="5" fill="${C.amber}"/>
+              <circle cx="34" cy="78" r="5" fill="${C.amber}"/>
+              <circle class="em-wave" cx="0" cy="145" r="24" fill="none" stroke="${C.cyan}" stroke-width="1.8" stroke-dasharray="5 4"/>
+              <rect x="8" y="136" width="16" height="26" rx="4" fill="#e2e8f0" stroke="${C.cyan}" stroke-width="1.5"/>
+              ${txt(0, 212, 'Смешанное', { size: 16, fill: C.text, weight: 600, anchor: 'middle' })}
+            </g>
+
+            <g transform="translate(1121, 234)">
+              <rect x="-78" y="0" width="156" height="230" rx="12" fill="#0b1729" stroke="${C.line}"/>
+              <line x1="0" y1="35" x2="0" y2="185" stroke="${C.pole}" stroke-width="9"/>
+              <line x1="-42" y1="54" x2="42" y2="54" stroke="${C.wire}" stroke-width="4"/>
+              <circle cx="-36" cy="48" r="5" fill="${C.amber}"/>
+              <circle cx="0" cy="48" r="5" fill="${C.amber}"/>
+              <circle cx="36" cy="48" r="5" fill="${C.amber}"/>
+              <circle class="em-wave" cx="0" cy="145" r="24" fill="none" stroke="${C.cyan}" stroke-width="1.8" stroke-dasharray="5 4"/>
+              <rect x="8" y="136" width="16" height="26" rx="4" fill="#e2e8f0" stroke="${C.cyan}" stroke-width="1.5"/>
+              ${txt(0, 212, 'Горизонтальное', { size: 16, fill: C.text, weight: 600, anchor: 'middle' })}
+            </g>
+
+            <rect x="636" y="486" width="564" height="150" rx="12" fill="rgba(56,214,255,0.08)" stroke="${C.cyan}" stroke-width="1.4"/>
+            ${txt(662, 526, '• Оптимизированная ориентация многовитковой катушки', { size: 19, fill: C.text })}
+            ${txt(662, 562, '• Калиброванные высоты установки h от нижнего провода', { size: 19, fill: C.text })}
+            ${txt(662, 598, '• Не требует индивидуальной настройки под тип опоры', { size: 19, fill: C.cyan, weight: 600 })}
+          `)}
+        </g>
+      `);
+    },
+    update(svg, state, lt, lf, tt) {
+      show(svg, '#intro-right-main', state === 'title_photo');
+      show(svg, '#intro-compare', state === 'pole_vs_wire');
+      show(svg, '#intro-universal', state === 'universal_sensor');
+
+      const led = svg.querySelector('#intro-photo-led');
+      if (led) {
+        const p = pulse(tt, 2.2, 0.5);
+        led.setAttribute('opacity', (p * 0.85).toFixed(2));
+      }
+      svg.querySelectorAll('.intro-line-led').forEach((el) => {
+        const p = pulse(tt, 2.0, 0.5);
+        el.setAttribute('opacity', (0.35 + p * 0.65).toFixed(2));
+      });
+      svg.querySelectorAll('.em-wave').forEach((el, idx) => {
+        const r = 18 + ((tt * 22 + idx * 8) % 24);
+        el.setAttribute('r', r.toFixed(1));
+        el.setAttribute('opacity', (1 - (r - 18) / 24).toFixed(2));
+      });
+    }
+  };
+
+  /* ======================================================================
+     2. DEVICE — Устройство индикатора
+     ====================================================================== */
+  const device = {
+    states: ['housing', 'dome_leds', 'internals', 'battery', 'bracket'],
+    render() {
+      return frame('02', 'Устройство индикатора «Искра»', `
+        ${card('dev-pole-card', 46, 98, 560, 582, `
+          ${txt(76, 136, 'УСТАНОВКА НА ОПОРЕ ВЛ', { size: 16, fill: C.cyan, weight: 700 })}
+          <rect x="192" y="156" width="60" height="496" rx="4" fill="url(#pole-grad)" stroke="#334155" stroke-width="1.6"/>
+          <path d="M222 188 L222 238" stroke="#94a3b8" stroke-width="5"/>
+          <path d="M202 214 L242 214 L234 232 L210 232 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+          <line x1="88" y1="208" x2="576" y2="208" stroke="${C.wire}" stroke-width="5"/>
+
+          <line x1="252" y1="208" x2="330" y2="208" stroke="${C.muted}" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <line x1="252" y1="398" x2="330" y2="398" stroke="${C.muted}" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <line x1="302" y1="212" x2="302" y2="394" stroke="${C.cyan}" stroke-width="2" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+          <rect x="272" y="286" width="32" height="32" rx="6" fill="#0b1628"/>
+          ${txt(288, 310, 'h', { size: 24, fill: C.cyan, weight: 700, anchor: 'middle' })}
+
+          <rect id="dev-tape" x="188" y="392" width="68" height="14" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+          ${bracketSvg(252, 399, 174, 144)}
+          ${iskraUnit('dev-pole-unit', 396, 421, { scale: 0.88, testSide: 'left' })}
+
+          ${[
+            [458, 480, 430, 480, '1', 'Корпус', 'right'],
+            [458, 558, 426, 558, '2', 'Крышка 360°', 'right'],
+            [308, 464, 318, 417, '3', 'Кронштейн', 'bottom'],
+            [438, 342, 402, 394, '4', 'Болт М12', 'right'],
+            [162, 560, 194, 560, '5', 'Опора', 'left'],
+            [448, 168, 424, 206, '6', 'Нижний провод', 'right'],
+            [162, 444, 190, 402, '7', 'Лента 20 мм', 'left'],
+          ].map(([lx, ly, tx, ty, num, cap, align]) => {
+            const textX = align === 'left' ? lx - 8 : align === 'right' ? lx + 8 : lx;
+            const textY = align === 'bottom' ? ly + 17 : ly + 5;
+            const anchor = align === 'left' ? 'end' : align === 'right' ? 'start' : 'middle';
+            return `
+            <g class="dev-callout" data-pos="${num}">
+              <line x1="${tx}" y1="${ty}" x2="${lx}" y2="${ly}" stroke="${C.cyan}" stroke-width="1.6"/>
+              <circle cx="${tx}" cy="${ty}" r="3.2" fill="${C.cyan}"/>
+              ${txt(textX, textY, cap, { size: 15, fill: C.text, weight: 600, anchor })}
+            </g>`;
+          }).join('')}
+        `)}
+
+        ${card('dev-cut-card', 632, 98, 602, 582, `
+          ${txt(662, 136, 'ВНУТРЕННЕЕ УСТРОЙСТВО ИНДИКАТОРА', { size: 16, fill: C.cyan, weight: 700 })}
+          ${iskraUnit('dev-cut-unit', 775, 192, { scale: 1.72, cutaway: true, testSide: 'left' })}
+
+          <g id="dev-item-1">
+            <rect class="box" x="920" y="176" width="286" height="74" rx="12" fill="#0b1729" stroke="${C.line}"/>
+            ${txt(940, 206, 'Герметичный корпус', { size: 19, fill: C.text, weight: 700 })}
+            ${txt(940, 232, 'Степень защиты IP 65', { size: 16, fill: C.muted })}
+          </g>
+          <g id="dev-item-2">
+            <rect class="box" x="920" y="266" width="286" height="84" rx="12" fill="#0b1729" stroke="${C.line}"/>
+            ${txt(940, 296, 'Прозрачная крышка', { size: 19, fill: C.text, weight: 700 })}
+            ${txt(940, 322, 'Светодиоды с обзором 360°', { size: 16, fill: C.muted })}
+          </g>
+          <g id="dev-item-3">
+            <rect class="box" x="920" y="366" width="286" height="96" rx="12" fill="#0b1729" stroke="${C.line}"/>
+            ${txt(940, 396, 'Датчики полей и плата', { size: 19, fill: C.text, weight: 700 })}
+            ${txt(940, 422, 'Многовитковая катушка (B)', { size: 16, fill: C.muted })}
+            ${txt(940, 444, 'и датчик эл. поля (E)', { size: 16, fill: C.muted })}
+          </g>
+          <g id="dev-item-4">
+            <rect class="box" x="920" y="478" width="286" height="84" rx="12" fill="#0b1729" stroke="${C.line}"/>
+            ${txt(940, 508, 'Литиевая батарея', { size: 19, fill: C.text, weight: 700 })}
+            ${txt(940, 534, 'Питание на весь срок ≥ 10 лет', { size: 16, fill: C.muted })}
+          </g>
+          <g id="dev-item-5">
+            <rect class="box" x="920" y="578" width="286" height="78" rx="12" fill="#0b1729" stroke="${C.line}"/>
+            ${txt(940, 608, 'Крепление на опору', { size: 19, fill: C.text, weight: 700 })}
+            ${txt(940, 634, 'Кронштейн, болт М12, лента', { size: 16, fill: C.muted })}
+          </g>
+        `)}
+      `);
+    },
+    update(svg, state, lt, lf, tt) {
+      const mapIdx = { housing: 1, dome_leds: 2, internals: 3, battery: 4, bracket: 5 };
+      const active = mapIdx[state] || 1;
+      for (let i = 1; i <= 5; i++) {
+        const g = svg.querySelector(`#dev-item-${i}`);
+        if (!g) continue;
+        const rect = g.querySelector('.box');
+        if (rect) {
+          rect.setAttribute('stroke', i === active ? C.cyan : C.line);
+          rect.setAttribute('stroke-width', i === active ? '2.4' : '1.4');
+          rect.setAttribute('fill', i === active ? 'rgba(56,214,255,0.12)' : '#0b1729');
+        }
+      }
+      const coil = svg.querySelector('#dev-cut-unit .iskra-coil rect');
+      const bat = svg.querySelector('#dev-cut-unit .iskra-battery rect');
+      if (coil) coil.setAttribute('stroke-width', state === 'internals' ? '2.6' : '1.2');
+      if (bat) bat.setAttribute('stroke-width', state === 'battery' ? '2.6' : '1.3');
+
+      const lvl = state === 'dome_leds' ? pulse(tt, 1.5, 0.45) : 0;
+      setLed(svg, '#dev-cut-unit', C.red, lvl);
+      setLed(svg, '#dev-pole-unit', C.red, lvl);
+
+      svg.querySelectorAll('.dev-callout').forEach((c) => {
+        const pos = Number(c.getAttribute('data-pos'));
+        const isOn =
+          (state === 'housing' && pos === 1) ||
+          (state === 'dome_leds' && pos === 2) ||
+          (state === 'bracket' && pos >= 3);
+        c.style.opacity = isOn ? '1' : '0.42';
+      });
+    }
+  };
+
+  /* ======================================================================
+     3. SPECS — Ключевые эксплуатационные характеристики (4 крупных блока 2×2)
+     ====================================================================== */
+  const specs = {
+    states: ['threshold', 'indication_360', 'visibility_day_night', 'duration_modes'],
+    render() {
+      return frame('03', 'Ключевые характеристики индикатора «Искра»', `
+        <!-- 1. Порог срабатывания -->
+        ${card('sp-1', 46, 100, 580, 276, `
+          ${txt(78, 142, 'ПОРОГ СРАБАТЫВАНИЯ', { size: 16, fill: C.cyan, weight: 700 })}
+          ${txt(78, 206, '50 А', { size: 52, fill: C.text, weight: 800 })}
+          ${txt(230, 204, '/ 20 мс', { size: 32, fill: C.amber, weight: 700 })}
+          ${txt(78, 240, 'Минимальный ток и длительность КЗ', { size: 17, fill: C.muted })}
+          <rect x="78" y="258" width="516" height="94" rx="10" fill="#081220" stroke="${C.line}"/>
+          <line x1="94" y1="292" x2="578" y2="292" stroke="${C.amber}" stroke-width="1.6" stroke-dasharray="6 4"/>
+          ${txt(572, 284, 'Порог 50 А', { size: 14, fill: C.amber, weight: 700, anchor: 'end' })}
+          <path id="sp-wave" d="M96 332 L250 332 L266 270 L322 270 L338 332 L574 332" fill="none" stroke="${C.cyan}" stroke-width="3.2"/>
+          ${txt(294, 344, '≥ 20 мс', { size: 15, fill: C.cyan, weight: 700, anchor: 'middle' })}
+        `)}
+
+        <!-- 2. Световая индикация 360° -->
+        ${card('sp-2', 654, 100, 580, 276, `
+          ${txt(686, 142, 'СВЕТОВАЯ ИНДИКАЦИЯ', { size: 16, fill: C.cyan, weight: 700 })}
+          ${txt(686, 212, '360°', { size: 54, fill: C.text, weight: 800 })}
+          ${txt(686, 260, 'Период вспышек — 10 с', { size: 24, fill: C.red, weight: 700 })}
+          ${txt(686, 296, 'Светодиодная импульсная сигнализация', { size: 18, fill: C.muted })}
+          ${txt(686, 326, 'Хорошо заметна со всех сторон опоры', { size: 17, fill: C.muted })}
+          <g transform="translate(1112, 244)">
+            <circle cx="0" cy="0" r="78" fill="none" stroke="${C.line}" stroke-width="1.4"/>
+            <circle id="sp-flash-bloom" cx="0" cy="0" r="74" fill="url(#sp-flash-grad)" opacity="0.88"/>
+            <circle id="sp-flash-core" cx="0" cy="0" r="56" fill="#ff203e" opacity="0.52" filter="url(#glow-led)"/>
+            <g id="sp-flash-rays" stroke="#ff6c7e" stroke-width="2.4" stroke-linecap="round" opacity="0.75">
+              ${Array.from({ length: 12 }, (_, k) => {
+                const a = (k * 30 * Math.PI) / 180;
+                const x1 = (Math.cos(a) * 24).toFixed(1);
+                const y1 = (Math.sin(a) * 24).toFixed(1);
+                const x2 = (Math.cos(a) * 66).toFixed(1);
+                const y2 = (Math.sin(a) * 66).toFixed(1);
+                return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+              }).join('')}
+            </g>
+            <circle class="sp-ring" cx="0" cy="0" r="40" fill="none" stroke="#ff425b" stroke-width="2.8" opacity="0.8"/>
+            <circle class="sp-ring2" cx="0" cy="0" r="58" fill="none" stroke="#ff5268" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.75"/>
+            <circle id="sp-led-dot" cx="0" cy="0" r="22" fill="#ff223e" filter="url(#glow-led)"/>
+          </g>
+        `)}
+
+        <!-- 3. Дальность распознавания -->
+        ${card('sp-3', 46, 400, 580, 278, `
+          ${txt(78, 442, 'ДАЛЬНОСТЬ РАСПОЗНАВАНИЯ', { size: 16, fill: C.cyan, weight: 700 })}
+          <rect x="78" y="468" width="248" height="184" rx="14" fill="rgba(255,182,76,0.08)" stroke="${C.amber}" stroke-width="1.6"/>
+          <circle cx="202" cy="512" r="18" fill="${C.amber}"/>
+          ${txt(202, 558, 'Днём', { size: 19, fill: C.muted, anchor: 'middle' })}
+          ${txt(202, 610, 'до 150 м', { size: 38, fill: C.amber, weight: 800, anchor: 'middle' })}
+
+          <rect x="348" y="468" width="248" height="184" rx="14" fill="rgba(56,214,255,0.08)" stroke="${C.cyan}" stroke-width="1.6"/>
+          <path d="M478 494 A18 18 0 1 0 478 530 A13 18 0 1 1 478 494 Z" fill="${C.cyan}"/>
+          ${txt(472, 558, 'Ночью', { size: 19, fill: C.muted, anchor: 'middle' })}
+          ${txt(472, 610, 'до 500 м', { size: 38, fill: C.cyan, weight: 800, anchor: 'middle' })}
+        `)}
+
+        <!-- 4. Продолжительность сигнализации -->
+        ${card('sp-4', 654, 400, 580, 278, `
+          ${txt(686, 442, 'ПРОДОЛЖИТЕЛЬНОСТЬ СИГНАЛИЗАЦИИ', { size: 16, fill: C.cyan, weight: 700 })}
+          <rect x="686" y="468" width="248" height="184" rx="14" fill="#091322" stroke="${C.red}" stroke-width="1.6"/>
+          ${txt(810, 510, 'Отключённая ВЛ', { size: 18, fill: C.muted, anchor: 'middle' })}
+          ${txt(810, 574, '24 часа', { size: 44, fill: C.red, weight: 800, anchor: 'middle' })}
+          ${txt(810, 622, 'Автосброс по таймеру', { size: 16, fill: C.text, anchor: 'middle' })}
+
+          <rect x="956" y="468" width="248" height="184" rx="14" fill="#091322" stroke="${C.amber}" stroke-width="1.6"/>
+          ${txt(1080, 510, 'ВЛ под напряжением', { size: 18, fill: C.muted, anchor: 'middle' })}
+          ${txt(1080, 574, '6 часов', { size: 44, fill: C.amber, weight: 800, anchor: 'middle' })}
+          ${txt(1080, 622, 'После успешного АПВ', { size: 16, fill: C.text, anchor: 'middle' })}
+        `)}
+      `);
+    },
+    update(svg, state, lt, lf, tt) {
+      const idxMap = { threshold: 1, indication_360: 2, visibility_day_night: 3, duration_modes: 4 };
+      const cur = idxMap[state] || 1;
+      for (let i = 1; i <= 4; i++) {
+        const g = svg.querySelector(`#sp-${i}`);
+        if (!g) continue;
+        const rect = g.querySelector('.card-bg');
+        const active = i === cur;
+        g.style.opacity = active ? '1' : '0.45';
+        if (rect) {
+          rect.setAttribute('stroke', active ? C.cyan : C.line);
+          rect.setAttribute('stroke-width', active ? '2.5' : '1.4');
+        }
+      }
+      const dot = svg.querySelector('#sp-led-dot');
+      const bloom = svg.querySelector('#sp-flash-bloom');
+      const core = svg.querySelector('#sp-flash-core');
+      const rays = svg.querySelector('#sp-flash-rays');
+      const ring = svg.querySelector('.sp-ring');
+      const p = Math.pow(pulse(tt, 1.8, 0.78), 0.65);
+      if (dot) {
+        dot.setAttribute('r', (19 + 7 * p).toFixed(1));
+        dot.setAttribute('opacity', (0.65 + 0.35 * p).toFixed(2));
+      }
+      if (bloom) {
+        bloom.setAttribute('r', (58 + 20 * p).toFixed(1));
+        bloom.setAttribute('opacity', (0.42 + 0.58 * p).toFixed(2));
+      }
+      if (core) {
+        core.setAttribute('r', (38 + 20 * p).toFixed(1));
+        core.setAttribute('opacity', (0.28 + 0.58 * p).toFixed(2));
+      }
+      if (rays) rays.setAttribute('opacity', (0.22 + 0.75 * p).toFixed(2));
+      if (ring) {
+        const r = 24 + ((tt * 38) % 52);
+        ring.setAttribute('r', r.toFixed(1));
+        ring.setAttribute('opacity', (0.95 * (1 - (r - 24) / 52)).toFixed(2));
+      }
+    }
+  };
+
+  /* ======================================================================
+     4. KIT — Комплект поставки (3 чистых практических блока)
+     ====================================================================== */
+  const kit = {
+    states: ['ready_kit', 'magnet_nozzle', 'tape_note'],
+    render() {
+      return frame('04', 'Комплект поставки', `
+        <!-- 1. Готовый комплект на опору -->
+        ${card('kit-1', 46, 108, 636, 390, `
+          ${txt(78, 152, 'ОСНОВНОЙ КОМПЛЕКТ ПРИБОРА', { size: 16, fill: C.cyan, weight: 700 })}
+          <g transform="translate(154, 196) scale(0.95)">
+            ${iskraUnit('kit-iskra', 0, 0)}
+          </g>
+          <g transform="translate(248, 250)">
+            <rect x="-4" y="-14" width="12" height="36" rx="2" fill="#9db0c6"/>
+            <rect x="8" y="-8" width="110" height="20" rx="2" fill="url(#metal-grad)"/>
+            <polygon points="104,0 112,5 112,13 104,18 96,13 96,5" fill="#e2e8f0" stroke="#475569"/>
+          </g>
+          ${txt(248, 344, '• Индикатор со встроенной батареей', { size: 21, fill: C.text, weight: 700 })}
+          ${txt(248, 388, '• Металлический кронштейн', { size: 21, fill: C.text, weight: 700 })}
+          ${txt(248, 432, '• Комплект крепежа М12', { size: 21, fill: C.cyan, weight: 700 })}
+        `)}
+
+        <!-- 2. Насадка с постоянным магнитом (ПВХ-труба с двумя заглушками) -->
+        ${card('kit-2', 708, 108, 526, 390, `
+          ${txt(740, 152, 'СРЕДСТВО ТЕСТИРОВАНИЯ И УПРАВЛЕНИЯ', { size: 16, fill: C.cyan, weight: 700 })}
+          <g transform="translate(971, 198)">
+            ${nozzleTubeSvg({ r: 22, h: 144 })}
+          </g>
+          ${txt(971, 386, 'Насадка с постоянным магнитом', { size: 23, fill: C.text, weight: 700, anchor: 'middle' })}
+          ${txt(971, 424, '2 штуки на партию индикаторов', { size: 21, fill: C.amber, weight: 700, anchor: 'middle' })}
+          ${txt(971, 460, 'Накручивается на штангу (резьба М12)', { size: 17, fill: C.muted, anchor: 'middle' })}
+        `)}
+
+        <!-- 3. Примечание про монтажную ленту -->
+        ${card('kit-3', 46, 524, 1188, 152, `
+          <rect x="76" y="560" width="52" height="80" rx="10" fill="rgba(255,182,76,0.16)" stroke="${C.amber}" stroke-width="2"/>
+          ${txt(102, 616, '!', { size: 44, fill: C.amber, weight: 800, anchor: 'middle' })}
+          ${txt(154, 586, 'ОБРАТИТЕ ВНИМАНИЕ', { size: 16, fill: C.amber, weight: 700 })}
+          ${txt(154, 624, 'Монтажная лента шириной 20 мм в комплект поставки НЕ ВХОДИТ', { size: 24, fill: C.text, weight: 700 })}
+          ${txt(154, 654, 'и обеспечивается эксплуатирующей организацией.', { size: 19, fill: C.muted })}
+        `, { stroke: C.amber })}
+      `);
+    },
+    update(svg, state) {
+      const m = { ready_kit: 1, magnet_nozzle: 2, tape_note: 3 };
+      const cur = m[state] || 1;
+      for (let i = 1; i <= 3; i++) {
+        const g = svg.querySelector(`#kit-${i}`);
+        if (!g) continue;
+        const rect = g.querySelector('.card-bg');
+        const active = i === cur;
+        g.style.opacity = active ? '1' : '0.45';
+        if (rect) {
+          rect.setAttribute('stroke', active ? (i === 3 ? C.amber : C.cyan) : C.line);
+          rect.setAttribute('stroke-width', active ? '2.6' : '1.4');
+        }
+      }
+    }
+  };
+
+  /* ======================================================================
+     5. PRETEST — Полный самоконтроль перед монтажом (3 просторных блока)
+     ====================================================================== */
+  const pretest = {
+    states: ['em_simulation', 'magnet_apply', 'flash_white_green', 'fault_return'],
+    render() {
+      return frame('05', 'Полный самоконтроль перед монтажом', `
+        ${card('pt-stage', 46, 98, 560, 580, `
+          ${txt(76, 138, 'СТЕНД ПРОВЕРКИ ИСПРАВНОСТИ', { size: 15, fill: C.cyan, weight: 700 })}
+          ${iskraUnit('pt-unit', 352, 198, { scale: 1.55, cutaway: true, testSide: 'left' })}
+
+          <g id="pt-em-waves" opacity="0">
+            <circle class="pt-w" cx="352" cy="306" r="24" fill="none" stroke="${C.cyan}" stroke-width="2.2"/>
+            <circle class="pt-w2" cx="352" cy="306" r="46" fill="none" stroke="${C.cyan}" stroke-width="1.6" stroke-dasharray="5 4"/>
+          </g>
+
+          <g id="pt-magnet" transform="translate(178, 286)">
+            ${nozzleTubeSvg({ r: 14, h: 112 })}
+            ${txt(-26, 22, 'Насадка', { size: 15, fill: C.amber, weight: 700, anchor: 'end' })}
+            ${txt(-26, 42, 'с магнитом', { size: 15, fill: C.amber, weight: 700, anchor: 'end' })}
+          </g>
+
+          <g id="pt-hold-badge" opacity="0">
+            <rect x="86" y="422" width="166" height="48" rx="10" fill="rgba(255,182,76,0.16)" stroke="${C.amber}"/>
+            ${txt(169, 453, 'Удержать 1–3 с', { size: 19, fill: C.amber, weight: 700, anchor: 'middle' })}
+          </g>
+
+          ${txt(326, 614, 'Боковая площадка «ТЕСТ»', { size: 18, fill: C.text, weight: 600, anchor: 'middle' })}
+          ${txt(326, 646, 'Встроенное моделирование поля короткого замыкания', { size: 15.5, fill: C.cyan, anchor: 'middle' })}
+        `)}
+
+        <!-- 3 равномерно распределённые карточки справа -->
+        <g id="pt-step-1">
+          ${card('pt-c1', 632, 98, 602, 162, `
+            ${txt(664, 140, '1. Полное самотестирование', { size: 22, fill: C.text, weight: 700 })}
+            ${txt(664, 178, 'Внутри прибора моделируется электромагнитное поле,', { size: 17.5, fill: C.muted })}
+            ${txt(664, 206, 'эквивалентное полю тока короткого замыкания.', { size: 17.5, fill: C.muted })}
+            ${txt(664, 238, 'Проверяются оба входных датчика, электроника и батарея.', { size: 17.5, fill: C.cyan, weight: 600 })}
+          `)}
+        </g>
+
+        <g id="pt-step-2">
+          ${card('pt-c2', 632, 282, 602, 214, `
+            ${txt(664, 322, '2. Тест насадкой с магнитом (1–3 с) → 2 серии', { size: 21, fill: C.text, weight: 700 })}
+            <rect x="664" y="346" width="126" height="48" rx="10" fill="rgba(244,251,255,0.14)" stroke="${C.white}" stroke-width="1.8"/>
+            ${txt(727, 377, 'БЕЛЫЙ', { size: 18, fill: C.white, weight: 800, anchor: 'middle' })}
+            ${txt(808, 377, '→', { size: 24, fill: C.muted, anchor: 'middle' })}
+            <rect x="826" y="346" width="126" height="48" rx="10" fill="rgba(52,230,122,0.14)" stroke="${C.green}" stroke-width="1.8"/>
+            ${txt(889, 377, 'ЗЕЛЁНЫЙ', { size: 18, fill: C.green, weight: 800, anchor: 'middle' })}
+            ${txt(976, 377, '× 2 серии', { size: 21, fill: C.cyan, weight: 700 })}
+            ${txt(664, 434, 'Белый — все цепи и датчики поля исправны', { size: 18, fill: C.white })}
+            ${txt(664, 466, 'Зелёный — литиевая батарея в норме', { size: 18, fill: C.green })}
+          `)}
+        </g>
+
+        <g id="pt-step-3">
+          ${card('pt-c3', 632, 518, 602, 160, `
+            ${txt(664, 560, '3. Если индикация отличается', { size: 22, fill: C.red, weight: 700 })}
+            ${txt(664, 598, 'При иных вспышках или их отсутствии на опору НЕ СТАВИТЬ.', { size: 17.5, fill: C.text, weight: 600 })}
+            ${txt(664, 632, 'Передайте индикатор изготовителю для проверки или ремонта.', { size: 17.5, fill: C.muted })}
+          `, { stroke: C.red })}
+        </g>
+      `);
+    },
+    update(svg, state, lt, lf, tt) {
+      const m = { em_simulation: 1, magnet_apply: 2, flash_white_green: 2, fault_return: 3 };
+      const cur = m[state] || 1;
+      for (let i = 1; i <= 3; i++) {
+        const g = svg.querySelector(`#pt-step-${i}`);
+        if (!g) continue;
+        g.style.opacity = i === cur ? '1' : '0.42';
+        const rect = g.querySelector('.card-bg');
+        if (rect) {
+          rect.setAttribute('stroke', i === cur ? (i === 3 ? C.red : C.cyan) : C.line);
+          rect.setAttribute('stroke-width', i === cur ? '2.5' : '1.4');
+        }
+      }
+
+      const waves = svg.querySelector('#pt-em-waves');
+      if (waves) {
+        waves.style.opacity = state === 'em_simulation' ? '1' : '0';
+        const w1 = waves.querySelector('.pt-w');
+        if (w1) {
+          const r = 18 + ((tt * 28) % 34);
+          w1.setAttribute('r', r.toFixed(1));
+          w1.setAttribute('opacity', (1 - (r - 18) / 34).toFixed(2));
+        }
+      }
+
+      const mag = svg.querySelector('#pt-magnet');
+      const hold = svg.querySelector('#pt-hold-badge');
+      const near = state === 'magnet_apply' || state === 'flash_white_green';
+      if (mag) {
+        const k = state === 'magnet_apply' ? Math.min(1, lf * 1.6) : (state === 'flash_white_green' ? 1 : 0);
+        const mx = 178 + k * 80;
+        mag.setAttribute('transform', `translate(${mx.toFixed(1)}, 286)`);
+      }
+      if (hold) hold.style.opacity = near ? '1' : '0';
+
+      if (state === 'flash_white_green') {
+        const wg = whiteGreenCycle(lt);
+        setLed(svg, '#pt-unit', wg.color, wg.level);
+      } else {
+        setLed(svg, '#pt-unit', C.white, 0);
+      }
+    }
+  };
+
+  /* ======================================================================
+     6. HEIGHTS — Высота установки h от нижнего провода (3D изометрия)
+     ====================================================================== */
+  const heights = {
+    states: ['overview', 'vertical', 'mixed', 'horizontal', 'summary_table'],
+    render() {
+      function isoPoleCol(id, cx, title, hVal, mode, y0, yMount) {
+        const px = cx - 10;
+        const proj = (u, v, z) => [
+          px + u * 0.94 + v * 0.66,
+          y0 - z - u * 0.22 + v * 0.36,
+        ];
+        const ptStr = (u, v, z) => {
+          const [x, y] = proj(u, v, z);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        };
+
+        let insulators = [];
+        let armsHtml = '';
+        let vBack = -64;
+        let vFront = 78;
+        let yRef = y0;
+        let yPoleTop = 154;
+
+        const drawArm = (u1, v1, z1, u2, v2, z2, sw = 5) => {
+          const [x1, y1] = proj(u1, v1, z1);
+          const [x2, y2] = proj(u2, v2, z2);
+          return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#9fb1c6" stroke-width="${sw}" stroke-linecap="round"/>`;
+        };
+        const drawPin = (u, v, z) => {
+          const [x, y] = proj(u, v, z);
+          const xs = x.toFixed(1);
+          const ys = y.toFixed(1);
+          return `<g>
+            <line x1="${xs}" y1="${(y + 10).toFixed(1)}" x2="${xs}" y2="${ys}" stroke="#64748b" stroke-width="2.4"/>
+            <ellipse cx="${xs}" cy="${(y + 6).toFixed(1)}" rx="5.5" ry="2.4" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+            <ellipse cx="${xs}" cy="${(y + 2.5).toFixed(1)}" rx="4.6" ry="2.1" fill="#e2e8f0" stroke="#475569" stroke-width="0.9"/>
+            <circle cx="${xs}" cy="${ys}" r="3.4" fill="${C.amber}"/>
+          </g>`;
+        };
+
+        if (mode === 'vertical') {
+          yPoleTop = 154;
+          vBack = -68;
+          vFront = 84;
+          insulators = [
+            [-26, 0, 74],
+            [26, 0, 37],
+            [-26, 0, 0],
+          ];
+          armsHtml =
+            drawArm(0, 0, 68, -26, 0, 74, 4.5) +
+            drawArm(0, 0, 44, 26, 0, 37, 4.5) +
+            drawArm(0, 0, -6, -26, 0, 0, 4.5);
+          yRef = Math.round(proj(-26, 0, 0)[1]);
+        } else if (mode === 'mixed') {
+          yPoleTop = 194;
+          vBack = -62;
+          vFront = 78;
+          insulators = [
+            [0, 0, 68],
+            [-46, 0, 0],
+            [46, 0, 0],
+          ];
+          armsHtml =
+            drawArm(0, 0, 54, 0, 0, 68, 4.5) +
+            drawArm(-54, 0, 0, 54, 0, 0, 5.5) +
+            drawArm(0, 0, -24, -28, 0, 0, 2.5) +
+            drawArm(0, 0, -24, 28, 0, 0, 2.5);
+          yRef = Math.round(proj(0, 0, 0)[1]);
+        } else {
+          yPoleTop = 222;
+          vBack = -54;
+          vFront = 72;
+          insulators = [
+            [-50, 0, 0],
+            [26, 0, 0],
+            [64, 0, 0],
+          ];
+          armsHtml =
+            drawArm(-58, 0, 0, 72, 0, 0, 5.5) +
+            drawArm(0, 0, -26, -30, 0, 0, 2.5) +
+            drawArm(0, 0, -26, 36, 0, 0, 2.5);
+          yRef = Math.round(proj(0, 0, 0)[1]);
+        }
+
+        const backWires = insulators
+          .map(([u, , z]) => {
+            const [x1, y1] = proj(u, vBack, z);
+            const [x2, y2] = proj(u, 0, z);
+            return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#88a6cc" stroke-width="2.4"/>`;
+          })
+          .join('');
+
+        const arrowIdx = mode === 'horizontal' ? 2 : 0;
+        const frontWires = insulators
+          .map(([u, , z], idx) => {
+            const [x1, y1] = proj(u, 0, z);
+            const [x2, y2] = proj(u, vFront, z);
+            const mark = idx === arrowIdx ? ' marker-end="url(#arr-wire)"' : '';
+            return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#c8dcf5" stroke-width="3.0"${mark}/>`;
+          })
+          .join('');
+
+        const [vlX, vlY] = proj(insulators[arrowIdx][0], vFront, insulators[arrowIdx][2]);
+        const vlOff = mode === 'vertical' ? [8, -6] : (mode === 'mixed' ? [8, 16] : [8, 5]);
+        const insHtml = insulators.map(([u, v, z]) => drawPin(u, v, z)).join('');
+
+        // Кронштейн строго параллелен проводам (+v: dx=60, dy=33)
+        const bx = px + 69;
+        const by = yMount + 33;
+        const xDim = px - 74;
+        const midY = Math.round((yRef + yMount) / 2);
+        const wireRefX = mode === 'vertical' ? Math.round(proj(-26, 0, 0)[0]) : px - 12;
+
+        return `<g id="${id}">
+          <rect class="card-bg" x="${cx - 178}" y="98" width="356" height="476" rx="16" fill="rgba(14,27,48,0.86)" stroke="${C.line}" stroke-width="1.6"/>
+          ${txt(cx, 134, title, { size: 22, fill: C.text, weight: 700, anchor: 'middle' })}
+
+          <!-- 1. Задняя часть проводов (уходит в глубину за опору) -->
+          ${backWires}
+
+          <!-- 2. Изометрический контур магнитного поля -->
+          <ellipse class="h-field" cx="${px}" cy="${y0 + 18}" rx="88" ry="104" fill="none" stroke="${C.cyan}" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.28"/>
+
+          <!-- 3. 3D-стойка опоры -->
+          <ellipse cx="${px}" cy="508" rx="26" ry="7" fill="rgba(56,214,255,0.08)" stroke="${C.line}" stroke-width="1"/>
+          <rect x="${px - 11}" y="${yPoleTop}" width="22" height="${508 - yPoleTop}" rx="2" fill="url(#pole-grad)" stroke="#334155" stroke-width="1.2"/>
+          <ellipse cx="${px}" cy="${yPoleTop}" rx="11" ry="4" fill="#8296b0" stroke="#334155" stroke-width="1"/>
+
+          <!-- 4. Траверсы и изоляторы -->
+          ${armsHtml}
+          ${insHtml}
+
+          <!-- 5. Передняя часть проводов (направление ВЛ) -->
+          ${frontWires}
+          ${txt(Math.round(vlX + vlOff[0]), Math.round(vlY + vlOff[1]), 'ВЛ', { size: 12.5, fill: C.wire, weight: 700 })}
+
+          <!-- 6. Монтажная лента и 3D-кронштейн строго вдоль проводов ВЛ -->
+          <path d="M${px - 13} ${yMount - 5} Q${px} ${yMount + 4} ${px + 13} ${yMount - 5} L${px + 13} ${yMount + 5} Q${px} ${yMount + 14} ${px - 13} ${yMount + 5} Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+          <polygon points="${px + 9},${yMount - 5} ${bx + 7},${by - 4} ${bx + 7},${by + 6} ${px + 9},${yMount + 6}" fill="url(#metal-grad)" stroke="#64748b" stroke-width="1.2"/>
+          <line x1="${px + 9}" y1="${yMount - 5}" x2="${bx + 7}" y2="${by - 4}" stroke="#e2e8f0" stroke-width="1.2"/>
+          <circle cx="${bx}" cy="${by}" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+
+          <!-- Параллельный ориентир: кронштейн строго вдоль ВЛ -->
+          <line x1="${px + 20}" y1="${yMount - 15}" x2="${px + 74}" y2="${yMount + 15}" stroke="${C.green}" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-green)"/>
+          ${txt(px + 80, yMount + 16, '‖ ВЛ', { size: 13.5, fill: C.green, weight: 700 })}
+
+          <!-- 7. Индикатор «Искра» (крышкой вниз, площадка «ТЕСТ» обращена к опоре) -->
+          ${iskraUnit(`${id}-unit`, bx, by + 2, { scale: 0.44, testSide: 'left' })}
+          <line x1="${px + 46}" y1="${by + 31}" x2="${px + 16}" y2="${by + 31}" stroke="${C.cyan}" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
+          ${txt(px + 34, 530, '«ТЕСТ» → к опоре', { size: 14.5, fill: C.cyan, weight: 700, anchor: 'middle' })}
+
+          <!-- 8. Вертикальный размер h от нижнего провода -->
+          <line x1="${xDim - 10}" y1="${yRef}" x2="${wireRefX}" y2="${yRef}" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="${xDim - 10}" y1="${yMount}" x2="${px - 11}" y2="${yMount}" stroke="${C.muted}" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="${xDim}" y1="${yRef + 4}" x2="${xDim}" y2="${yMount - 4}" stroke="${C.cyan}" stroke-width="2.4" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+          <rect x="${cx - 164}" y="${midY - 19}" width="104" height="38" rx="8" fill="#081322" stroke="${C.cyan}" stroke-width="1.4"/>
+          ${txt(cx - 112, midY + 7, `h = ${hVal}`, { size: 20, fill: C.cyan, weight: 800, anchor: 'middle' })}
+
+          ${txt(cx, 556, 'от нижнего провода', { size: 16.5, fill: C.muted, anchor: 'middle' })}
+        </g>`;
+      }
+
+      return frame('06', 'Высота установки h от нижнего провода', `
+        ${isoPoleCol('h-vert', 238, 'Вертикальное', '1,0 м', 'vertical', 248, 344)}
+        ${isoPoleCol('h-mix', 640, 'Смешанное', '1,5 м', 'mixed', 248, 384)}
+        ${isoPoleCol('h-horiz', 1042, 'Горизонтальное', '1,5 м', 'horizontal', 232, 384)}
+
+        ${card('h-table', 60, 592, 1160, 92, `
+          ${txt(90, 628, 'Высота h от нижнего провода · кронштейн строго вдоль проводов ВЛ, площадка «ТЕСТ» — к опоре:', { size: 17.5, fill: C.muted })}
+          ${txt(90, 660, 'Вертикальное — 1,0 м', { size: 22, fill: C.cyan, weight: 700 })}
+          ${txt(470, 660, 'Смешанное — 1,5 м', { size: 22, fill: C.cyan, weight: 700 })}
+          ${txt(840, 660, 'Горизонтальное — 1,5 м', { size: 22, fill: C.cyan, weight: 700 })}
+        `)}
+      `);
+    },
+    update(svg, state, lt, lf, tt) {
+      const m = {
+        overview: [true, true, true],
+        vertical: [true, false, false],
+        mixed: [false, true, false],
+        horizontal: [false, false, true],
+        summary_table: [true, true, true],
+      };
+      const flags = m[state] || [true, true, true];
+      ['#h-vert', '#h-mix', '#h-horiz'].forEach((id, i) => {
+        const g = svg.querySelector(id);
+        if (!g) return;
+        const on = flags[i];
+        g.style.opacity = on ? '1' : '0.32';
+        const rect = g.querySelector('.card-bg');
+        if (rect) {
+          rect.setAttribute('stroke', on ? C.cyan : C.line);
+          rect.setAttribute('stroke-width', on ? '2.5' : '1.4');
+        }
+      });
+      svg.querySelectorAll('.h-field').forEach((el, idx) => {
+        el.setAttribute('stroke-dashoffset', (-tt * 22 - idx * 5).toFixed(1));
+      });
+    }
+  };
+
+  /* ======================================================================
+     7. MOUNTING — Монтаж на опору, ограничения и контроль
+     ====================================================================== */
+  const mounting = {
+    states: ['orientation', 'test_pad_inward', 'prohibitions', 'post_test_rod'],
+    render() {
+      return frame('07', 'Монтаж на опору, ограничения и контроль', `
+        ${card('mnt-orient', 46, 98, 410, 580, `
+          ${txt(74, 136, 'ПРАВИЛЬНЫЙ МОНТАЖ', { size: 15, fill: C.green, weight: 700 })}
+          <rect x="108" y="160" width="60" height="476" rx="4" fill="url(#pole-grad)" stroke="#334155"/>
+          <line x1="68" y1="204" x2="432" y2="204" stroke="${C.wire}" stroke-width="5"/>
+          ${txt(312, 186, 'по направлению ВЛ', { size: 16, fill: C.wire, anchor: 'middle' })}
+          <rect x="104" y="324" width="68" height="14" rx="2" fill="#e2e8f0" stroke="#475569"/>
+          ${txt(96, 336, 'лента 20 мм', { size: 13.5, fill: C.muted, anchor: 'end' })}
+          ${bracketSvg(168, 331, 178, 146)}
+          ${iskraUnit('mnt-unit', 314, 353, { scale: 1.05, testSide: 'left' })}
+          <g id="mnt-pad-callout">
+            <rect x="184" y="400" width="84" height="36" rx="8" fill="rgba(56,214,255,0.16)" stroke="${C.cyan}" stroke-width="1.8"/>
+            ${txt(226, 424, 'ТЕСТ ←', { size: 16, fill: C.cyan, weight: 800, anchor: 'middle' })}
+            <line x1="184" y1="418" x2="170" y2="418" stroke="${C.cyan}" stroke-width="2" marker-end="url(#arr-cyan)"/>
+          </g>
+          ${txt(251, 586, '• Вертикально, крышкой вниз', { size: 18, fill: C.text, anchor: 'middle' })}
+          ${txt(251, 618, '• Площадка «ТЕСТ» — к опоре!', { size: 19, fill: C.cyan, weight: 700, anchor: 'middle' })}
+          ${txt(251, 650, '• По направлению проводов ВЛ', { size: 18, fill: C.text, anchor: 'middle' })}
+        `)}
+
+        ${card('mnt-ban', 476, 98, 378, 580, `
+          ${txt(504, 136, 'УСТАНОВКА ЗАПРЕЩЕНА', { size: 15, fill: C.red, weight: 700 })}
+          ${[
+            ['Опора с кабельным', 'спуском', 172, 'кабель'],
+            ['Опора с', 'разъединителем', 338, 'разъед'],
+            ['Двухцепные', 'линии ВЛ', 504, '2цепи'],
+          ].map(([l1, l2, yy, kind]) => `
+            <g transform="translate(504, ${yy})">
+              <rect x="0" y="0" width="322" height="142" rx="12" fill="#17121b" stroke="${C.red}" stroke-width="1.5"/>
+              <line x1="48" y1="22" x2="48" y2="122" stroke="#64748b" stroke-width="8"/>
+              ${kind === 'кабель' ? '<path d="M48 36 L68 56 L68 122" fill="none" stroke="#f59e0b" stroke-width="4"/>' : ''}
+              ${kind === 'разъед' ? '<line x1="20" y1="40" x2="76" y2="40" stroke="#94a3b8" stroke-width="4"/><line x1="32" y1="40" x2="62" y2="24" stroke="#f59e0b" stroke-width="3.5"/>' : ''}
+              ${kind === '2цепи' ? '<line x1="16" y1="40" x2="80" y2="40" stroke="#94a3b8" stroke-width="3.5"/><line x1="16" y1="74" x2="80" y2="74" stroke="#94a3b8" stroke-width="3.5"/>' : ''}
+              <circle cx="48" cy="70" r="34" fill="none" stroke="${C.red}" stroke-width="4"/>
+              <line x1="24" y1="94" x2="72" y2="46" stroke="${C.red}" stroke-width="4"/>
+              ${txt(102, 65, l1, { size: 18, fill: C.text, weight: 700 })}
+              ${txt(102, 91, l2, { size: 18, fill: C.text, weight: 700 })}
+            </g>
+          `).join('')}
+        `)}
+
+        ${card('mnt-rod', 874, 98, 360, 580, `
+          ${txt(902, 136, 'ПРОВЕРКА ПОСЛЕ МОНТАЖА', { size: 15, fill: C.cyan, weight: 700 })}
+          <rect x="920" y="160" width="44" height="422" rx="4" fill="url(#pole-grad)" stroke="#334155"/>
+          <rect x="916" y="203" width="52" height="14" rx="2" fill="#e2e8f0" stroke="#475569"/>
+          ${bracketSvg(964, 210, 152, 122)}
+          ${iskraUnit('mnt-rod-unit', 1086, 232, { scale: 0.96, testSide: 'left' })}
+
+          <!-- стрелка направления подъёма снизу вверх -->
+          <g id="mnt-rod-arrow" opacity="0.8">
+            <line x1="984" y1="455" x2="984" y2="306" stroke="${C.amber}" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arr-amber)"/>
+          </g>
+
+          <!-- изолирующая штанга с ПВХ-насадкой (две заглушки, магнит внутри верхней части) -->
+          <g id="mnt-rod-arm" transform="translate(1024, 424)">
+            <!-- стержень изолирующей штанги -->
+            <rect x="-5.5" y="72" width="11" height="145" rx="3" fill="#eab308" stroke="#ca8a04" stroke-width="1.4"/>
+            <!-- ПВХ-насадка с двумя заглушками -->
+            ${nozzleTubeSvg({ r: 10.5, h: 72 })}
+          </g>
+
+          ${txt(1054, 618, 'Насадка с магнитом на штанге', { size: 18, fill: C.amber, weight: 700, anchor: 'middle' })}
+          ${txt(1054, 648, '2 серии: Белый → Зелёный', { size: 18, fill: C.green, weight: 700, anchor: 'middle' })}
+        `)}
+      `);
+    },
+    update(svg, state, lt, lf) {
+      const m = { orientation: 1, test_pad_inward: 1, prohibitions: 2, post_test_rod: 3 };
+      const active = m[state] || 1;
+      ['#mnt-orient', '#mnt-ban', '#mnt-rod'].forEach((id, idx) => {
+        const g = svg.querySelector(id);
+        if (!g) return;
+        const on = idx + 1 === active;
+        g.style.opacity = on ? '1' : '0.36';
+        const rect = g.querySelector('.card-bg');
+        if (rect) {
+          rect.setAttribute('stroke', on ? (idx === 1 ? C.red : C.cyan) : C.line);
+          rect.setAttribute('stroke-width', on ? '2.5' : '1.4');
+        }
+      });
+
+      const pad = svg.querySelector('#mnt-pad-callout');
+      if (pad) pad.style.opacity = state === 'test_pad_inward' ? '1' : '0.45';
+
+      const arm = svg.querySelector('#mnt-rod-arm');
+      const arrow = svg.querySelector('#mnt-rod-arrow');
+      if (arm) {
+        // Плавный подъём насадки с магнитом на штанге снизу вверх к площадке «ТЕСТ»
+        // Центр верхней заглушки: yPos + 6; центр площадки ТЕСТ: 232 + 65*0.96 = 294 -> yPos = 288
+        const k = state === 'post_test_rod' ? Math.min(1, lf * 3.2) : 0;
+        const yPos = 424 - k * 136;
+        arm.setAttribute('transform', `translate(1024, ${yPos.toFixed(1)})`);
+      }
+      if (arrow) arrow.style.opacity = state === 'post_test_rod' ? '0.85' : '0.25';
+
+      if (state === 'post_test_rod' && lf >= 0.28) {
+        const wg = whiteGreenCycle(lt);
+        setLed(svg, '#mnt-rod-unit', wg.color, wg.level);
+      } else {
+        setLed(svg, '#mnt-rod-unit', C.white, 0);
+      }
+    }
+  };
+
+  /* ======================================================================
+     8. OPERATION — Принцип работы при КЗ и поиск места повреждения
+     ====================================================================== */
+  const operation = {
+    states: ['placement', 'fault_current', 'red_flashes', 'patrol_locate', 'reset_24h', 'apv_6h'],
+    render() {
+      // Равномерный шаг опор на основной линии и на всех отпайках: S = 90 px.
+      // Первая опора на отпайке после поворотного/ответвительного узла ближе к магистрали: d0 = 36 px.
+      const yMain = 254;
+      const S = 90;
+      const d0 = 36;
+      const mainPoles = Array.from({ length: 10 }, (_, i) => 258 + i * S); // 258..1068
+
+      function branchPt(x0, y0, deg, dist) {
+        const rad = (deg * Math.PI) / 180;
+        return [x0 + Math.cos(rad) * dist, y0 + Math.sin(rad) * dist];
+      }
+
+      // side: +1 — индикатор со стороны (левее/ниже для отпаек вниз), -1 — с другой стороны
+      function indOffset(deg, dist, side = 1) {
+        const rad = (deg * Math.PI) / 180;
+        return [-Math.sin(rad) * dist * side, Math.cos(rad) * dist * side];
+      }
+
+      function makeBranch(x0, deg, poleDists, endDist, indSide = 1, indDist = 27) {
+        const end = branchPt(x0, yMain, deg, endDist);
+        const [ox, oy] = indOffset(deg, indDist, indSide);
+        const pts = poleDists.map((d) => {
+          const [px, py] = branchPt(x0, yMain, deg, d);
+          return { px, py, ix: px + ox, iy: py + oy };
+        });
+        return { x0, y0: yMain, end, pts, deg };
+      }
+
+      // 4 отпайки: у всех первая опора на d0=36 px, далее строго через шаг S=90 px
+      const br1 = makeBranch(mainPoles[1], 54, [d0, d0 + S], d0 + S + 26, 1, 26);           // исправная вниз
+      const br2 = makeBranch(mainPoles[4], -50, [d0, d0 + S], d0 + S + 26, -1, 26);         // исправная вверх
+      const br3 = makeBranch(mainPoles[7], 48, [d0, d0 + S, d0 + 2 * S], d0 + 2 * S + 22, 1, 28); // АВАРИЙНАЯ вниз
+      const br4 = makeBranch(mainPoles[9], -50, [d0, d0 + S], d0 + S + 26, -1, 26);         // исправная вверх
+
+      const faultPt = branchPt(br3.x0, yMain, br3.deg, d0 + S + S * 0.5);
+      const fx = faultPt[0].toFixed(1);
+      const fy = faultPt[1].toFixed(1);
+
+      const tripIndicators = [
+        [mainPoles[0], yMain + 36],
+        [mainPoles[2], yMain + 36],
+        [mainPoles[3], yMain + 36],
+        [mainPoles[5], yMain + 36],
+        [mainPoles[6], yMain + 36],
+        [br3.pts[0].ix, br3.pts[0].iy],
+        [br3.pts[1].ix, br3.pts[1].iy],
+      ];
+
+      const idleIndicators = [
+        [mainPoles[8], yMain + 36],
+        [br3.pts[2].ix, br3.pts[2].iy],
+        ...br1.pts.map((p) => [p.ix, p.iy]),
+        ...br2.pts.map((p) => [p.ix, p.iy]),
+        ...br4.pts.map((p) => [p.ix, p.iy]),
+      ];
+
+      const branchPoles = [...br1.pts, ...br2.pts, ...br3.pts, ...br4.pts];
+
+      return frame('08', 'Принцип работы при КЗ и поиск места повреждения', `
+        ${card('op-map', 46, 98, 1188, 434, `
+          <g id="op-substation">
+            <circle cx="96" cy="${yMain}" r="24" fill="none" stroke="${C.wire}" stroke-width="2.8"/>
+            <circle cx="128" cy="${yMain}" r="24" fill="none" stroke="${C.wire}" stroke-width="2.8"/>
+            <rect x="174" y="${yMain - 17}" width="30" height="34" rx="4" fill="#0d2238" stroke="${C.cyan}" stroke-width="2"/>
+            ${txt(112, yMain + 48, 'Подстанция', { size: 16, fill: C.muted, anchor: 'middle' })}
+            ${txt(112, yMain + 69, '6–10 кВ', { size: 15, fill: C.cyan, weight: 700, anchor: 'middle' })}
+          </g>
+
+          <!-- Основная линия и отпайки -->
+          <line x1="152" y1="${yMain}" x2="1192" y2="${yMain}" stroke="${C.wire}" stroke-width="4.5"/>
+          ${[br1, br2, br4].map((b) => `<line x1="${b.x0}" y1="${b.y0}" x2="${b.end[0].toFixed(1)}" y2="${b.end[1].toFixed(1)}" stroke="${C.wire}" stroke-width="3"/>`).join('')}
+          <line x1="${br3.x0}" y1="${br3.y0}" x2="${br3.end[0].toFixed(1)}" y2="${br3.end[1].toFixed(1)}" stroke="${C.wire}" stroke-width="3.6"/>
+
+          <!-- Ток КЗ: от подстанции по магистрали и поворот на аварийную отпайку до места КЗ -->
+          <path id="op-fault-path" d="M204 ${yMain} L${br3.x0} ${yMain} L${fx} ${fy}" fill="none" stroke="${C.amber}" stroke-width="7" stroke-dasharray="18 14" stroke-linejoin="round" opacity="0"/>
+
+          <!-- Опоры основной линии и отпаек -->
+          ${mainPoles.map((px) => `<circle cx="${px}" cy="${yMain}" r="5.5" fill="${C.text}"/>`).join('')}
+          ${branchPoles.map((p) => `<circle cx="${p.px.toFixed(1)}" cy="${p.py.toFixed(1)}" r="4.8" fill="${C.text}"/>`).join('')}
+
+          <!-- Зона поиска КЗ на аварийной отпайке -->
+          <g id="op-zone" opacity="0">
+            <rect x="924" y="336" width="130" height="120" rx="12" fill="rgba(255,59,83,0.14)" stroke="${C.red}" stroke-width="2" stroke-dasharray="6 4"/>
+            ${txt(1068, 386, 'Участок отпайки', { size: 16, fill: C.red, weight: 700 })}
+            ${txt(1068, 408, 'с местом КЗ', { size: 16, fill: C.red, weight: 700 })}
+          </g>
+
+          <!-- Место КЗ на отпайке (крестик повёрнут на 45°, чтобы не сливаться с проводом отпайки) -->
+          <g id="op-fault-mark" transform="translate(${fx}, ${fy})">
+            <g transform="rotate(45)">
+              <line x1="-11" y1="-11" x2="11" y2="11" stroke="${C.amber}" stroke-width="4.4"/>
+              <line x1="11" y1="-11" x2="-11" y2="11" stroke="${C.amber}" stroke-width="4.4"/>
+            </g>
+            ${txt(22, 6, 'Место КЗ', { size: 16, fill: C.amber, weight: 700 })}
+          </g>
+
+          <!-- Сработавшие индикаторы (5 на магистрали + 2 на аварийной отпайке до места КЗ) -->
+          ${tripIndicators.map(([ix, iy], i) => `
+            <g class="op-ikz-trip" data-idx="${i}" transform="translate(${ix.toFixed(1)}, ${iy.toFixed(1)})">
+              <circle class="op-glow" cx="0" cy="0" r="21" fill="${C.red}" opacity="0" filter="url(#glow-led)"/>
+              <circle class="op-dot" cx="0" cy="0" r="10.5" fill="#1e293b" stroke="${C.cyan}" stroke-width="2"/>
+            </g>
+          `).join('')}
+
+          <!-- Несработавшие индикаторы (за узлом на магистрали, за КЗ на отпайке и на здоровых отпайках) -->
+          ${idleIndicators.map(([ix, iy]) => `
+            <g class="op-ikz-idle" transform="translate(${ix.toFixed(1)}, ${iy.toFixed(1)})">
+              <circle cx="0" cy="0" r="9.5" fill="#1e293b" stroke="${C.muted}" stroke-width="2"/>
+            </g>
+          `).join('')}
+
+          ${txt(736, 128, 'Отпайки', { size: 16.5, fill: C.muted, anchor: 'middle' })}
+
+          <g id="op-step-2km">
+            <line x1="${mainPoles[5]}" y1="336" x2="${mainPoles[6]}" y2="336" stroke="${C.cyan}" stroke-width="2" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+            ${txt((mainPoles[5] + mainPoles[6]) / 2, 362, 'шаг ≤ 2 км', { size: 16, fill: C.cyan, weight: 700, anchor: 'middle' })}
+          </g>
+
+          <!-- Дорожка и компактный движок обхода ВЛ с поворотом на аварийную отпайку -->
+          <path id="op-patrol-track" d="M235 336 L844 336 L916 414" fill="none" stroke="${C.cyan}" stroke-width="1.9" stroke-dasharray="5 4" stroke-linejoin="round" marker-end="url(#arr-cyan)" opacity="0"/>
+          <g id="op-patrol" transform="translate(250, 336)" opacity="0">
+            <rect x="-43" y="-12" width="86" height="24" rx="12" fill="#0d253d" stroke="${C.cyan}" stroke-width="1.6"/>
+            ${txt(0, 4.5, 'Обход ВЛ →', { size: 12, fill: C.cyan, weight: 700, anchor: 'middle' })}
+          </g>
+
+          <line x1="68" y1="468" x2="1212" y2="468" stroke="${C.line}" stroke-width="1" opacity="0.65"/>
+          <circle cx="96" cy="496" r="8.5" fill="${C.red}"/>
+          ${txt(114, 502, 'Сработавшие индикаторы (красные вспышки каждые 10 с)', { size: 16, fill: C.text })}
+          <circle cx="634" cy="496" r="8.5" fill="#1e293b" stroke="${C.muted}" stroke-width="2"/>
+          ${txt(652, 502, 'Несработавшие индикаторы', { size: 16, fill: C.muted })}
+          <circle cx="928" cy="496" r="5" fill="${C.text}"/>
+          ${txt(944, 502, 'Опоры ВЛ', { size: 16, fill: C.muted })}
+          <g transform="translate(1062, 496)">
+            <line x1="-6" y1="-6" x2="6" y2="6" stroke="${C.amber}" stroke-width="2.8"/>
+            <line x1="6" y1="-6" x2="-6" y2="6" stroke="${C.amber}" stroke-width="2.8"/>
+          </g>
+          ${txt(1078, 502, 'Место КЗ', { size: 16, fill: C.amber, weight: 600 })}
+        `)}
+
+        ${card('op-24h', 46, 550, 580, 126, `
+          ${txt(74, 590, 'ОТКЛЮЧЁННАЯ ЛИНИЯ', { size: 15, fill: C.red, weight: 700 })}
+          ${txt(74, 628, '24 часа', { size: 32, fill: C.red, weight: 800 })}
+          ${txt(214, 624, 'автоматический сброс или при подаче U', { size: 19, fill: C.text })}
+          ${txt(74, 656, 'Ручной сброс в любой момент — насадкой с магнитом', { size: 16, fill: C.muted })}
+        `)}
+
+        ${card('op-6h', 654, 550, 580, 126, `
+          ${txt(682, 590, 'УСПЕШНОЕ АПВ — ВЛ ПОД НАПРЯЖЕНИЕМ', { size: 15, fill: C.amber, weight: 700 })}
+          ${txt(682, 628, '6 часов', { size: 32, fill: C.amber, weight: 800 })}
+          ${txt(822, 624, 'сохранение сигнализации после АПВ', { size: 19, fill: C.text })}
+          ${txt(682, 656, 'Позволяет найти место самоустранившегося замыкания', { size: 16, fill: C.muted })}
+        `)}
+      `);
+    },
+    update(svg, state, lt, lf, tt) {
+      const fPath = svg.querySelector('#op-fault-path');
+      if (fPath) {
+        fPath.style.opacity = state !== 'placement' ? '0.92' : '0';
+        fPath.setAttribute('stroke-dashoffset', (-tt * 95).toFixed(1));
+      }
+
+      // При fault_current ток КЗ сразу вызывает волну срабатывания по 5 индикаторам магистрали и 2 на отпайке
+      const isFaultStep = state === 'fault_current';
+      const trippedAll = state === 'red_flashes' || state === 'patrol_locate' || state === 'reset_24h' || state === 'apv_6h';
+      const p = (isFaultStep || trippedAll) ? pulse(tt, 1.8, 0.55) : 0;
+      svg.querySelectorAll('.op-ikz-trip').forEach((g) => {
+        const idx = Number(g.getAttribute('data-idx') || 0);
+        const active = trippedAll || (isFaultStep && lt >= idx * 0.08);
+        const dot = g.querySelector('.op-dot');
+        const gl = g.querySelector('.op-glow');
+        if (dot) dot.setAttribute('fill', active ? C.red : '#1e293b');
+        if (gl) gl.setAttribute('opacity', active ? (0.35 + p * 0.65).toFixed(2) : '0');
+      });
+
+      const showZone = state === 'patrol_locate' || state === 'reset_24h' || state === 'apv_6h';
+      const zone = svg.querySelector('#op-zone');
+      if (zone) zone.style.opacity = showZone ? '1' : '0';
+
+      const fmTxt = svg.querySelector('#op-fault-mark text');
+      if (fmTxt) fmTxt.style.opacity = showZone ? '0' : '1';
+
+      const isPatrol = state === 'patrol_locate';
+      const step2km = svg.querySelector('#op-step-2km');
+      if (step2km) step2km.style.opacity = isPatrol ? '0' : '1';
+
+      const track = svg.querySelector('#op-patrol-track');
+      if (track) track.style.opacity = isPatrol ? '0.72' : '0';
+
+      const patrol = svg.querySelector('#op-patrol');
+      if (patrol) {
+        patrol.style.opacity = isPatrol ? '1' : '0';
+        const prog = Math.min(1, lf * 1.25);
+        // 0..0.78 — движение вдоль магистрали (x: 250 -> 828, y: 336)
+        // 0.78..1.0 — поворот на аварийную отпайку к зоне КЗ ((828, 336) -> (874, 396))
+        let px, py, onBranch = false;
+        if (prog <= 0.78) {
+          const u = prog / 0.78;
+          px = 250 + u * 578;
+          py = 336;
+        } else {
+          const u = (prog - 0.78) / 0.22;
+          px = 828 + u * 46;
+          py = 336 + u * 60;
+          onBranch = true;
+        }
+        patrol.setAttribute('transform', `translate(${px.toFixed(1)}, ${py.toFixed(1)})`);
+        const pTxt = patrol.querySelector('text');
+        if (pTxt) pTxt.textContent = onBranch ? 'Обход ВЛ ↘' : 'Обход ВЛ →';
+      }
+
+      const c24 = svg.querySelector('#op-24h');
+      const c6 = svg.querySelector('#op-6h');
+      if (c24) {
+        c24.style.opacity = state === 'reset_24h' ? '1' : '0.45';
+        c24.querySelector('.card-bg').setAttribute('stroke', state === 'reset_24h' ? C.red : C.line);
+      }
+      if (c6) {
+        c6.style.opacity = state === 'apv_6h' ? '1' : '0.45';
+        c6.querySelector('.card-bg').setAttribute('stroke', state === 'apv_6h' ? C.amber : C.line);
+      }
+    }
+  };
+
+  /* ======================================================================
+     9. SIGNALS — Световые сигналы и управление магнитом
+     ====================================================================== */
+  const signals = {
+    states: ['all_overview', 'sig_red', 'sig_white_green', 'sig_manual_reset', 'sig_blue_off'],
+    render() {
+      const cols = [
+        { id: 'sig-1', x: 46, num: 'РЕЖИМ 1', title: 'Авария КЗ', color: C.red, badge: 'Автоматически при токе ≥ 50 А', l1: 'Красные вспышки', l2: 'каждые 10 секунд', l3: '24 ч (откл.) / 6 ч (АПВ)' },
+        { id: 'sig-2', x: 344, num: 'РЕЖИМ 2', title: 'Самоконтроль', color: C.green, badge: 'Насадка с магнитом (1–3 с)', l1: '2 серии вспышек:', l2: 'Белый → Зелёный', l3: 'Проверка цепей и батареи' },
+        { id: 'sig-3', x: 642, num: 'РЕЖИМ 3', title: 'Ручной сброс', color: C.cyan, badge: 'Насадка на штанге (1–3 с)', l1: 'Гасит аварию', l2: 'Красная индикация OFF', l3: 'Переход в контроль тока' },
+        { id: 'sig-4', x: 940, num: 'РЕЖИМ 4', title: 'Выключение', color: C.ledBlue, badge: 'Насадка у «ТЕСТ» (10–15 с)', l1: 'Синие вспышки', l2: 'Прибор обесточен', l3: 'Для снятия и хранения' },
+      ];
+      return frame('09', 'Световые сигналы и управление магнитом', `
+        ${cols.map((c, idx) => card(c.id, c.x, 102, 282, 574, `
+          ${txt(c.x + 141, 140, c.num, { size: 15, fill: c.color, weight: 800, anchor: 'middle' })}
+          ${txt(c.x + 141, 174, c.title, { size: 25, fill: C.text, weight: 700, anchor: 'middle' })}
+          <rect x="${c.x + 20}" y="192" width="242" height="36" rx="8" fill="rgba(255,255,255,0.05)" stroke="${c.color}" stroke-opacity="0.5"/>
+          ${txt(c.x + 141, 216, c.badge, { size: 14.5, fill: c.color, weight: 700, anchor: 'middle' })}
+          ${iskraUnit(`sig-unit-${idx + 1}`, c.x + 146, 260, { scale: 1.05, testSide: 'left' })}
+          ${idx > 0 ? `
+            <g class="sig-magnet" transform="translate(${c.x + 84}, 322)">
+              ${nozzleTubeSvg({ r: 8, h: 52 })}
+            </g>
+          ` : ''}
+          <line x1="${c.x + 22}" y1="484" x2="${c.x + 260}" y2="484" stroke="${C.line}"/>
+          ${txt(c.x + 141, 526, c.l1, { size: 20, fill: c.color, weight: 700, anchor: 'middle' })}
+          ${txt(c.x + 141, 562, c.l2, { size: 19, fill: C.text, weight: 600, anchor: 'middle' })}
+          ${txt(c.x + 141, 608, c.l3, { size: 16, fill: C.muted, anchor: 'middle' })}
+        `)).join('')}
+      `);
+    },
+    update(svg, state, lt, lf) {
+      const m = { all_overview: 0, sig_red: 1, sig_white_green: 2, sig_manual_reset: 3, sig_blue_off: 4 };
+      const cur = m[state] || 0;
+      for (let i = 1; i <= 4; i++) {
+        const g = svg.querySelector(`#sig-${i}`);
+        if (!g) continue;
+        const active = cur === 0 || cur === i;
+        g.style.opacity = active ? '1' : '0.32';
+        const rect = g.querySelector('.card-bg');
+        if (rect) {
+          rect.setAttribute('stroke', cur === i ? C.cyan : C.line);
+          rect.setAttribute('stroke-width', cur === i ? '2.5' : '1.4');
+        }
+      }
+      // Вспышки работают только на активной вкладке; на обзорном слайде и неактивных вкладках светодиоды выключены
+      setLed(svg, '#sig-unit-1', C.red, cur === 1 ? pulse(lt, 1.6, 0.78, 0.15) : 0);
+      const wg = whiteGreenCycle(lt);
+      setLed(svg, '#sig-unit-2', wg.color, cur === 2 ? wg.level : 0);
+      const resetFade = Math.max(0, 1 - lf * 1.85);
+      setLed(svg, '#sig-unit-3', C.red, cur === 3 ? resetFade * pulse(lt, 1.4, 0.72, 0.15) : 0);
+      setLed(svg, '#sig-unit-4', C.ledBlue, cur === 4 ? pulse(lt, 1.75, 0.85, 0.15) : 0);
+    }
+  };
+
+  /* ======================================================================
+     10. MAINTENANCE — Эксплуатация и срок службы + финал
+     ====================================================================== */
+  const maintenance = {
+    states: ['no_to', 'repair', 'extend_10y', 'outro'],
+    render(assets) {
+      const photoHref = assets.iskra_photo || '';
+      return frame('10', 'Эксплуатация и срок службы', `
+        <g id="mntn-grid">
+          ${card('m-1', 46, 108, 380, 560, `
+            ${txt(74, 152, 'ОБСЛУЖИВАНИЕ', { size: 15, fill: C.cyan, weight: 700 })}
+            ${txt(74, 194, 'Не требует ТО', { size: 30, fill: C.text, weight: 800 })}
+            <circle cx="236" cy="312" r="64" fill="rgba(52,230,122,0.1)" stroke="${C.green}" stroke-width="2.5"/>
+            <path d="M206 312 L228 334 L268 290" fill="none" stroke="${C.green}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            ${txt(74, 434, 'При плановых обходах ВЛ:', { size: 19, fill: C.cyan, weight: 700 })}
+            ${txt(74, 474, '• внешний осмотр корпуса', { size: 19, fill: C.text })}
+            ${txt(74, 512, '• проверка крепежа на опоре', { size: 19, fill: C.text })}
+            ${txt(74, 550, '• тест насадкой с магнитом', { size: 19, fill: C.text })}
+            ${txt(74, 598, 'Батарея рассчитана на весь срок', { size: 16, fill: C.muted })}
+          `)}
+
+          ${card('m-2', 450, 108, 380, 560, `
+            ${txt(478, 152, 'СЕРВИС И РЕМОНТ', { size: 15, fill: C.amber, weight: 700 })}
+            ${txt(478, 194, 'При неисправности', { size: 30, fill: C.text, weight: 800 })}
+            <rect x="572" y="250" width="136" height="120" rx="14" fill="rgba(255,182,76,0.1)" stroke="${C.amber}" stroke-width="2"/>
+            ${txt(640, 304, 'В сервис', { size: 22, fill: C.amber, weight: 800, anchor: 'middle' })}
+            ${txt(640, 338, 'изготовителя', { size: 18, fill: C.text, anchor: 'middle' })}
+            ${txt(478, 434, 'Порядок действий:', { size: 19, fill: C.amber, weight: 700 })}
+            ${txt(478, 474, '1. Снять индикатор с опоры', { size: 19, fill: C.text })}
+            ${txt(478, 512, '2. Выключить насадкой (10–15 с)', { size: 19, fill: C.text })}
+            ${txt(478, 550, '3. Передать изготовителю', { size: 19, fill: C.text })}
+            ${txt(478, 598, 'Самостоятельный ремонт не требуется', { size: 16, fill: C.muted })}
+          `)}
+
+          ${card('m-3', 854, 108, 380, 560, `
+            ${txt(882, 152, 'РЕСУРС РАБОТЫ', { size: 15, fill: C.green, weight: 700 })}
+            ${txt(882, 194, 'Срок службы ≥ 10 лет', { size: 30, fill: C.text, weight: 800 })}
+            <circle cx="1044" cy="312" r="64" fill="rgba(56,214,255,0.1)" stroke="${C.cyan}" stroke-width="2.5"/>
+            ${txt(1044, 326, '10+', { size: 42, fill: C.cyan, weight: 800, anchor: 'middle' })}
+            ${txt(882, 434, 'Продление эксплуатации:', { size: 19, fill: C.green, weight: 700 })}
+            ${txt(882, 474, 'По истечении 10 лет при', { size: 19, fill: C.text })}
+            ${txt(882, 508, 'успешном тестировании', { size: 19, fill: C.text })}
+            ${txt(882, 542, 'срок службы продлевается', { size: 19, fill: C.green, weight: 700 })}
+            ${txt(882, 598, 'До следующего контрольного теста', { size: 16, fill: C.muted })}
+          `)}
+        </g>
+
+        <g id="mntn-outro" opacity="0">
+          <rect x="48" y="108" width="530" height="552" rx="18" fill="#ffffff" stroke="${C.cyan}" stroke-width="2.2"/>
+          ${photoHref ? `<image href="${photoHref}" x="66" y="136" width="494" height="410" preserveAspectRatio="xMidYMid meet"/>` : ''}
+          <rect x="68" y="564" width="490" height="72" rx="12" fill="#0b1628"/>
+          ${txt(313, 598, 'Индикатор короткого замыкания «Искра»', { size: 20, fill: C.text, weight: 700, anchor: 'middle' })}
+          ${txt(313, 624, 'НПЦ Электробезопасность', { size: 16, fill: C.cyan, anchor: 'middle' })}
+
+          ${card('outro-summary', 608, 108, 624, 552, `
+            ${txt(642, 156, 'КЛЮЧЕВЫЕ ПРЕИМУЩЕСТВА И ПАРАМЕТРЫ', { size: 16, fill: C.cyan, weight: 700 })}
+            ${txt(642, 206, 'Надёжная локализация КЗ на ВЛ 6–10 кВ', { size: 27, fill: C.text, weight: 800 })}
+            ${[
+              ['Монтаж', 'На опору под провода (h = 1,0 м / 1,5 м)'],
+              ['Срабатывание', 'Ток ≥ 50 А, длительность ≥ 20 мс'],
+              ['Индикация', '360°, до 150 м днём / 500 м ночью'],
+              ['Длительность', '24 ч (откл. ВЛ) / 6 ч (успешное АПВ)'],
+              ['Самоконтроль', 'Моделирование поля КЗ (белый → зелёный)'],
+              ['Защита и ресурс', 'IP 65 · срок службы ≥ 10 лет'],
+            ].map(([k, v], idx) => {
+              const yy = 274 + idx * 62;
+              return `<rect x="642" y="${yy - 34}" width="556" height="50" rx="10" fill="rgba(56,214,255,0.06)" stroke="${C.line}"/>
+                      ${txt(662, yy - 2, k, { size: 17, fill: C.cyan, weight: 700 })}
+                      ${txt(1178, yy - 2, v, { size: 17, fill: C.text, weight: 600, anchor: 'end' })}`;
+            }).join('')}
+          `)}
+        </g>
+      `);
+    },
+    update(svg, state) {
+      const isOutro = state === 'outro';
+      show(svg, '#mntn-grid', !isOutro);
+      show(svg, '#mntn-outro', isOutro);
+      if (!isOutro) {
+        const m = { no_to: 1, repair: 2, extend_10y: 3 };
+        const cur = m[state] || 1;
+        for (let i = 1; i <= 3; i++) {
+          const g = svg.querySelector(`#m-${i}`);
+          if (!g) continue;
+          g.style.opacity = i === cur ? '1' : '0.38';
+          const rect = g.querySelector('.card-bg');
+          if (rect) {
+            rect.setAttribute('stroke', i === cur ? C.cyan : C.line);
+            rect.setAttribute('stroke-width', i === cur ? '2.5' : '1.4');
+          }
+        }
+      }
+    }
+  };
+
+  return {
+    intro,
+    device,
+    specs,
+    kit,
+    pretest,
+    heights,
+    mounting,
+    operation,
+    signals,
+    maintenance,
+  };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const params = new URLSearchParams(window.location.search);
+  const RENDER_MODE = params.get('render') === '1';
+  if (RENDER_MODE) document.body.classList.add('render-mode');
+
+  const SCENES = window.ISKRA_SCENES || {};
+  const cues = MANIFEST.cues || [];
+  const chapters = MANIFEST.chapters || [];
+  const totalDuration = Number(MANIFEST.total_duration) || 1;
+  const hasAudio = Boolean(MANIFEST.audio);
+
+  const $ = (id) => document.getElementById(id);
+  const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+
+  $('lessonTitle').textContent = MANIFEST.title || 'Индикатор короткого замыкания «Искра»';
+  $('metaDuration').textContent = fmt(totalDuration);
+  $('metaStats').textContent = `${chapters.length} разделов · ${cues.length} фраз`;
+  $('metaAudio').textContent = hasAudio ? 'Синхронизация по озвучке' : 'Без звука · темп расчётный';
+  $('chapterCount').textContent = String(chapters.length);
+
+  const audioEl = $('audio');
+  if (hasAudio) {
+    audioEl.src = MANIFEST.audio;
+  } else if ($('volWrap')) {
+    $('volWrap').hidden = true;
+  }
+
+  // Построение оглавления
+  const chapterList = $('chapterList');
+  const chNodes = new Map();
+  const cueBtns = [];
+
+  chapters.forEach((ch) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'chapter';
+    const head = document.createElement('button');
+    head.type = 'button';
+    head.className = 'chapter-head';
+    head.innerHTML = `<span class="chapter-name">${ch.title}</span><span class="chapter-time">${fmt(ch.start)}</span>`;
+    head.addEventListener('click', () => {
+      wrap.classList.toggle('open');
+      seek(ch.start);
+    });
+
+    const list = document.createElement('div');
+    list.className = 'chapter-cues';
+    cues.filter((c) => c.chapter_index === ch.index).forEach((c) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cue-btn';
+      btn.dataset.idx = String(c.index);
+      const shortTxt = c.subtitle.length > 42 ? c.subtitle.slice(0, 41) + '…' : c.subtitle;
+      btn.innerHTML = `<span class="cue-dot"></span><span class="cue-label">${shortTxt}</span><span class="cue-dur">${c.duration.toFixed(1)}с</span>`;
+      btn.addEventListener('click', () => seek(c.start));
+      list.appendChild(btn);
+      cueBtns.push(btn);
+    });
+
+    wrap.appendChild(head);
+    wrap.appendChild(list);
+    chapterList.appendChild(wrap);
+    chNodes.set(ch.index, wrap);
+  });
+
+  // Риски глав на таймлайне
+  const ticks = $('trackTicks');
+  chapters.slice(1).forEach((ch) => {
+    const t = document.createElement('div');
+    t.className = 'tick';
+    t.style.left = `${(ch.start / totalDuration) * 100}%`;
+    t.title = ch.title;
+    ticks.appendChild(t);
+  });
+
+  let pos = 0;
+  let playing = false;
+  let rate = 1;
+  let lastFrame = 0;
+  let currentSceneId = null;
+  let currentSvg = null;
+  let currentCueIdx = -1;
+
+  function findCue(t) {
+    for (let i = 0; i < cues.length; i++) {
+      if (t < cues[i].end - 1e-6) return cues[i];
+    }
+    return cues[cues.length - 1];
+  }
+
+  function renderAt(t) {
+    pos = Math.max(0, Math.min(totalDuration, t));
+    const cue = findCue(pos);
+    if (!cue) return;
+
+    const sceneDef = SCENES[cue.scene];
+    if (sceneDef && currentSceneId !== cue.scene) {
+      currentSceneId = cue.scene;
+      $('scene').innerHTML = sceneDef.render(ISKRA_ASSETS);
+      currentSvg = $('scene').querySelector('svg');
+    }
+
+    const localTime = Math.max(0, pos - cue.start);
+    const localFrac = Math.max(0, Math.min(1, localTime / Math.max(0.01, cue.duration)));
+    if (sceneDef && currentSvg && typeof sceneDef.update === 'function') {
+      sceneDef.update(currentSvg, cue.state, localTime, localFrac, pos);
+    }
+
+    if (currentCueIdx !== cue.index) {
+      currentCueIdx = cue.index;
+      $('chapterBadge').textContent = cue.chapter_title;
+      $('stepBadge').textContent = `${cue.index + 1} / ${cues.length}`;
+      $('subChapter').textContent = cue.chapter_title;
+      $('subState').textContent = `${cue.scene}/${cue.state}`;
+      $('subIndex').textContent = `Фраза ${cue.index + 1} из ${cues.length}`;
+      $('subText').textContent = cue.subtitle;
+
+      chNodes.forEach((node, idx) => node.classList.toggle('active', idx === cue.chapter_index));
+      cueBtns.forEach((btn, idx) => {
+        const on = idx === cue.index;
+        btn.classList.toggle('active', on);
+        if (on && !RENDER_MODE) btn.scrollIntoView({ block: 'nearest' });
+      });
+    }
+
+    const pct = (pos / totalDuration) * 100;
+    $('trackFill').style.width = `${pct}%`;
+    $('trackThumb').style.left = `${pct}%`;
+    $('timeLabel').textContent = `${fmt(pos)} / ${fmt(totalDuration)}`;
+    $('track').setAttribute('aria-valuenow', String(Math.round(pct)));
+  }
+
+  function seek(t) {
+    const clamped = Math.max(0, Math.min(totalDuration, t));
+    if (hasAudio && audioEl.readyState >= 1) {
+      audioEl.currentTime = clamped;
+    }
+    renderAt(clamped);
+  }
+
+  function setPlaying(on) {
+    playing = on;
+    $('player').classList.toggle('is-playing', playing);
+    $('playBtn').textContent = playing ? '⏸' : '▶';
+    if (playing && pos >= totalDuration - 0.05) seek(0);
+    if (hasAudio) {
+      if (playing) {
+        audioEl.playbackRate = rate;
+        audioEl.play().catch(() => {});
+      } else {
+        audioEl.pause();
+      }
+    }
+    if (playing) {
+      lastFrame = performance.now();
+      requestAnimationFrame(tick);
+    }
+  }
+
+  function tick(now) {
+    if (!playing) return;
+    if (hasAudio && !audioEl.paused) {
+      renderAt(audioEl.currentTime);
+      if (audioEl.ended || pos >= totalDuration) {
+        setPlaying(false);
+        return;
+      }
+    } else {
+      const dt = Math.min(0.1, (now - lastFrame) / 1000) * rate;
+      lastFrame = now;
+      if (pos + dt >= totalDuration) {
+        renderAt(totalDuration);
+        setPlaying(false);
+        return;
+      }
+      renderAt(pos + dt);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  $('playBtn').addEventListener('click', () => setPlaying(!playing));
+  $('bigPlay').addEventListener('click', (e) => { e.stopPropagation(); setPlaying(true); });
+  $('stage').addEventListener('click', () => { if (!RENDER_MODE) setPlaying(!playing); });
+  $('prevBtn').addEventListener('click', () => {
+    const idx = Math.max(0, currentCueIdx - 1);
+    seek(cues[idx].start);
+  });
+  $('nextBtn').addEventListener('click', () => {
+    const idx = Math.min(cues.length - 1, currentCueIdx + 1);
+    seek(cues[idx].start);
+  });
+
+  const muteBtn = $('muteBtn');
+  const volRange = $('volRange');
+  function syncVolUI() {
+    if (!muteBtn) return;
+    const isMuted = audioEl.muted || audioEl.volume === 0;
+    muteBtn.textContent = isMuted ? '🔇' : '🔊';
+    muteBtn.classList.toggle('muted', isMuted);
+  }
+  if (muteBtn && volRange) {
+    muteBtn.addEventListener('click', () => {
+      audioEl.muted = !audioEl.muted;
+      syncVolUI();
+    });
+    volRange.addEventListener('input', (e) => {
+      audioEl.volume = Number(e.target.value);
+      audioEl.muted = audioEl.volume === 0;
+      syncVolUI();
+    });
+    syncVolUI();
+  }
+
+  $('speed').addEventListener('change', (e) => {
+    rate = Number(e.target.value) || 1;
+    if (hasAudio) audioEl.playbackRate = rate;
+  });
+
+  $('textBtn').addEventListener('click', () => {
+    const on = $('player').classList.toggle('show-text');
+    $('textBtn').setAttribute('aria-pressed', String(on));
+  });
+
+  $('fsBtn').addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else $('player').requestFullscreen?.();
+  });
+
+  // Скраббинг по шкале
+  const track = $('track');
+  function scrub(clientX) {
+    const rect = track.getBoundingClientRect();
+    const frac = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+    seek(frac * totalDuration);
+  }
+  let dragging = false;
+  track.addEventListener('pointerdown', (e) => { dragging = true; track.setPointerCapture(e.pointerId); scrub(e.clientX); });
+  track.addEventListener('pointermove', (e) => { if (dragging) scrub(e.clientX); });
+  track.addEventListener('pointerup', () => { dragging = false; });
+
+  document.addEventListener('keydown', (e) => {
+    if (RENDER_MODE) return;
+    if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); }
+    else if (e.code === 'ArrowLeft') { e.preventDefault(); seek(pos - 3); }
+    else if (e.code === 'ArrowRight') { e.preventDefault(); seek(pos + 3); }
+    else if (e.code === 'Home') { e.preventDefault(); seek(0); }
+    else if (e.code === 'End') { e.preventDefault(); seek(totalDuration); }
+    else if (e.key === '[' || e.key === 'х') { $('prevBtn').click(); }
+    else if (e.key === ']' || e.key === 'ъ') { $('nextBtn').click(); }
+    else if (e.key.toLowerCase() === 't' || e.key.toLowerCase() === 'е') { $('textBtn').click(); }
+    else if (e.key.toLowerCase() === 'm' || e.key.toLowerCase() === 'ь') { if (hasAudio && muteBtn) muteBtn.click(); }
+    else if (e.key.toLowerCase() === 'f' || e.key.toLowerCase() === 'а') { $('fsBtn').click(); }
+  });
+
+  // API для покадрового рендера MP4 и авто-QA
+  window.__ISKRA_RENDER = {
+    duration: totalDuration,
+    totalCues: cues.length,
+    seek(t) {
+      playing = false;
+      renderAt(t);
+    },
+    getState() {
+      const c = findCue(pos);
+      return {
+        time: pos,
+        cueIndex: c ? c.index : -1,
+        scene: c ? c.scene : null,
+        state: c ? c.state : null,
+        hasSvg: Boolean($('scene').querySelector('svg')),
+      };
+    }
+  };
+
+  const initT = Number(params.get('t'));
+  renderAt(Number.isFinite(initT) && params.has('t') ? initT : 0);
+})();
+</script>
+</body>
+</html>

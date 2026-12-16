@@ -1,0 +1,204 @@
+(function () {
+  // ===== Mobile nav =====
+  const toggle = document.getElementById('mobileToggle');
+  const nav = document.getElementById('mainNav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  }
+
+  // ===== Scroll reveal animations =====
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && reveals.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+    reveals.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight + 120) {
+        el.classList.add('visible');
+      } else {
+        io.observe(el);
+      }
+    });
+  } else {
+    reveals.forEach((el) => el.classList.add('visible'));
+  }
+
+  // ===== Catalog category filter & search (index.html) =====
+  const filterPills = document.querySelectorAll('[data-cat-filter]');
+  const catalogCards = document.querySelectorAll('[data-product-cat]');
+  const searchInput = document.getElementById('catalogSearch');
+  let activeCat = 'all';
+
+  function applyCatalogFilter() {
+    const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    catalogCards.forEach((card) => {
+      const cat = card.getAttribute('data-product-cat') || '';
+      const text = (card.getAttribute('data-search-text') || card.textContent || '').toLowerCase();
+      const okCat = activeCat === 'all' || cat === activeCat;
+      const okText = !q || text.includes(q);
+      card.style.display = okCat && okText ? '' : 'none';
+    });
+  }
+
+  if (filterPills.length) {
+    filterPills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterPills.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.getAttribute('data-cat-filter') || 'all';
+        applyCatalogFilter();
+      });
+    });
+  }
+  if (searchInput) {
+    searchInput.addEventListener('input', applyCatalogFilter);
+  }
+
+  // ===== Hub tabs (Video / Online Manual / Downloads) =====
+  const hubTabs = document.querySelectorAll('[data-hub-tab]');
+  const hubPanels = document.querySelectorAll('[data-hub-panel]');
+  if (hubTabs.length && hubPanels.length) {
+    hubTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-hub-tab');
+        hubTabs.forEach((b) => b.classList.toggle('active', b === btn));
+        hubPanels.forEach((p) => p.classList.toggle('active', p.getAttribute('data-hub-panel') === id));
+      });
+    });
+  }
+
+  // Quick hero buttons that jump straight to a specific hub tab
+  document.querySelectorAll('[data-open-hub-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-open-hub-tab');
+      const targetTab = document.querySelector(`[data-hub-tab="${id}"]`);
+      if (targetTab) targetTab.click();
+    });
+  });
+
+  // ===== Inline Video Playlist Switcher (Vektor & Iskra) =====
+  const videoEl = document.getElementById('mainInlineVideo');
+  const videoTitleEl = document.getElementById('inlineVideoTitle');
+  const videoSubEl = document.getElementById('inlineVideoSub');
+  const videoPlayerLink = document.getElementById('inlinePlayerLink');
+  const videoDownloadLink = document.getElementById('inlineVideoDownload');
+  const playlistItems = document.querySelectorAll('[data-playlist-src]');
+
+  if (videoEl && playlistItems.length) {
+    playlistItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        playlistItems.forEach((it) => it.classList.remove('active'));
+        item.classList.add('active');
+
+        const src = item.getAttribute('data-playlist-src');
+        const poster = item.getAttribute('data-playlist-poster');
+        const title = item.getAttribute('data-playlist-title');
+        const sub = item.getAttribute('data-playlist-sub');
+        const player = item.getAttribute('data-playlist-player');
+
+        videoEl.pause();
+        videoEl.setAttribute('poster', poster || '');
+        videoEl.src = src;
+        videoEl.load();
+        if (videoTitleEl) videoTitleEl.textContent = title || '';
+        if (videoSubEl) videoSubEl.textContent = sub || '';
+        if (videoPlayerLink && player) videoPlayerLink.href = player;
+        if (videoDownloadLink && src) videoDownloadLink.href = src;
+      });
+    });
+  }
+
+  // ===== Embedded Manual Switcher (Vektor: RE / Field Trials) =====
+  const manualSwitchBtns = document.querySelectorAll('[data-manual-src]');
+  const manualFrame = document.getElementById('manualFrame');
+  const manualFullLink = document.getElementById('manualFullLink');
+  if (manualSwitchBtns.length && manualFrame) {
+    manualSwitchBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        manualSwitchBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const src = btn.getAttribute('data-manual-src');
+        if (src) {
+          manualFrame.src = src;
+          if (manualFullLink) manualFullLink.href = src;
+        }
+      });
+    });
+  }
+
+  // ===== Contacts city filter & copy requisites =====
+  const cityBtns = document.querySelectorAll('[data-city-filter]');
+  const repCards = document.querySelectorAll('[data-rep-city]');
+  if (cityBtns.length && repCards.length) {
+    cityBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cityBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const city = btn.getAttribute('data-city-filter');
+        repCards.forEach((card) => {
+          card.style.display = city === 'all' || card.getAttribute('data-rep-city') === city ? '' : 'none';
+        });
+      });
+    });
+  }
+
+  const copyReqBtn = document.getElementById('copyReqBtn');
+  if (copyReqBtn) {
+    copyReqBtn.addEventListener('click', () => {
+      const text = copyReqBtn.getAttribute('data-copy-text') || '';
+      if (navigator.clipboard && text) {
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = copyReqBtn.textContent;
+          copyReqBtn.textContent = '✓ Реквизиты скопированы';
+          setTimeout(() => (copyReqBtn.textContent = orig), 2000);
+        });
+      }
+    });
+  }
+
+  // ===== Image Lightbox =====
+  const modal = document.getElementById('imgModal');
+  const modalTitle = document.getElementById('imgModalTitle');
+  const modalBody = document.getElementById('imgModalBody');
+  const modalClose = document.getElementById('imgModalClose');
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('open');
+    if (modalBody) modalBody.innerHTML = '';
+  }
+
+  if (modal && modalClose) {
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+  }
+
+  document.querySelectorAll('[data-lightbox-src]').forEach((card) => {
+    card.addEventListener('click', () => {
+      if (!modal || !modalBody) return;
+      const src = card.getAttribute('data-lightbox-src');
+      const title = card.getAttribute('data-lightbox-title') || 'Изображение';
+      if (modalTitle) modalTitle.textContent = title;
+      modalBody.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = title;
+      modalBody.appendChild(img);
+      modal.classList.add('open');
+    });
+  });
+})();
