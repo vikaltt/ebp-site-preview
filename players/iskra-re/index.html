@@ -1,209 +1,576 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ИКЗ «Искра» · Видеопрезентация и инструкция (v2)</title>
-<style>
-:root{
-  --bg:#060b14; --panel:#0c1524; --panel-2:#111f35; --line:#1f3350;
-  --text:#eaf2fc; --muted:#8fa6c4; --accent:#5b9dff; --current:#38d6ff;
-  --radius:16px; --shadow:0 24px 60px rgba(0,0,0,.5);
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ИКЗ «Искра» — видеоинструкция по монтажу и эксплуатации — Электробезопасность-Вятка</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+  <style>
+:root {
+  --bg: #f4f7fc;
+  --surface: #ffffff;
+  --surface-soft: #f8fbff;
+  --border: #d7e3f2;
+  --border-hi: #a9c3e5;
+  --navy-950: #071940;
+  --navy-900: #0b2968;
+  --navy-800: #1346a8;
+  --blue: #155eef;
+  --blue-soft: #ebf3ff;
+  --accent: #ff6a1a;
+  --accent-hover: #e8580c;
+  --green: #0f8a53;
+  --green-soft: #eafaf2;
+  --text: #0c1e3c;
+  --text-body: #2c4364;
+  --muted: #5c7394;
+  --radius: 18px;
+  --shadow: 0 14px 38px rgba(11, 41, 104, 0.10);
 }
-*{box-sizing:border-box}
-html,body{height:100%}
-body{
-  margin:0;
-  background:
-    radial-gradient(1200px 600px at 72% -10%, rgba(56,214,255,.10), transparent 60%),
-    radial-gradient(900px 500px at 0% 100%, rgba(91,157,255,.08), transparent 60%),
-    var(--bg);
-  color:var(--text);
-  font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
-  -webkit-font-smoothing:antialiased;
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow-x: clip; }
+body {
+  font-family: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
 }
-[hidden]{display:none!important}
-.app{max-width:1540px;margin:0 auto;padding:22px clamp(14px,2.5vw,38px) 32px}
-.topbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
-.brand-mark{width:10px;height:10px;border-radius:50%;background:var(--current);box-shadow:0 0 0 4px rgba(56,214,255,.16),0 0 18px rgba(56,214,255,.8)}
-.topbar h1{font-size:clamp(18px,2vw,25px);font-weight:700;margin:0;flex:1 1 420px;line-height:1.25}
-.meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px}
-.meta span{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(16,29,49,.65);white-space:nowrap}
+a { color: inherit; text-decoration: none; }
+button, select { font-family: inherit; }
 
-.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
-.sidebar{
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  padding:12px;max-height:calc(100vh - 120px);overflow:auto;position:sticky;top:16px;
+/* Corporate Top Header */
+.pub-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: linear-gradient(95deg, var(--navy-950) 0%, var(--navy-900) 55%, #113b8e 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 24px rgba(7, 25, 64, 0.22);
 }
-.sidebar-head{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 12px;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
-.chapter{margin-bottom:8px}
-.chapter-head{
-  width:100%;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;
-  padding:9px 10px;background:none;border:0;color:var(--text);text-align:left;cursor:pointer;border-radius:10px;font:inherit;
+.pub-header-inner {
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
 }
-.chapter-head:hover{background:rgba(91,157,255,.09)}
-.chapter.active .chapter-head{background:rgba(56,214,255,.09)}
-.chapter.active .chapter-name{color:#fff}
-.chapter-name{font-size:13px;font-weight:650;line-height:1.35}
-.chapter-time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.chapter-cues{display:none;flex-direction:column;gap:2px;margin:4px 0 6px 6px;padding-left:8px;border-left:1px solid var(--line)}
-.chapter.active .chapter-cues,.chapter.open .chapter-cues{display:flex}
-.cue-btn{
-  display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:8px;align-items:center;
-  padding:6px 8px;border:0;background:none;color:var(--muted);text-align:left;cursor:pointer;border-radius:8px;font:inherit;font-size:12px;line-height:1.3;
+.pub-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
 }
-.cue-btn:hover{background:rgba(255,255,255,.04);color:var(--text)}
-.cue-btn.active{background:rgba(56,214,255,.12);color:var(--text)}
-.cue-dot{width:6px;height:6px;border-radius:50%;background:var(--line)}
-.cue-btn.active .cue-dot{background:var(--current);box-shadow:0 0 10px var(--current)}
-.cue-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cue-dur{font-size:10.5px;color:#6f86a5;font-variant-numeric:tabular-nums}
+.pub-logo {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.pub-title-wrap {
+  min-width: 0;
+}
+.pub-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(186, 230, 253, 0.85);
+}
+.pub-title {
+  margin: 1px 0 0;
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pub-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.pub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.15s, background 0.16s, border-color 0.16s;
+}
+.pub-btn:hover { transform: translateY(-1px); }
+.pub-btn-back {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+.pub-btn-back:hover { background: rgba(255, 255, 255, 0.22); }
+.pub-btn-dl {
+  background: var(--accent);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(255, 106, 26, 0.34);
+}
+.pub-btn-dl:hover { background: var(--accent-hover); }
 
-.player{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-.stage{position:relative;aspect-ratio:16/9;background:#050b14;overflow:hidden;cursor:pointer}
-.scene{position:absolute;inset:0}
-.scene svg{display:block;width:100%;height:100%}
-.stage-badges{position:absolute;top:12px;right:14px;display:flex;gap:8px;pointer-events:none;z-index:3}
-.badge{
-  padding:5px 10px;border-radius:999px;background:rgba(6,11,20,.72);
-  border:1px solid rgba(143,165,194,.22);color:var(--muted);font-size:11px;
-  font-variant-numeric:tabular-nums;backdrop-filter:blur(8px);
+/* Main Layout */
+.app {
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 20px 22px 32px;
 }
-.big-play{
-  position:absolute;right:18px;bottom:16px;width:54px;height:54px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.25);background:rgba(8,16,30,.66);color:#fff;
-  font-size:20px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(10px);
-  transition:opacity .2s,transform .2s;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:4;opacity:0;
+.layout {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
 }
-.stage:hover .big-play{opacity:1}
-.player.is-playing .big-play{opacity:0;pointer-events:none}
-
-/* Субтитры внизу (вне кадра сцены) */
-.subbar{
-  padding:14px 20px 14px;border-top:1px solid var(--line);background:rgba(9,17,31,.92);
-  min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:6px;
+.layout.no-sidebar {
+  grid-template-columns: minmax(0, 1080px);
+  justify-content: center;
 }
-.player:not(.show-text) .subbar{display:none}
-.sub-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
-.sub-tag{color:var(--current);font-weight:700;letter-spacing:.04em}
-.sub-state{font-family:Consolas,monospace;font-size:11px;padding:2px 7px;border-radius:6px;background:rgba(56,214,255,.1);color:#9be7ff;border:1px solid rgba(56,214,255,.22)}
-.sub-text{margin:0;font-size:clamp(16px,1.45vw,20px);line-height:1.45;color:#f1f6fd;font-weight:500}
 
-.controls{display:flex;align-items:center;gap:10px;padding:10px 16px 14px;border-top:1px solid rgba(31,51,80,.6)}
-.icon-btn{
-  width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
-  background:var(--panel-2);color:var(--text);cursor:pointer;font-size:15px;display:grid;place-items:center;flex:0 0 auto;
+/* Clean Stepper Sidebar (ONLY chapters — zero raw cue phrases!) */
+.sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  position: sticky;
+  top: 78px;
+  max-height: calc(100vh - 102px);
+  overflow-y: auto;
 }
-.icon-btn:hover{border-color:var(--accent);color:#fff}
-.icon-btn.text-btn[aria-pressed="true"]{border-color:var(--current);color:var(--current);background:rgba(56,214,255,.14)}
-.time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:86px;text-align:center}
-.track-wrap{flex:1;display:flex;align-items:center;min-width:90px}
-.track{position:relative;width:100%;height:22px;cursor:pointer;touch-action:none;display:flex;align-items:center}
-.track::before{content:"";position:absolute;left:0;right:0;height:6px;border-radius:999px;background:#1a2a42}
-.track-fill{position:absolute;left:0;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--current),var(--accent));width:0}
-.track-thumb{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(56,214,255,.25);left:0;transform:translateX(-50%)}
-.track-ticks{position:absolute;inset:0;pointer-events:none}
-.tick{position:absolute;top:50%;width:2px;height:12px;background:rgba(143,165,194,.45);transform:translate(-50%,-50%);border-radius:1px}
-.speed{background:var(--panel-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 10px;font:inherit;font-size:12px;cursor:pointer}
-.vol-wrap{display:flex;align-items:center;gap:6px;flex:0 0 auto}
-.vol{width:72px;accent-color:var(--current);cursor:pointer}
-.icon-btn.muted{border-color:var(--current);color:var(--current);background:rgba(56,214,255,.14)}
-.foot{margin-top:14px;color:#687f9d;font-size:12px;line-height:1.5}
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-head-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy-900);
+}
+.sidebar-head-dur {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.chapter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.step-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s, color 0.16s;
+}
+.step-btn:hover {
+  background: var(--surface-soft);
+  border-color: var(--border);
+  color: var(--navy-950);
+}
+.step-btn.active {
+  background: var(--blue-soft);
+  border-color: #93c5fd;
+  color: var(--navy-950);
+  box-shadow: 0 4px 12px rgba(21, 94, 239, 0.10);
+}
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--border-hi);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.step-btn.active .step-num {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+.step-btn.done .step-num {
+  background: var(--green-soft);
+  border-color: #86efac;
+  color: var(--green);
+}
+.step-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.32;
+}
+.step-time {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
 
-.player:fullscreen{width:100vw;height:100vh;display:flex;flex-direction:column;border-radius:0;background:#050b14;border:0}
-.player:fullscreen .stage{flex:1;aspect-ratio:auto;min-height:0}
-.player:fullscreen .subbar,.player:fullscreen .controls{flex:0 0 auto}
+/* Player Card */
+.player {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #050b14;
+  overflow: hidden;
+  cursor: pointer;
+}
+.scene { position: absolute; inset: 0; }
+.scene svg { display: block; width: 100%; height: 100%; }
 
-/* Режим чистого кадра 16:9 для рендера MP4 (?render=1) */
-body.render-mode{background:#050b14;overflow:hidden}
-body.render-mode .app{max-width:none;padding:0;margin:0;width:100vw;height:100vh}
-body.render-mode .topbar,
-body.render-mode .sidebar,
-body.render-mode .subbar,
-body.render-mode .controls,
-body.render-mode .foot,
-body.render-mode .stage-badges,
-body.render-mode .big-play{display:none!important}
-body.render-mode .layout{display:block;width:100vw;height:100vh}
-body.render-mode .player{border:0;border-radius:0;box-shadow:none;width:100vw;height:100vh;background:#050b14}
-body.render-mode .stage{width:100vw;height:100vh;aspect-ratio:auto;cursor:default}
+/* Centered Play overlay when paused */
+.big-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  background: rgba(11, 41, 104, 0.78);
+  color: #ffffff;
+  font-size: 28px;
+  padding-left: 5px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+  z-index: 4;
+}
+.big-play:hover {
+  transform: scale(1.08);
+  background: rgba(255, 106, 26, 0.92);
+  border-color: #ffffff;
+}
+.player.is-playing .big-play {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
 
-@media(max-width:1020px){
-  .layout{grid-template-columns:1fr}
-  .sidebar{position:static;max-height:360px;order:2}
-  .player{order:1}
+/* Clean Subtitles Panel (ZERO dev codes or phrase counters) */
+.subbar {
+  padding: 15px 22px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-soft);
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+}
+.player:not(.show-text) .subbar { display: none; }
+.sub-text {
+  margin: 0;
+  font-size: clamp(15px, 1.35vw, 18.5px);
+  line-height: 1.48;
+  color: var(--navy-950);
+  font-weight: 500;
+}
+
+/* Segmented Chapter Timeline */
+.timeline-box {
+  padding: 14px 18px 4px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  position: relative;
+}
+.seg-tooltip {
+  position: absolute;
+  bottom: calc(100% - 4px);
+  left: 0;
+  transform: translateX(-50%);
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: var(--navy-950);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+  box-shadow: 0 8px 22px rgba(7, 25, 64, 0.28);
+  z-index: 10;
+}
+.seg-tooltip.show { opacity: 1; }
+
+.seg-track {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+.seg-item {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: #dbe6f5;
+  overflow: hidden;
+  transition: height 0.14s ease, background 0.14s ease;
+}
+.seg-track:hover .seg-item { height: 9px; }
+.seg-item.active-seg { background: #c3daf7; }
+.seg-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--blue), #38bdf8);
+  border-radius: 999px;
+}
+.seg-item.active-seg .seg-fill {
+  background: linear-gradient(90deg, var(--accent), #ff8e3c);
+}
+
+/* Controls Row */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 18px 14px;
+  background: var(--surface);
+  flex-wrap: wrap;
+}
+.ctrl-left, .ctrl-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.icon-btn {
+  height: 38px;
+  min-width: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hi);
+  background: var(--surface-soft);
+  color: var(--navy-950);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.icon-btn:hover {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.icon-btn.play-primary {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #ffffff;
+  min-width: 44px;
+}
+.icon-btn.play-primary:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+.icon-btn.active-toggle {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.time-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+.step-pill {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy-800);
+  background: var(--blue-soft);
+  border: 1px solid #bfd6ff;
+  border-radius: 999px;
+  padding: 5px 11px;
+  white-space: nowrap;
+}
+.vol-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.vol {
+  width: 68px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.speed {
+  height: 38px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-hi);
+  color: var(--navy-950);
+  border-radius: 10px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Fullscreen mode */
+.player:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  border: 0;
+  background: #050b14;
+}
+.player:fullscreen .stage { flex: 1; aspect-ratio: auto; min-height: 0; }
+.player:fullscreen .subbar { background: rgba(8, 17, 32, 0.94); border-top-color: #1f3350; }
+.player:fullscreen .sub-text { color: #f0f6ff; }
+.player:fullscreen .timeline-box,
+.player:fullscreen .controls { background: #0c172b; border-top-color: #1f3350; }
+.player:fullscreen .time-label { color: #cbd5e1; }
+.player:fullscreen .icon-btn,
+.player:fullscreen .speed { background: #13243f; border-color: #29456d; color: #f0f6ff; }
+
+/* Responsive */
+@media (max-width: 1040px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; max-height: none; order: 2; }
+  .player { order: 1; }
+}
+@media (max-width: 680px) {
+  .pub-header-inner { padding: 10px 14px; }
+  .pub-logo { height: 26px; }
+  .pub-kicker { display: none; }
+  .pub-title { font-size: 13.5px; }
+  .pub-btn-dl { display: none; }
+  .pub-btn { padding: 7px 10px; font-size: 12.5px; }
+  .app { padding: 14px 12px 24px; }
+  .subbar { padding: 12px 14px; min-height: 64px; }
+  .timeline-box { padding: 12px 12px 4px; }
+  .controls { padding: 8px 12px 12px; gap: 8px; }
+  .vol { display: none; }
+  .step-pill { display: none; }
+  .big-play { width: 60px; height: 60px; font-size: 22px; }
 }
 </style>
 </head>
 <body>
-<div class="app">
-  <header class="topbar">
-    <div class="brand"><span class="brand-mark"></span><span>НПЦ Электробезопасность · Версия 2 (краткая)</span></div>
-    <h1 id="lessonTitle">Индикатор короткого замыкания «Искра»</h1>
-    <div class="meta">
-      <span id="metaDuration">0:00</span>
-      <span id="metaStats">10 глав</span>
-      <span id="metaAudio">Без звука · темп расчётный</span>
+  <header class="pub-header">
+    <div class="pub-header-inner">
+      <div class="pub-brand">
+        <a href="../../index.html" title="На главную">
+          <img class="pub-logo" src="../../assets/img/logo_small.png" alt="Электробезопасность-Вятка" />
+        </a>
+        <div class="pub-title-wrap">
+          <div class="pub-kicker">НПЦ «Электробезопасность» · Интерактивное обучение</div>
+          <h1 class="pub-title">ИКЗ «Искра» — видеоинструкция по монтажу и эксплуатации</h1>
+        </div>
+      </div>
+      <div class="pub-actions">
+        <a class="pub-btn pub-btn-back" href="../../products/iskra.html">← ИКЗ «Искра»</a>
+        <a class="pub-btn pub-btn-dl" href="../../videos/iskra/ИКЗ_Искра_Инструкция.mp4" download>⬇ Скачать MP4</a>
+      </div>
     </div>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="sidebar-head"><span>Разделы инструкции</span><span id="chapterCount"></span></div>
-      <div id="chapterList"></div>
+  <div class="app">
+    <div class="layout">
+    <aside class="sidebar" aria-label="Шаги инструкции">
+      <div class="sidebar-head">
+        <span class="sidebar-head-title">Шаги инструкции</span>
+        <span class="sidebar-head-dur" id="sidebarDur">0:00</span>
+      </div>
+      <div class="chapter-list" id="chapterList"></div>
     </aside>
-
-    <main class="player show-text" id="player">
-      <div class="stage" id="stage">
-        <div class="scene" id="scene"></div>
-        <div class="stage-badges">
-          <span class="badge" id="chapterBadge"></span>
-          <span class="badge" id="stepBadge"></span>
+      <main class="player show-text" id="player">
+        <div class="stage" id="stage">
+          <div class="scene" id="scene"></div>
+          <button class="big-play" id="bigPlay" type="button" aria-label="Воспроизвести">▶</button>
+          <audio id="audio" preload="auto" playsinline></audio>
         </div>
-        <button class="big-play" id="bigPlay" type="button" aria-label="Смотреть">▶</button>
-        <audio id="audio" preload="auto" playsinline></audio>
-      </div>
 
-      <div class="subbar" id="subbar">
-        <div class="sub-meta">
-          <span class="sub-tag" id="subChapter"></span>
-          <span class="sub-state" id="subState"></span>
-          <span id="subIndex"></span>
+        <div class="subbar" id="subbar">
+          <p class="sub-text" id="subText"></p>
         </div>
-        <p class="sub-text" id="subText"></p>
-      </div>
 
-      <div class="controls">
-        <button class="icon-btn" id="playBtn" type="button" aria-label="Воспроизвести (Пробел)">▶</button>
-        <button class="icon-btn" id="prevBtn" type="button" aria-label="Предыдущая фраза ([)" title="Предыдущая фраза ([)">⏮</button>
-        <button class="icon-btn" id="nextBtn" type="button" aria-label="Следующая фраза (])" title="Следующая фраза (])">⏭</button>
-        <div class="time" id="timeLabel">0:00 / 0:00</div>
-        <div class="track-wrap">
-          <div class="track" id="track" role="slider" aria-label="Позиция" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-            <div class="track-fill" id="trackFill"></div>
-            <div class="track-ticks" id="trackTicks"></div>
-            <div class="track-thumb" id="trackThumb"></div>
+        <div class="timeline-box">
+          <div class="seg-tooltip" id="segTooltip"></div>
+          <div class="seg-track" id="segTrack" role="slider" aria-label="Шкала шагов"></div>
+        </div>
+
+        <div class="controls">
+          <div class="ctrl-left">
+            <button class="icon-btn play-primary" id="playBtn" type="button" aria-label="Воспроизвести / Пауза">▶</button>
+            <button class="icon-btn" id="prevBtn" type="button" title="Предыдущий шаг" aria-label="Предыдущий шаг">⏮</button>
+            <button class="icon-btn" id="nextBtn" type="button" title="Следующий шаг" aria-label="Следующий шаг">⏭</button>
+            <span class="time-label" id="timeLabel">0:00 / 0:00</span>
+            <span class="step-pill" id="stepPill">Шаг 1</span>
+          </div>
+          <div class="ctrl-right">
+            <div class="vol-wrap" id="volWrap">
+              <button class="icon-btn" id="muteBtn" type="button" title="Звук" aria-label="Звук">🔊</button>
+              <input class="vol" id="volRange" type="range" min="0" max="1" step="0.02" value="1" aria-label="Громкость" />
+            </div>
+            <select class="speed" id="speed" aria-label="Скорость воспроизведения">
+              <option value="0.75">0.75×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.25">1.25×</option>
+              <option value="1.5">1.5×</option>
+            </select>
+            <button class="icon-btn active-toggle" id="textBtn" type="button" aria-pressed="true" title="Субтитры">СС Субтитры</button>
+            <button class="icon-btn" id="fsBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
           </div>
         </div>
-        <div class="vol-wrap" id="volWrap">
-          <button class="icon-btn" id="muteBtn" type="button" aria-label="Выключить звук (M)" title="Звук (M)">🔊</button>
-          <input class="vol" id="volRange" type="range" min="0" max="1" step="0.02" value="1" aria-label="Громкость">
-        </div>
-        <select class="speed" id="speed" aria-label="Скорость">
-          <option value="0.75">0.75×</option>
-          <option value="1" selected>1×</option>
-          <option value="1.25">1.25×</option>
-          <option value="1.5">1.5×</option>
-        </select>
-        <button class="icon-btn text-btn" id="textBtn" type="button" aria-pressed="true" title="Показать/скрыть субтитры (T)">Т</button>
-        <button class="icon-btn" id="fsBtn" type="button" aria-label="На весь экран (F)">⛶</button>
-      </div>
-    </main>
+      </main>
+    </div>
   </div>
-
-  <footer class="foot">Управление: Пробел — пуск/пауза · ←/→ — перемотка на 3 с · [ / ] — предыдущая/следующая фраза · T — субтитры · F — весь экран · Home/End — в начало/конец. Для экспорта в MP4: <code>?render=1</code>.</footer>
-</div>
 
 <script>
 const MANIFEST = {"title": "Индикатор короткого замыкания «Искра» · Видеоинструкция (v2)", "total_duration": 354.13, "chapters": [{"index": 0, "id": "ch_01", "title": "1. Назначение и внешний вид ИКЗ «Искра»", "start": 0.0, "end": 30.44, "duration": 30.44}, {"index": 1, "id": "ch_02", "title": "2. Устройство индикатора", "start": 30.44, "end": 63.56, "duration": 33.12}, {"index": 2, "id": "ch_03", "title": "3. Ключевые характеристики", "start": 63.56, "end": 94.98, "duration": 31.42}, {"index": 3, "id": "ch_04", "title": "4. Комплект поставки", "start": 94.98, "end": 115.23, "duration": 20.25}, {"index": 4, "id": "ch_05", "title": "5. Полный самоконтроль перед монтажом", "start": 115.23, "end": 154.51, "duration": 39.28}, {"index": 5, "id": "ch_06", "title": "6. Высота установки h от нижнего провода", "start": 154.51, "end": 187.72, "duration": 33.21}, {"index": 6, "id": "ch_07", "title": "7. Монтаж на опору, запреты и контроль", "start": 187.72, "end": 227.96, "duration": 40.24}, {"index": 7, "id": "ch_08", "title": "8. Работа при КЗ и поиск участка повреждения", "start": 227.96, "end": 284.9, "duration": 56.94}, {"index": 8, "id": "ch_09", "title": "9. Световые сигналы и управление магнитом", "start": 284.9, "end": 326.11, "duration": 41.21}, {"index": 9, "id": "ch_10", "title": "10. Эксплуатация и срок службы", "start": 326.11, "end": 354.13, "duration": 28.02}], "cues": [{"index": 0, "id": "c001", "chapter_index": 0, "chapter_title": "1. Назначение и внешний вид ИКЗ «Искра»", "scene": "intro", "state": "title_photo", "subtitle": "Стационарный индикатор короткого замыкания «Искра» от НПЦ «Электробезопасность» предназначен для локализации зоны межфазного КЗ на воздушных линиях 6–10 кВ.", "voiceover": "Стационарный индикатор короткого замыкания и́скра от научно-производственного центра «Электробезопасность» предназначен для локализации зоны межфазного короткого замыкания на воздушных линиях напряжением шесть — десять киловольт.", "start": 0.0, "end": 13.83, "duration": 13.83}, {"index": 1, "id": "c002", "chapter_index": 0, "chapter_title": "1. Назначение и внешний вид ИКЗ «Искра»", "scene": "intro", "state": "pole_vs_wire", "subtitle": "В отличие от дорогих трёхблочных систем на проводах, весь прибор «Искра» размещён в одном компактном корпусе на опоре.", "voiceover": "В отличие от дорогих трёхблочных систем на проводах, весь прибор и́скра размещён в одном компактном корпусе на опоре.", "start": 13.83, "end": 21.09, "duration": 7.26}, {"index": 2, "id": "c003", "chapter_index": 0, "chapter_title": "1. Назначение и внешний вид ИКЗ «Искра»", "scene": "intro", "state": "universal_sensor", "subtitle": "Универсальный датчик магнитного поля фиксирует замыкание любых двух фаз при вертикальном, смешанном и горизонтальном расположении проводов.", "voiceover": "Универсальный датчик магнитного поля фиксирует замыкание любых двух фаз при вертикальном, смешанном и горизонтальном расположении проводов.", "start": 21.09, "end": 30.44, "duration": 9.35}, {"index": 3, "id": "c004", "chapter_index": 1, "chapter_title": "2. Устройство индикатора", "scene": "device", "state": "housing", "subtitle": "Основу конструкции индикатора составляет герметичный цилиндрический корпус.", "voiceover": "Основу конструкции индикатора составляет герметичный цилиндрический корпус.", "start": 30.44, "end": 34.65, "duration": 4.21}, {"index": 4, "id": "c005", "chapter_index": 1, "chapter_title": "2. Устройство индикатора", "scene": "device", "state": "dome_leds", "subtitle": "В нижней части под прозрачной крышкой расположены сигнальные светодиоды с круговым обзором 360°.", "voiceover": "В нижней части под прозрачной крышкой расположены сигнальные светодиоды с круговым обзором триста шестьдесят градусов.", "start": 34.65, "end": 41.88, "duration": 7.23}, {"index": 5, "id": "c006", "chapter_index": 1, "chapter_title": "2. Устройство индикатора", "scene": "device", "state": "internals", "subtitle": "Внутри корпуса размещены печатная плата, датчик магнитного поля в виде многовитковой катушки и датчик электрического поля.", "voiceover": "Внутри корпуса размещены печатная плата, датчик магнитного поля в виде многовитковой катушки и датчик электрического поля.", "start": 41.88, "end": 49.5, "duration": 7.62}, {"index": 6, "id": "c007", "chapter_index": 1, "chapter_title": "2. Устройство индикатора", "scene": "device", "state": "battery", "subtitle": "Питание прибора осуществляется от встроенной литиевой батареи и рассчитано на весь срок службы без замены.", "voiceover": "Питание прибора осуществляется от встроенной литиевой батареи и рассчитано на весь срок службы без замены.", "start": 49.5, "end": 55.88, "duration": 6.38}, {"index": 7, "id": "c008", "chapter_index": 1, "chapter_title": "2. Устройство индикатора", "scene": "device", "state": "bracket", "subtitle": "Корпус крепится на металлический кронштейн болтовым соединением и устанавливается на опору под проводами с помощью монтажной ленты.", "voiceover": "Корпус крепится на металлический кронштейн болтовым соединением и устанавливается на опору под проводами с помощью монтажной ленты.", "start": 55.88, "end": 63.56, "duration": 7.68}, {"index": 8, "id": "c009", "chapter_index": 2, "chapter_title": "3. Ключевые характеристики", "scene": "specs", "state": "threshold", "subtitle": "Пороговый ток срабатывания индикатора «Искра» — от 50 А при длительности короткого замыкания от 20 мс.", "voiceover": "Пороговый ток срабатывания индикатора и́скра — от пятидесяти ампер при длительности короткого замыкания от двадцати миллисекунд.", "start": 63.56, "end": 70.82, "duration": 7.26}, {"index": 9, "id": "c010", "chapter_index": 2, "chapter_title": "3. Ключевые характеристики", "scene": "specs", "state": "indication_360", "subtitle": "Световая индикация — импульсная с периодом повторения вспышек 10 секунд и круговым обзором 360°.", "voiceover": "Световая индикация — импульсная с периодом повторения вспышек десять секунд и круговым обзором триста шестьдесят градусов.", "start": 70.82, "end": 78.1, "duration": 7.28}, {"index": 10, "id": "c011", "chapter_index": 2, "chapter_title": "3. Ключевые характеристики", "scene": "specs", "state": "visibility_day_night", "subtitle": "Яркие вспышки уверенно распознаются на расстоянии до 150 метров днём и до 500 метров в ночное время.", "voiceover": "Яркие вспышки уверенно распознаются на расстоянии до ста пятидесяти метров днём и до пятисот метров в ночное время.", "start": 78.1, "end": 85.6, "duration": 7.5}, {"index": 11, "id": "c012", "chapter_index": 2, "chapter_title": "3. Ключевые характеристики", "scene": "specs", "state": "duration_modes", "subtitle": "На отключённой после аварии линии сигнализация работает 24 часа, а при успешном АПВ под напряжением — 6 часов.", "voiceover": "На отключённой после аварии линии сигнализация работает двадцать четыре часа, а при успешном автоматическом повторном включении под напряжением — шесть часов.", "start": 85.6, "end": 94.98, "duration": 9.38}, {"index": 12, "id": "c013", "chapter_index": 3, "chapter_title": "4. Комплект поставки", "scene": "kit", "state": "ready_kit", "subtitle": "Прибор поставляется готовым к монтажу: индикатор со встроенной батареей, металлический кронштейн и крепёж М12.", "voiceover": "Прибор поставляется готовым к монтажу: индикатор со встроенной батареей, металлический кронштейн и крепёж эм двенадцать.", "start": 94.98, "end": 102.37, "duration": 7.39}, {"index": 13, "id": "c014", "chapter_index": 3, "chapter_title": "4. Комплект поставки", "scene": "kit", "state": "magnet_nozzle", "subtitle": "Для тестирования и управления в партию индикаторов входят две насадки с постоянным магнитом.", "voiceover": "Для тестирования и управления в партию индикаторов входят две насадки с постоянным магнитом.", "start": 102.37, "end": 107.71, "duration": 5.34}, {"index": 14, "id": "c015", "chapter_index": 3, "chapter_title": "4. Комплект поставки", "scene": "kit", "state": "tape_note", "subtitle": "Важно помнить: монтажная лента шириной 20 мм в комплект не входит и обеспечивается эксплуатирующей организацией.", "voiceover": "Важно помнить: монтажная лента шириной двадцать миллиметров в комплект не входит и обеспечивается эксплуатирующей организацией.", "start": 107.71, "end": 115.23, "duration": 7.52}, {"index": 15, "id": "c016", "chapter_index": 4, "chapter_title": "5. Полный самоконтроль перед монтажом", "scene": "pretest", "state": "em_simulation", "subtitle": "Перед установкой важно убедиться в исправности прибора: внутри «Искры» моделируется электромагнитное поле, эквивалентное току КЗ.", "voiceover": "Перед установкой важно убедиться в исправности прибора: внутри «Искры» моделируется электромагнитное поле, эквивалентное току короткого замыкания.", "start": 115.23, "end": 124.02, "duration": 8.79}, {"index": 16, "id": "c017", "chapter_index": 4, "chapter_title": "5. Полный самоконтроль перед монтажом", "scene": "pretest", "state": "em_simulation", "subtitle": "Это позволяет полностью проверить не только электронику и питание, но и оба входных датчика электрического и магнитного полей.", "voiceover": "Это позволяет полностью проверить не только электронику и питание, но и оба входных датчика электрического и магнитного полей.", "start": 124.02, "end": 131.17, "duration": 7.15}, {"index": 17, "id": "c018", "chapter_index": 4, "chapter_title": "5. Полный самоконтроль перед монтажом", "scene": "pretest", "state": "magnet_apply", "subtitle": "Для проверки кратковременно — на 1–3 секунды — поднесите насадку с магнитом к боковой площадке «ТЕСТ».", "voiceover": "Для проверки кратковременно — на одну — три секунды — поднесите насадку с магнитом к боковой площадке «тест».", "start": 131.17, "end": 138.5, "duration": 7.33}, {"index": 18, "id": "c019", "chapter_index": 4, "chapter_title": "5. Полный самоконтроль перед монтажом", "scene": "pretest", "state": "flash_white_green", "subtitle": "Исправный индикатор выдаст две серии вспышек: сначала белый — исправны все цепи и датчики, затем зелёный — батарея в норме.", "voiceover": "Исправный индикатор выдаст две серии вспышек: сначала белый — исправны все цепи и датчики, затем зелёный — батарея в норме.", "start": 138.5, "end": 146.5, "duration": 8.0}, {"index": 19, "id": "c020", "chapter_index": 4, "chapter_title": "5. Полный самоконтроль перед монтажом", "scene": "pretest", "state": "fault_return", "subtitle": "При любых других вспышках или их отсутствии прибор на опору не устанавливайте — передайте его изготовителю для проверки.", "voiceover": "При любых других вспышках или их отсутствии прибор на опору не устанавливайте — передайте его изготовителю для проверки.", "start": 146.5, "end": 154.51, "duration": 8.01}, {"index": 20, "id": "c021", "chapter_index": 5, "chapter_title": "6. Высота установки h от нижнего провода", "scene": "heights", "state": "overview", "subtitle": "Конфигурация магнитного поля зависит от подвеса проводов, поэтому расстояние h всегда отмеряют вниз от самого нижнего провода.", "voiceover": "Конфигурация магнитного поля зависит от подвеса проводов, поэтому расстояние аш всегда отмеряют вниз от самого нижнего провода.", "start": 154.51, "end": 162.66, "duration": 8.15}, {"index": 21, "id": "c022", "chapter_index": 5, "chapter_title": "6. Высота установки h от нижнего провода", "scene": "heights", "state": "vertical", "subtitle": "При вертикальном расположении фазных проводов индикатор устанавливают на расстоянии 1,0 метра от нижнего провода.", "voiceover": "При вертикальном расположении фазных проводов индикатор устанавливают на расстоянии один метр от нижнего провода.", "start": 162.66, "end": 169.08, "duration": 6.42}, {"index": 22, "id": "c023", "chapter_index": 5, "chapter_title": "6. Высота установки h от нижнего провода", "scene": "heights", "state": "mixed", "subtitle": "При смешанном расположении проводов на опоре расстояние h должно составлять 1,5 метра.", "voiceover": "При смешанном расположении проводов на опоре расстояние аш должно составлять полтора метра.", "start": 169.08, "end": 174.93, "duration": 5.85}, {"index": 23, "id": "c024", "chapter_index": 5, "chapter_title": "6. Высота установки h от нижнего провода", "scene": "heights", "state": "horizontal", "subtitle": "При горизонтальном расположении проводов индикатор также монтируют на расстоянии 1,5 метра от нижнего провода.", "voiceover": "При горизонтальном расположении проводов индикатор также монтируют на расстоянии полтора метра от нижнего провода.", "start": 174.93, "end": 181.28, "duration": 6.35}, {"index": 24, "id": "c025", "chapter_index": 5, "chapter_title": "6. Высота установки h от нижнего провода", "scene": "heights", "state": "summary_table", "subtitle": "Соблюдение этих расстояний гарантирует надёжную фиксацию замыкания любых двух фаз одним универсальным датчиком.", "voiceover": "Соблюдение этих расстояний гарантирует надёжную фиксацию замыкания любых двух фаз одним универсальным датчиком.", "start": 181.28, "end": 187.72, "duration": 6.44}, {"index": 25, "id": "c026", "chapter_index": 6, "chapter_title": "7. Монтаж на опору, запреты и контроль", "scene": "mounting", "state": "orientation", "subtitle": "Индикатор закрепляют на опоре вертикально, прозрачной крышкой вниз, строго по направлению проводов линии, притягивая кронштейн лентой 20 мм.", "voiceover": "Индикатор закрепляют на опоре вертикально, прозрачной крышкой вниз, строго по направлению проводов линии, притягивая кронштейн монтажной лентой двадцать миллиметров.", "start": 187.72, "end": 196.86, "duration": 9.14}, {"index": 26, "id": "c027", "chapter_index": 6, "chapter_title": "7. Монтаж на опору, запреты и контроль", "scene": "mounting", "state": "test_pad_inward", "subtitle": "Обязательное правило монтажа: боковая площадка корпуса с надписью «ТЕСТ» должна быть обращена к опоре.", "voiceover": "Обязательное правило монтажа: боковая площадка корпуса с надписью «тест» должна быть обращена к опоре.", "start": 196.86, "end": 204.08, "duration": 7.22}, {"index": 27, "id": "c028", "chapter_index": 6, "chapter_title": "7. Монтаж на опору, запреты и контроль", "scene": "mounting", "state": "prohibitions", "subtitle": "Не допускается установка индикатора на опоры с кабельными спусками, с разъединителями, а также на двухцепные линии.", "voiceover": "Не допускается установка индикатора на опоры с кабельными спусками, с разъединителями, а также на двухцЕпные линии.", "start": 204.08, "end": 211.34, "duration": 7.26}, {"index": 28, "id": "c029", "chapter_index": 6, "chapter_title": "7. Монтаж на опору, запреты и контроль", "scene": "mounting", "state": "post_test_rod", "subtitle": "После монтажа проверьте прибор с помощью изолирующей штанги: накрутите на резьбу М12 насадку с постоянным магнитом и поднесите снизу к площадке «ТЕСТ» до двух серий «белый — зелёный».", "voiceover": "После монтажа проверьте прибор с помощью изолирующей штанги: накрутите на её резьбовой наконечник под гайку эм двенадцать насадку с постоянным магнитом и поднесите снизу вверх к площадке «тест» до двух серий: белый — зелёный.", "start": 211.34, "end": 227.96, "duration": 16.62}, {"index": 29, "id": "c030", "chapter_index": 7, "chapter_title": "8. Работа при КЗ и поиск участка повреждения", "scene": "operation", "state": "placement", "subtitle": "Вдоль контролируемой линии 6–10 кВ индикаторы рекомендуется размещать с шагом не более 2 км, а также вблизи отпаек.", "voiceover": "Вдоль контролируемой линии шесть — десять киловольт индикаторы рекомендуется размещать с шагом не более двух километров, а также вблизи отпаек.", "start": 227.96, "end": 237.2, "duration": 9.24}, {"index": 30, "id": "c031", "chapter_index": 7, "chapter_title": "8. Работа при КЗ и поиск участка повреждения", "scene": "operation", "state": "fault_current", "subtitle": "При возникновении КЗ аварийный ток от 50 А протекает от питающей подстанции только по участку до места повреждения.", "voiceover": "При возникновении короткого замыкания аварийный ток от пятидесяти ампер протекает от питающей подстанции только по участку до места повреждения.", "start": 237.2, "end": 245.95, "duration": 8.75}, {"index": 31, "id": "c032", "chapter_index": 7, "chapter_title": "8. Работа при КЗ и поиск участка повреждения", "scene": "operation", "state": "red_flashes", "subtitle": "Все индикаторы на пути аварийного тока включают импульсную красную сигнализацию каждые 10 секунд; за местом замыкания и на здоровых отпайках приборы не срабатывают.", "voiceover": "Все индикаторы на пути аварийного тока включают импульсную красную сигнализацию каждые десять секунд; за местом замыкания и на здоровых отпайках приборы не срабатывают.", "start": 245.95, "end": 256.72, "duration": 10.77}, {"index": 32, "id": "c033", "chapter_index": 7, "chapter_title": "8. Работа при КЗ и поиск участка повреждения", "scene": "operation", "state": "patrol_locate", "subtitle": "Двигаясь от подстанции вдоль линии, персонал определяет последний сработавший и первый несработавший индикатор — зона поиска КЗ находится строго между ними.", "voiceover": "Двигаясь от подстанции вдоль линии, персонал определяет последний сработавший и первый несработавший индикатор — зона поиска повреждения находится строго между ними.", "start": 256.72, "end": 267.08, "duration": 10.36}, {"index": 33, "id": "c034", "chapter_index": 7, "chapter_title": "8. Работа при КЗ и поиск участка повреждения", "scene": "operation", "state": "reset_24h", "subtitle": "На отключённой линии аварийная сигнализация сбрасывается автоматически через 24 часа или при повторной подаче напряжения.", "voiceover": "На отключённой линии аварийная сигнализация сбрасывается автоматически через двадцать четыре часа или при повторной подаче напряжения.", "start": 267.08, "end": 274.72, "duration": 7.64}, {"index": 34, "id": "c035", "chapter_index": 7, "chapter_title": "8. Работа при КЗ и поиск участка повреждения", "scene": "operation", "state": "apv_6h", "subtitle": "Если сработало АПВ и напряжение восстановилось, вспышки сохраняются 6 часов — чтобы можно было найти место самоустранившегося замыкания.", "voiceover": "Если сработало автоматическое повторное включение и напряжение восстановилось, вспышки сохраняются шесть часов — чтобы можно было найти место самоустранившегося замыкания.", "start": 274.72, "end": 284.9, "duration": 10.18}, {"index": 35, "id": "c036", "chapter_index": 8, "chapter_title": "9. Световые сигналы и управление магнитом", "scene": "signals", "state": "all_overview", "subtitle": "Все четыре режима световой индикации и управления насадкой с магнитом на площадке «ТЕСТ» просты и наглядны.", "voiceover": "Все четыре режима световой индикации и управления насадкой с магнитом на площадке «тест» просты и наглядны.", "start": 284.9, "end": 291.17, "duration": 6.27}, {"index": 36, "id": "c037", "chapter_index": 8, "chapter_title": "9. Световые сигналы и управление магнитом", "scene": "signals", "state": "sig_red", "subtitle": "Красные вспышки каждые 10 секунд — зафиксировано КЗ: до 24 часов на отключённой линии или 6 часов после АПВ.", "voiceover": "Красные вспышки каждые десять секунд — зафиксировано короткое замыкание: до двадцати четырёх часов на отключённой линии или шесть часов после повторного включения.", "start": 291.17, "end": 300.95, "duration": 9.78}, {"index": 37, "id": "c038", "chapter_index": 8, "chapter_title": "9. Световые сигналы и управление магнитом", "scene": "signals", "state": "sig_white_green", "subtitle": "Две серии «белый, затем зелёный» при поднесении насадки с магнитом на 1–3 секунды — самоконтроль пройден, цепи и батарея исправны.", "voiceover": "Две серии «белый, затем зелёный» при поднесении насадки с магнитом на одну — три секунды — самоконтроль пройден, цепи и батарея исправны.", "start": 300.95, "end": 309.56, "duration": 8.61}, {"index": 38, "id": "c039", "chapter_index": 8, "chapter_title": "9. Световые сигналы и управление магнитом", "scene": "signals", "state": "sig_manual_reset", "subtitle": "Ручной сброс — кратковременное поднесение насадки с магнитом на штанге гасит аварию и возвращает индикатор в дежурный режим контроля тока.", "voiceover": "Ручной сброс — кратковременное поднесение насадки с магнитом на штанге гасит аварию и возвращает индикатор в дежурный режим контроля тока.", "start": 309.56, "end": 318.29, "duration": 8.73}, {"index": 39, "id": "c040", "chapter_index": 8, "chapter_title": "9. Световые сигналы и управление магнитом", "scene": "signals", "state": "sig_blue_off", "subtitle": "Синие вспышки при удержании насадки с магнитом 10–15 секунд — выключение прибора перед снятием, перевозкой и хранением.", "voiceover": "Синие вспышки при удержании насадки с магнитом десять — пятнадцать секунд — выключение прибора перед снятием, перевозкой и хранением.", "start": 318.29, "end": 326.11, "duration": 7.82}, {"index": 40, "id": "c041", "chapter_index": 9, "chapter_title": "10. Эксплуатация и срок службы", "scene": "maintenance", "state": "no_to", "subtitle": "В эксплуатации индикатор «Искра» не требует обслуживания — при плановых обходах линии достаточно осмотреть крепёж и выполнить тест насадкой с магнитом на штанге.", "voiceover": "В эксплуатации индикатор и́скра не требует обслуживания — при плановых обходах линии достаточно осмотреть крепёж и выполнить тест насадкой с магнитом на штанге.", "start": 326.11, "end": 335.58, "duration": 9.47}, {"index": 41, "id": "c042", "chapter_index": 9, "chapter_title": "10. Эксплуатация и срок службы", "scene": "maintenance", "state": "repair", "subtitle": "При обнаружении неисправности прибор снимают с опоры, выключают насадкой с магнитом до синих вспышек и передают изготовителю.", "voiceover": "При обнаружении неисправности прибор снимают с опоры, выключают насадкой с магнитом до синих вспышек и передают изготовителю.", "start": 335.58, "end": 343.32, "duration": 7.74}, {"index": 42, "id": "c043", "chapter_index": 9, "chapter_title": "10. Эксплуатация и срок службы", "scene": "maintenance", "state": "extend_10y", "subtitle": "Срок службы прибора — не менее 10 лет, а при успешном тестировании его можно продлевать и дальше.", "voiceover": "Срок службы прибора — не менее десяти лет, а при успешном тестировании его можно продлевать и дальше.", "start": 343.32, "end": 349.13, "duration": 5.81}, {"index": 43, "id": "c044", "chapter_index": 9, "chapter_title": "10. Эксплуатация и срок службы", "scene": "maintenance", "state": "outro", "subtitle": "Индикатор «Искра» — надёжное решение для сетей 6–10 кВ.", "voiceover": "Индикатор и́скра — надёжное решение для сетей шесть — десять киловольт.", "start": 349.13, "end": 354.13, "duration": 5.0}], "audio": "audio/voice.mp3?v=1796397928-8500652"};
@@ -1798,78 +2165,95 @@ window.ISKRA_SCENES = (function () {
 <script>
 (function () {
   'use strict';
-  const params = new URLSearchParams(window.location.search);
-  const RENDER_MODE = params.get('render') === '1';
-  if (RENDER_MODE) document.body.classList.add('render-mode');
-
-  const SCENES = window.ISKRA_SCENES || {};
-  const cues = MANIFEST.cues || [];
-  const chapters = MANIFEST.chapters || [];
-  const totalDuration = Number(MANIFEST.total_duration) || 1;
-  const hasAudio = Boolean(MANIFEST.audio);
-
   const $ = (id) => document.getElementById(id);
-  const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
 
-  $('lessonTitle').textContent = MANIFEST.title || 'Индикатор короткого замыкания «Искра»';
-  $('metaDuration').textContent = fmt(totalDuration);
-  $('metaStats').textContent = `${chapters.length} разделов · ${cues.length} фраз`;
-  $('metaAudio').textContent = hasAudio ? 'Синхронизация по озвучке' : 'Без звука · темп расчётный';
-  $('chapterCount').textContent = String(chapters.length);
+  const ASSETS = typeof PLAYER_ASSETS !== 'undefined'
+    ? PLAYER_ASSETS
+    : (typeof ISKRA_ASSETS !== 'undefined' ? ISKRA_ASSETS : {});
+  const SCENES_MAP = window.PLAYER_SCENES || window.ISKRA_SCENES || window.SCENES || {};
+
+  const chapters = MANIFEST.chapters || [];
+  const cues = MANIFEST.cues || [];
+  const totalDuration = MANIFEST.total_duration || (cues.length ? cues[cues.length - 1].end : 1);
 
   const audioEl = $('audio');
-  if (hasAudio) {
+  let hasAudio = false;
+  if (MANIFEST.audio) {
     audioEl.src = MANIFEST.audio;
-  } else if ($('volWrap')) {
-    $('volWrap').hidden = true;
+    hasAudio = true;
+  } else {
+    const vw = $('volWrap');
+    if (vw) vw.style.display = 'none';
   }
 
-  // Построение оглавления
+  function fmt(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${r < 10 ? '0' : ''}${r}`;
+  }
+
+  function cleanChapterTitle(raw) {
+    return String(raw || '').replace(/^\s*\d+[\.\)]\s*/, '').trim();
+  }
+
+  const durBadge = $('sidebarDur');
+  if (durBadge) durBadge.textContent = fmt(totalDuration);
+
+  // Build clean Chapter-only Stepper Sidebar
   const chapterList = $('chapterList');
-  const chNodes = new Map();
-  const cueBtns = [];
-
-  chapters.forEach((ch) => {
-    const wrap = document.createElement('div');
-    wrap.className = 'chapter';
-    const head = document.createElement('button');
-    head.type = 'button';
-    head.className = 'chapter-head';
-    head.innerHTML = `<span class="chapter-name">${ch.title}</span><span class="chapter-time">${fmt(ch.start)}</span>`;
-    head.addEventListener('click', () => {
-      wrap.classList.toggle('open');
-      seek(ch.start);
-    });
-
-    const list = document.createElement('div');
-    list.className = 'chapter-cues';
-    cues.filter((c) => c.chapter_index === ch.index).forEach((c) => {
+  const stepBtns = [];
+  if (chapterList) {
+    chapters.forEach((ch, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'cue-btn';
-      btn.dataset.idx = String(c.index);
-      const shortTxt = c.subtitle.length > 42 ? c.subtitle.slice(0, 41) + '…' : c.subtitle;
-      btn.innerHTML = `<span class="cue-dot"></span><span class="cue-label">${shortTxt}</span><span class="cue-dur">${c.duration.toFixed(1)}с</span>`;
-      btn.addEventListener('click', () => seek(c.start));
-      list.appendChild(btn);
-      cueBtns.push(btn);
+      btn.className = 'step-btn';
+      btn.innerHTML =
+        `<span class="step-num">${idx + 1}</span>` +
+        `<span class="step-name">${cleanChapterTitle(ch.title)}</span>` +
+        `<span class="step-time">${fmt(ch.start)}</span>`;
+      btn.addEventListener('click', () => {
+        seek(ch.start + 0.01);
+        setPlaying(true);
+      });
+      chapterList.appendChild(btn);
+      stepBtns.push(btn);
     });
+  }
 
-    wrap.appendChild(head);
-    wrap.appendChild(list);
-    chapterList.appendChild(wrap);
-    chNodes.set(ch.index, wrap);
+  // Build Segmented Chapter Progress Bar
+  const segTrack = $('segTrack');
+  const segTooltip = $('segTooltip');
+  const segItems = [];
+  const segFills = [];
+
+  chapters.forEach((ch, idx) => {
+    const segDur = Math.max(0.1, (ch.end - ch.start));
+    const item = document.createElement('div');
+    item.className = 'seg-item';
+    item.style.flexGrow = String(segDur);
+    item.style.flexBasis = '0';
+    const fill = document.createElement('div');
+    fill.className = 'seg-fill';
+    item.appendChild(fill);
+    segTrack.appendChild(item);
+    segItems.push(item);
+    segFills.push(fill);
   });
 
-  // Риски глав на таймлайне
-  const ticks = $('trackTicks');
-  chapters.slice(1).forEach((ch) => {
-    const t = document.createElement('div');
-    t.className = 'tick';
-    t.style.left = `${(ch.start / totalDuration) * 100}%`;
-    t.title = ch.title;
-    ticks.appendChild(t);
-  });
+  function findCue(t) {
+    for (let i = 0; i < cues.length; i++) {
+      if (t < cues[i].end || i === cues.length - 1) return cues[i];
+    }
+    return cues[0] || null;
+  }
+
+  function findChapterIndex(t) {
+    for (let i = 0; i < chapters.length; i++) {
+      if (t < chapters[i].end || i === chapters.length - 1) return i;
+    }
+    return 0;
+  }
 
   let pos = 0;
   let playing = false;
@@ -1878,23 +2262,17 @@ window.ISKRA_SCENES = (function () {
   let currentSceneId = null;
   let currentSvg = null;
   let currentCueIdx = -1;
-
-  function findCue(t) {
-    for (let i = 0; i < cues.length; i++) {
-      if (t < cues[i].end - 1e-6) return cues[i];
-    }
-    return cues[cues.length - 1];
-  }
+  let currentChIdx = -1;
 
   function renderAt(t) {
     pos = Math.max(0, Math.min(totalDuration, t));
     const cue = findCue(pos);
     if (!cue) return;
 
-    const sceneDef = SCENES[cue.scene];
+    const sceneDef = SCENES_MAP[cue.scene];
     if (sceneDef && currentSceneId !== cue.scene) {
       currentSceneId = cue.scene;
-      $('scene').innerHTML = sceneDef.render(ISKRA_ASSETS);
+      $('scene').innerHTML = sceneDef.render(ASSETS);
       currentSvg = $('scene').querySelector('svg');
     }
 
@@ -1906,32 +2284,44 @@ window.ISKRA_SCENES = (function () {
 
     if (currentCueIdx !== cue.index) {
       currentCueIdx = cue.index;
-      $('chapterBadge').textContent = cue.chapter_title;
-      $('stepBadge').textContent = `${cue.index + 1} / ${cues.length}`;
-      $('subChapter').textContent = cue.chapter_title;
-      $('subState').textContent = `${cue.scene}/${cue.state}`;
-      $('subIndex').textContent = `Фраза ${cue.index + 1} из ${cues.length}`;
-      $('subText').textContent = cue.subtitle;
+      $('subText').textContent = cue.subtitle || '';
+    }
 
-      chNodes.forEach((node, idx) => node.classList.toggle('active', idx === cue.chapter_index));
-      cueBtns.forEach((btn, idx) => {
-        const on = idx === cue.index;
-        btn.classList.toggle('active', on);
-        if (on && !RENDER_MODE) btn.scrollIntoView({ block: 'nearest' });
+    const chIdx = findChapterIndex(pos);
+    if (currentChIdx !== chIdx) {
+      currentChIdx = chIdx;
+      const stepPill = $('stepPill');
+      if (stepPill) stepPill.textContent = `Шаг ${chIdx + 1} из ${chapters.length}`;
+
+      stepBtns.forEach((btn, i) => {
+        const isDone = i < chIdx;
+        const isAct = i === chIdx;
+        btn.classList.toggle('active', isAct);
+        btn.classList.toggle('done', isDone);
+        const numEl = btn.querySelector('.step-num');
+        if (numEl) numEl.textContent = isDone ? '✓' : String(i + 1);
       });
     }
 
-    const pct = (pos / totalDuration) * 100;
-    $('trackFill').style.width = `${pct}%`;
-    $('trackThumb').style.left = `${pct}%`;
+    // Update segmented progress fills
+    chapters.forEach((ch, i) => {
+      const segDur = Math.max(0.01, ch.end - ch.start);
+      let frac = 0;
+      if (pos >= ch.end) frac = 1;
+      else if (pos > ch.start) frac = (pos - ch.start) / segDur;
+      segFills[i].style.width = `${Math.max(0, Math.min(100, frac * 100))}%`;
+      segItems[i].classList.toggle('active-seg', i === chIdx);
+    });
+
     $('timeLabel').textContent = `${fmt(pos)} / ${fmt(totalDuration)}`;
-    $('track').setAttribute('aria-valuenow', String(Math.round(pct)));
   }
 
   function seek(t) {
     const clamped = Math.max(0, Math.min(totalDuration, t));
-    if (hasAudio && audioEl.readyState >= 1) {
-      audioEl.currentTime = clamped;
+    if (hasAudio) {
+      try {
+        if (audioEl.readyState >= 1) audioEl.currentTime = clamped;
+      } catch (_) {}
     }
     renderAt(clamped);
   }
@@ -1944,6 +2334,14 @@ window.ISKRA_SCENES = (function () {
     if (hasAudio) {
       if (playing) {
         audioEl.playbackRate = rate;
+        if (audioEl.readyState >= 1 && Math.abs(audioEl.currentTime - pos) > 0.2) {
+          audioEl.currentTime = pos;
+        } else if (audioEl.readyState < 1 && pos > 0) {
+          const targetPos = pos;
+          audioEl.addEventListener('loadedmetadata', () => {
+            try { audioEl.currentTime = targetPos; } catch (_) {}
+          }, { once: true });
+        }
         audioEl.play().catch(() => {});
       } else {
         audioEl.pause();
@@ -1978,14 +2376,21 @@ window.ISKRA_SCENES = (function () {
 
   $('playBtn').addEventListener('click', () => setPlaying(!playing));
   $('bigPlay').addEventListener('click', (e) => { e.stopPropagation(); setPlaying(true); });
-  $('stage').addEventListener('click', () => { if (!RENDER_MODE) setPlaying(!playing); });
+  $('stage').addEventListener('click', () => setPlaying(!playing));
+
+  // Prev / Next switch whole CHAPTERS (Steps)
   $('prevBtn').addEventListener('click', () => {
-    const idx = Math.max(0, currentCueIdx - 1);
-    seek(cues[idx].start);
+    const ch = chapters[currentChIdx];
+    if (ch && pos - ch.start > 2.5) {
+      seek(ch.start);
+    } else {
+      const prev = Math.max(0, currentChIdx - 1);
+      seek(chapters[prev] ? chapters[prev].start : 0);
+    }
   });
   $('nextBtn').addEventListener('click', () => {
-    const idx = Math.min(cues.length - 1, currentCueIdx + 1);
-    seek(cues[idx].start);
+    const next = Math.min(chapters.length - 1, currentChIdx + 1);
+    seek(chapters[next] ? chapters[next].start + 0.01 : totalDuration);
   });
 
   const muteBtn = $('muteBtn');
@@ -1994,7 +2399,6 @@ window.ISKRA_SCENES = (function () {
     if (!muteBtn) return;
     const isMuted = audioEl.muted || audioEl.volume === 0;
     muteBtn.textContent = isMuted ? '🔇' : '🔊';
-    muteBtn.classList.toggle('muted', isMuted);
   }
   if (muteBtn && volRange) {
     muteBtn.addEventListener('click', () => {
@@ -2016,6 +2420,7 @@ window.ISKRA_SCENES = (function () {
 
   $('textBtn').addEventListener('click', () => {
     const on = $('player').classList.toggle('show-text');
+    $('textBtn').classList.toggle('active-toggle', on);
     $('textBtn').setAttribute('aria-pressed', String(on));
   });
 
@@ -2024,55 +2429,49 @@ window.ISKRA_SCENES = (function () {
     else $('player').requestFullscreen?.();
   });
 
-  // Скраббинг по шкале
-  const track = $('track');
-  function scrub(clientX) {
-    const rect = track.getBoundingClientRect();
+  // Segmented timeline scrub + chapter tooltip on hover
+  function timeFromClientX(clientX) {
+    const rect = segTrack.getBoundingClientRect();
     const frac = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
-    seek(frac * totalDuration);
+    return { t: frac * totalDuration, relX: Math.max(24, Math.min(rect.width - 24, clientX - rect.left)) };
   }
-  let dragging = false;
-  track.addEventListener('pointerdown', (e) => { dragging = true; track.setPointerCapture(e.pointerId); scrub(e.clientX); });
-  track.addEventListener('pointermove', (e) => { if (dragging) scrub(e.clientX); });
-  track.addEventListener('pointerup', () => { dragging = false; });
 
+  let dragging = false;
+  segTrack.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    segTrack.setPointerCapture(e.pointerId);
+    seek(timeFromClientX(e.clientX).t);
+  });
+  segTrack.addEventListener('pointermove', (e) => {
+    const info = timeFromClientX(e.clientX);
+    if (dragging) seek(info.t);
+    const ci = findChapterIndex(info.t);
+    const ch = chapters[ci];
+    if (ch && segTooltip) {
+      segTooltip.textContent = `Шаг ${ci + 1} · ${cleanChapterTitle(ch.title)} · ${fmt(info.t)}`;
+      segTooltip.style.left = `${info.relX + 18}px`;
+      segTooltip.classList.add('show');
+    }
+  });
+  segTrack.addEventListener('pointerleave', () => {
+    if (!dragging && segTooltip) segTooltip.classList.remove('show');
+  });
+  segTrack.addEventListener('pointerup', () => { dragging = false; });
+
+  // Silent natural player shortcuts (no developer footer)
   document.addEventListener('keydown', (e) => {
-    if (RENDER_MODE) return;
     if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
     if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); }
     else if (e.code === 'ArrowLeft') { e.preventDefault(); seek(pos - 3); }
     else if (e.code === 'ArrowRight') { e.preventDefault(); seek(pos + 3); }
     else if (e.code === 'Home') { e.preventDefault(); seek(0); }
     else if (e.code === 'End') { e.preventDefault(); seek(totalDuration); }
-    else if (e.key === '[' || e.key === 'х') { $('prevBtn').click(); }
-    else if (e.key === ']' || e.key === 'ъ') { $('nextBtn').click(); }
-    else if (e.key.toLowerCase() === 't' || e.key.toLowerCase() === 'е') { $('textBtn').click(); }
     else if (e.key.toLowerCase() === 'm' || e.key.toLowerCase() === 'ь') { if (hasAudio && muteBtn) muteBtn.click(); }
     else if (e.key.toLowerCase() === 'f' || e.key.toLowerCase() === 'а') { $('fsBtn').click(); }
+    else if (e.key.toLowerCase() === 't' || e.key.toLowerCase() === 'е') { $('textBtn').click(); }
   });
 
-  // API для покадрового рендера MP4 и авто-QA
-  window.__ISKRA_RENDER = {
-    duration: totalDuration,
-    totalCues: cues.length,
-    seek(t) {
-      playing = false;
-      renderAt(t);
-    },
-    getState() {
-      const c = findCue(pos);
-      return {
-        time: pos,
-        cueIndex: c ? c.index : -1,
-        scene: c ? c.scene : null,
-        state: c ? c.state : null,
-        hasSvg: Boolean($('scene').querySelector('svg')),
-      };
-    }
-  };
-
-  const initT = Number(params.get('t'));
-  renderAt(Number.isFinite(initT) && params.has('t') ? initT : 0);
+  renderAt(0);
 })();
 </script>
 </body>
