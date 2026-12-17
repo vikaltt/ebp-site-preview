@@ -37,7 +37,7 @@
   --shadow-sm: 0 4px 14px rgba(11, 41, 104, 0.06);
   --shadow: 0 12px 32px rgba(11, 41, 104, 0.09);
   --shadow-lg: 0 20px 50px rgba(11, 41, 104, 0.14);
-  --header-h: 70px;
+  --header-h: 88px;
   --container-w: 1240px;
 }
 
@@ -128,16 +128,13 @@ button, input { font-family: inherit; }
   flex-shrink: 1;
 }
 .brand-logo {
-  height: 36px;
+  height: 68px;
   width: auto;
   object-fit: contain;
   flex-shrink: 0;
 }
 .brand-meta {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-  min-width: 0;
+  display: none;
 }
 .brand-name {
   font-size: 14px;
@@ -1432,7 +1429,7 @@ button, input { font-family: inherit; }
 .modal-body img { max-height: 78vh; object-fit: contain; }
 
 /* ===== TABLET & MOBILE RESPONSIVE ===== */
-@media (max-width: 1100px) {
+@media (max-width: 1060px) {
   .main-nav {
     display: none;
     position: absolute;
@@ -1526,11 +1523,10 @@ button, input { font-family: inherit; }
 }
 
 @media (max-width: 600px) {
-  :root { --header-h: 62px; }
-  .brand { gap: 9px; }
-  .brand-logo { height: 30px; }
-  .brand-name { font-size: 13.5px; }
-  .brand-sub { display: none; }
+  :root { --header-h: 74px; }
+  .brand { gap: 10px; }
+  .brand-logo { height: 56px; }
+  .brand-meta { display: none; }
   .hdr-btn { display: none; }
   .hdr-btn.nav-catalog-mobile {
     display: inline-flex;
