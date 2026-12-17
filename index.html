@@ -49,6 +49,49 @@
           <path d="M0,84 C300,30 600,120 900,72 C1150,32 1320,96 1440,80 L1440,120 L0,120 Z" fill="rgba(255,255,255,0.22)"/>
         </svg>
       </div>
+      <div class="hero-energy-viz" aria-hidden="true">
+        <svg class="hero-grid-lines" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="lineGlow" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.1"/>
+              <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.1"/>
+            </linearGradient>
+          </defs>
+          <!-- Subtle overhead power line towers & catenary wires -->
+          <g stroke="rgba(186,230,253,0.16)" stroke-width="1.35" fill="none">
+            <!-- Left tower -->
+            <path d="M220,255 L234,92 L248,255 M226,188 L242,188 M229,144 L239,144 M206,112 L262,112 M214,136 L254,136"/>
+            <line x1="206" y1="112" x2="206" y2="122"/><line x1="262" y1="112" x2="262" y2="122"/>
+            <!-- Center tower -->
+            <path d="M742,255 L758,76 L774,255 M748,184 L768,184 M752,138 L764,138 M722,98 L794,98 M730,126 L786,126"/>
+            <line x1="722" y1="98" x2="722" y2="109"/><line x1="794" y1="98" x2="794" y2="109"/>
+            <!-- Right tower -->
+            <path d="M1238,255 L1250,104 L1262,255 M1243,188 L1257,188 M1224,122 L1276,122 M1230,144 L1270,144"/>
+          </g>
+          <!-- Catenary spans -->
+          <g fill="none" stroke="url(#lineGlow)" stroke-width="1.3">
+            <path d="M-20,108 Q100,154 206,122 Q464,188 722,109 Q980,178 1224,130 Q1350,156 1460,124"/>
+            <path d="M-20,132 Q100,178 262,122 Q528,196 794,109 Q1040,184 1276,130 Q1375,160 1460,136" opacity="0.72"/>
+          </g>
+          <!-- Travelling energy pulses along wires -->
+          <path class="energy-pulse-wire" d="M-20,108 Q100,154 206,122 Q464,188 722,109 Q980,178 1224,130 Q1350,156 1460,124" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round"/>
+          <path class="energy-pulse-wire delay" d="M-20,132 Q100,178 262,122 Q528,196 794,109 Q1040,184 1276,130 Q1375,160 1460,136" fill="none" stroke="#ff9a52" stroke-width="2" stroke-linecap="round"/>
+          <!-- Sensor pulse on central tower -->
+          <circle class="tower-beacon-ring" cx="758" cy="144" r="6" fill="none" stroke="#ff8534" stroke-width="1.8"/>
+          <circle cx="758" cy="144" r="3.5" fill="#ff8534" opacity="0.88"/>
+        </svg>
+        <!-- Seamless 3-phase 50 Hz oscilloscope strip -->
+        <div class="hero-osc-wrap">
+          <svg class="hero-osc-svg" viewBox="0 0 1800 112" preserveAspectRatio="none">
+            <line x1="0" y1="62" x2="1800" y2="62" stroke="rgba(186,230,253,0.18)" stroke-width="1" stroke-dasharray="6 8"/>
+            <path d="M0,81.1 L12,82.9 L24,83.9 L36,83.9 L48,82.9 L60,81.1 L72,78.3 L84,74.9 L96,70.9 L108,66.6 L120,62.0 L132,57.4 L144,53.1 L156,49.1 L168,45.7 L180,42.9 L192,41.1 L204,40.1 L216,40.1 L228,41.1 L240,42.9 L252,45.7 L264,49.1 L276,53.1 L288,57.4 L300,62.0 L312,66.6 L324,70.9 L336,74.9 L348,78.3 L360,81.1 L372,82.9 L384,83.9 L396,83.9 L408,82.9 L420,81.1 L432,78.3 L444,74.9 L456,70.9 L468,66.6 L480,62.0 L492,57.4 L504,53.1 L516,49.1 L528,45.7 L540,42.9 L552,41.1 L564,40.1 L576,40.1 L588,41.1 L600,42.9 L612,45.7 L624,49.1 L636,53.1 L648,57.4 L660,62.0 L672,66.6 L684,70.9 L696,74.9 L708,78.3 L720,81.1 L732,82.9 L744,83.9 L756,83.9 L768,82.9 L780,81.1 L792,78.3 L804,74.9 L816,70.9 L828,66.6 L840,62.0 L852,57.4 L864,53.1 L876,49.1 L888,45.7 L900,42.9 L912,41.1 L924,40.1 L936,40.1 L948,41.1 L960,42.9 L972,45.7 L984,49.1 L996,53.1 L1008,57.4 L1020,62.0 L1032,66.6 L1044,70.9 L1056,74.9 L1068,78.3 L1080,81.1 L1092,82.9 L1104,83.9 L1116,83.9 L1128,82.9 L1140,81.1 L1152,78.3 L1164,74.9 L1176,70.9 L1188,66.6 L1200,62.0 L1212,57.4 L1224,53.1 L1236,49.1 L1248,45.7 L1260,42.9 L1272,41.1 L1284,40.1 L1296,40.1 L1308,41.1 L1320,42.9 L1332,45.7 L1344,49.1 L1356,53.1 L1368,57.4 L1380,62.0 L1392,66.6 L1404,70.9 L1416,74.9 L1428,78.3 L1440,81.1 L1452,82.9 L1464,83.9 L1476,83.9 L1488,82.9 L1500,81.1 L1512,78.3 L1524,74.9 L1536,70.9 L1548,66.6 L1560,62.0 L1572,57.4 L1584,53.1 L1596,49.1 L1608,45.7 L1620,42.9 L1632,41.1 L1644,40.1 L1656,40.1 L1668,41.1 L1680,42.9 L1692,45.7 L1704,49.1 L1716,53.1 L1728,57.4 L1740,62.0 L1752,66.6 L1764,70.9 L1776,74.9 L1788,78.3 L1800,81.1" fill="none" stroke="rgba(255,133,52,0.42)" stroke-width="1.8"/>
+            <path d="M0,41.2 L12,44.2 L24,47.9 L36,52.2 L48,57.0 L60,62.0 L72,67.0 L84,71.8 L96,76.1 L108,79.8 L120,82.8 L132,84.8 L144,85.9 L156,85.9 L168,84.8 L180,82.8 L192,79.8 L204,76.1 L216,71.8 L228,67.0 L240,62.0 L252,57.0 L264,52.2 L276,47.9 L288,44.2 L300,41.2 L312,39.2 L324,38.1 L336,38.1 L348,39.2 L360,41.2 L372,44.2 L384,47.9 L396,52.2 L408,57.0 L420,62.0 L432,67.0 L444,71.8 L456,76.1 L468,79.8 L480,82.8 L492,84.8 L504,85.9 L516,85.9 L528,84.8 L540,82.8 L552,79.8 L564,76.1 L576,71.8 L588,67.0 L600,62.0 L612,57.0 L624,52.2 L636,47.9 L648,44.2 L660,41.2 L672,39.2 L684,38.1 L696,38.1 L708,39.2 L720,41.2 L732,44.2 L744,47.9 L756,52.2 L768,57.0 L780,62.0 L792,67.0 L804,71.8 L816,76.1 L828,79.8 L840,82.8 L852,84.8 L864,85.9 L876,85.9 L888,84.8 L900,82.8 L912,79.8 L924,76.1 L936,71.8 L948,67.0 L960,62.0 L972,57.0 L984,52.2 L996,47.9 L1008,44.2 L1020,41.2 L1032,39.2 L1044,38.1 L1056,38.1 L1068,39.2 L1080,41.2 L1092,44.2 L1104,47.9 L1116,52.2 L1128,57.0 L1140,62.0 L1152,67.0 L1164,71.8 L1176,76.1 L1188,79.8 L1200,82.8 L1212,84.8 L1224,85.9 L1236,85.9 L1248,84.8 L1260,82.8 L1272,79.8 L1284,76.1 L1296,71.8 L1308,67.0 L1320,62.0 L1332,57.0 L1344,52.2 L1356,47.9 L1368,44.2 L1380,41.2 L1392,39.2 L1404,38.1 L1416,38.1 L1428,39.2 L1440,41.2 L1452,44.2 L1464,47.9 L1476,52.2 L1488,57.0 L1500,62.0 L1512,67.0 L1524,71.8 L1536,76.1 L1548,79.8 L1560,82.8 L1572,84.8 L1584,85.9 L1596,85.9 L1608,84.8 L1620,82.8 L1632,79.8 L1644,76.1 L1656,71.8 L1668,67.0 L1680,62.0 L1692,57.0 L1704,52.2 L1716,47.9 L1728,44.2 L1740,41.2 L1752,39.2 L1764,38.1 L1776,38.1 L1788,39.2 L1800,41.2" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1.7"/>
+            <path d="M0,62.0 L12,56.6 L24,51.4 L36,46.7 L48,42.7 L60,39.5 L72,37.3 L84,36.1 L96,36.1 L108,37.3 L120,39.5 L132,42.7 L144,46.7 L156,51.4 L168,56.6 L180,62.0 L192,67.4 L204,72.6 L216,77.3 L228,81.3 L240,84.5 L252,86.7 L264,87.9 L276,87.9 L288,86.7 L300,84.5 L312,81.3 L324,77.3 L336,72.6 L348,67.4 L360,62.0 L372,56.6 L384,51.4 L396,46.7 L408,42.7 L420,39.5 L432,37.3 L444,36.1 L456,36.1 L468,37.3 L480,39.5 L492,42.7 L504,46.7 L516,51.4 L528,56.6 L540,62.0 L552,67.4 L564,72.6 L576,77.3 L588,81.3 L600,84.5 L612,86.7 L624,87.9 L636,87.9 L648,86.7 L660,84.5 L672,81.3 L684,77.3 L696,72.6 L708,67.4 L720,62.0 L732,56.6 L744,51.4 L756,46.7 L768,42.7 L780,39.5 L792,37.3 L804,36.1 L816,36.1 L828,37.3 L840,39.5 L852,42.7 L864,46.7 L876,51.4 L888,56.6 L900,62.0 L912,67.4 L924,72.6 L936,77.3 L948,81.3 L960,84.5 L972,86.7 L984,87.9 L996,87.9 L1008,86.7 L1020,84.5 L1032,81.3 L1044,77.3 L1056,72.6 L1068,67.4 L1080,62.0 L1092,56.6 L1104,51.4 L1116,46.7 L1128,42.7 L1140,39.5 L1152,37.3 L1164,36.1 L1176,36.1 L1188,37.3 L1200,39.5 L1212,42.7 L1224,46.7 L1236,51.4 L1248,56.6 L1260,62.0 L1272,67.4 L1284,72.6 L1296,77.3 L1308,81.3 L1320,84.5 L1332,86.7 L1344,87.9 L1356,87.9 L1368,86.7 L1380,84.5 L1392,81.3 L1404,77.3 L1416,72.6 L1428,67.4 L1440,62.0 L1452,56.6 L1464,51.4 L1476,46.7 L1488,42.7 L1500,39.5 L1512,37.3 L1524,36.1 L1536,36.1 L1548,37.3 L1560,39.5 L1572,42.7 L1584,46.7 L1596,51.4 L1608,56.6 L1620,62.0 L1632,67.4 L1644,72.6 L1656,77.3 L1668,81.3 L1680,84.5 L1692,86.7 L1704,87.9 L1716,87.9 L1728,86.7 L1740,84.5 L1752,81.3 L1764,77.3 L1776,72.6 L1788,67.4 L1800,62.0" fill="none" stroke="rgba(125,211,252,0.68)" stroke-width="2.2"/>
+          </svg>
+        </div>
+        <div class="hero-osc-tag">3~ 50 Гц · 0,4–110 кВ</div>
+      </div>
       <div class="container hero-grid">
         <div>
           <span class="eyebrow on-dark"><span class="pulse-dot"></span>Группа предприятий «Электробезопасность» · г. Киров</span>
@@ -92,6 +135,382 @@
       </div>
     </section>
 
+    <section class="section safety-map-section" id="safety-map">
+      <div class="container">
+        <div class="section-head safety-map-head">
+          <div>
+            <span class="eyebrow">Интерактивная схема энергообъекта</span>
+            <h2>Где работают приборы НПЦ «Электробезопасность»</h2>
+            <p>Выберите узел на схеме — покажем прибор, контролируемый параметр и способ безопасной работы без приближения к токоведущим частям.</p>
+          </div>
+          <div class="zone-pills" role="tablist" aria-label="Зоны энергообъекта">
+            <button class="zone-pill active" type="button" data-zone-filter="all">Весь объект (12)</button>
+            <button class="zone-pill" type="button" data-zone-filter="kru">КРУ и 0,4 кВ</button>
+            <button class="zone-pill" type="button" data-zone-filter="vl">Опора ВЛ 6–35 кВ</button>
+            <button class="zone-pill" type="button" data-zone-filter="ground">Работа с земли</button>
+            <button class="zone-pill" type="button" data-zone-filter="vl110">ВЛ 35–110 кВ</button>
+            <button class="zone-pill" type="button" data-zone-filter="rail">ЖД 25 кВ</button>
+          </div>
+        </div>
+
+        <div class="safety-map-shell">
+          <div class="safety-map-stage">
+            <svg class="safety-map-svg" viewBox="0 0 920 432" role="img" aria-label="Схема применения приборов электробезопасности на подстанции, ВЛ 6–35 кВ, ВЛ 110 кВ и железной дороге">
+              <defs>
+                <linearGradient id="smSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#06163a"/>
+                  <stop offset="68%" stop-color="#0c2c6b"/>
+                  <stop offset="100%" stop-color="#123d8f"/>
+                </linearGradient>
+                <linearGradient id="smGround" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#091f4d"/>
+                  <stop offset="100%" stop-color="#061433"/>
+                </linearGradient>
+                <linearGradient id="usCone" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.03"/>
+                </linearGradient>
+                <radialGradient id="iskraGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ff6a1a" stop-opacity="0.72"/>
+                  <stop offset="100%" stop-color="#ff6a1a" stop-opacity="0"/>
+                </radialGradient>
+                <pattern id="smGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M24 0 L0 0 0 24" fill="none" stroke="rgba(186,230,253,0.07)" stroke-width="1"/>
+                </pattern>
+              </defs>
+
+              <!-- Background & Engineering Grid -->
+              <rect width="920" height="432" fill="url(#smSky)"/>
+              <rect width="920" height="354" fill="url(#smGrid)"/>
+              <rect y="354" width="920" height="78" fill="url(#smGround)"/>
+              <line x1="0" y1="354" x2="920" y2="354" stroke="#38bdf8" stroke-opacity="0.42" stroke-width="1.5"/>
+
+              <!-- Zone divider guides -->
+              <g stroke="rgba(148,197,255,0.14)" stroke-width="1" stroke-dasharray="4 6">
+                <line x1="186" y1="22" x2="186" y2="354"/>
+                <line x1="350" y1="22" x2="350" y2="354"/>
+                <line x1="588" y1="22" x2="588" y2="354"/>
+                <line x1="728" y1="22" x2="728" y2="354"/>
+              </g>
+
+              <!-- Top zone headers -->
+              <g font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="rgba(186,230,253,0.72)" letter-spacing="0.05em">
+                <text x="93" y="28" text-anchor="middle">ПОДСТАНЦИЯ · КРУ</text>
+                <text x="268" y="28" text-anchor="middle">ОПОРА ВЛ 6–35 кВ</text>
+                <text x="469" y="28" text-anchor="middle">КОНТРОЛЬ С ЗЕМЛИ</text>
+                <text x="658" y="28" text-anchor="middle">ВЛ 35–110 кВ</text>
+                <text x="824" y="28" text-anchor="middle">ЖД 25 кВ</text>
+              </g>
+
+              <!-- ===== ZONE 1: KRU 6-35 kV & LV Cabinet 0.4 kV ===== -->
+              <g class="scene-zone" data-scene-zone="kru">
+                <!-- KRU cabinet -->
+                <rect x="26" y="138" width="94" height="216" rx="6" fill="#0d2a63" stroke="#60a5fa" stroke-opacity="0.5" stroke-width="1.6"/>
+                <rect x="36" y="152" width="74" height="84" rx="4" fill="#071940" stroke="#7dd3fc" stroke-opacity="0.4"/>
+                <!-- 3 busbars inside KRU -->
+                <line x1="42" y1="184" x2="104" y2="184" stroke="#38bdf8" stroke-width="2.4" opacity="0.75"/>
+                <line x1="42" y1="202" x2="104" y2="202" stroke="#facc15" stroke-width="2.4" opacity="0.82"/>
+                <line x1="42" y1="220" x2="104" y2="220" stroke="#fb7185" stroke-width="2.4" opacity="0.75"/>
+                <!-- Puls-V blinking LED glow on busbar -->
+                <circle class="sm-blink" cx="78" cy="202" r="14" fill="#ff6a1a" opacity="0.35"/>
+                <!-- KRU vents & label -->
+                <g stroke="rgba(186,230,253,0.35)" stroke-width="1.5">
+                  <line x1="44" y1="260" x2="102" y2="260"/><line x1="44" y1="270" x2="102" y2="270"/><line x1="44" y1="280" x2="102" y2="280"/>
+                </g>
+                <text x="73" y="336" fill="rgba(186,230,253,0.75)" font-size="10.5" font-weight="700" text-anchor="middle">КРУ 6–35 кВ</text>
+                <!-- LV cabinet 0.4 kV -->
+                <rect x="128" y="250" width="44" height="104" rx="4" fill="#10347a" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="1.4"/>
+                <rect x="135" y="262" width="30" height="22" rx="2" fill="#071940" stroke="#38bdf8" stroke-opacity="0.45"/>
+                <text x="150" y="277" fill="#7dd3fc" font-size="9" font-weight="800" text-anchor="middle">0,4 кВ</text>
+                <!-- Feeder from KRU to VL tower -->
+                <path d="M120,156 Q178,136 244,104" fill="none" stroke="#7dd3fc" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 3"/>
+              </g>
+
+              <!-- ===== ZONE 2: VL 6-35 kV Tower (Puls-N, Iskra, Sprut) ===== -->
+              <g class="scene-zone" data-scene-zone="vl">
+                <!-- Concrete/wood pole -->
+                <path d="M236,354 L241,82 L247,82 L252,354 Z" fill="#1c458c" stroke="#93c5fd" stroke-opacity="0.65" stroke-width="1.4"/>
+                <!-- Crossarms & insulators -->
+                <line x1="210" y1="100" x2="278" y2="100" stroke="#bae6fd" stroke-width="2.8" stroke-linecap="round"/>
+                <line x1="218" y1="126" x2="270" y2="126" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/>
+                <g fill="#38bdf8">
+                  <circle cx="214" cy="96" r="3.5"/><circle cx="244" cy="80" r="3.5"/><circle cx="274" cy="96" r="3.5"/>
+                  <circle cx="222" cy="122" r="3"/><circle cx="266" cy="122" r="3"/>
+                </g>
+                <!-- Sprut guy-wires / safety bracing rods -->
+                <g stroke="#34d399" stroke-width="2" stroke-linecap="round" opacity="0.82">
+                  <line x1="240" y1="242" x2="196" y2="354"/>
+                  <line x1="248" y1="242" x2="288" y2="354"/>
+                </g>
+                <g fill="#34d399">
+                  <rect x="191" y="349" width="10" height="5" rx="1"/>
+                  <rect x="283" y="349" width="10" height="5" rx="1"/>
+                </g>
+                <!-- Iskra 360 deg glow ring on pole -->
+                <circle class="sm-blink" cx="244" cy="196" r="24" fill="url(#iskraGlow)"/>
+                <!-- Puls-N blink on wire -->
+                <circle class="sm-blink-alt" cx="284" cy="114" r="14" fill="#ff8534" opacity="0.35"/>
+              </g>
+
+              <!-- ===== OVERHEAD 6-35 kV SPAN TO SECOND POLE ===== -->
+              <g fill="none">
+                <!-- Second pole at right edge of ground zone -->
+                <path d="M566,354 L570,96 L575,96 L579,354 Z" fill="#183b7a" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="1.2"/>
+                <line x1="550" y1="112" x2="594" y2="112" stroke="#bae6fd" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- 3 phase catenary wires -->
+                <path d="M244,80 Q408,154 572,96" stroke="#7dd3fc" stroke-opacity="0.58" stroke-width="1.7"/>
+                <path d="M274,96 Q418,176 554,112" stroke="#bae6fd" stroke-opacity="0.5" stroke-width="1.5"/>
+                <path d="M266,122 Q420,192 590,112" stroke="#7dd3fc" stroke-opacity="0.42" stroke-width="1.4"/>
+                <!-- Travelling fault/load pulse on span -->
+                <path class="sm-wire-flow" d="M244,80 Q408,154 572,96" stroke="#ff9a52" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+
+              <!-- ===== ZONE 3: GROUND WORK (Vektor, Radius, Dal, IVA-N) ===== -->
+              <g class="scene-zone" data-scene-zone="ground">
+                <!-- Ultrasonic measurement cone (Dal) from ground up to wire -->
+                <polygon points="490,290 462,152 518,152" fill="url(#usCone)"/>
+                <g class="sm-us-waves" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M477,256 Q490,248 503,256" opacity="0.85"/>
+                  <path d="M471,226 Q490,216 509,226" opacity="0.65"/>
+                  <path d="M466,192 Q490,180 514,192" opacity="0.45"/>
+                </g>
+                <text x="524" y="168" fill="#7dd3fc" font-size="10.5" font-weight="800">H = 7,4 м</text>
+
+                <!-- Danger field warning arcs around helmet (Radius) -->
+                <g fill="none" stroke="#ff9a52" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.85">
+                  <path d="M391,206 Q408,192 425,206"/>
+                  <path d="M384,196 Q408,178 432,196" opacity="0.55"/>
+                </g>
+
+                <!-- Lineman 1 (Vektor + Radius helmet) -->
+                <g transform="translate(392, 262)">
+                  <!-- Helmet -->
+                  <path d="M6,10 C6,1 26,1 26,10 Z" fill="#ff8534" stroke="#fff" stroke-width="1"/>
+                  <circle cx="16" cy="14" r="7" fill="#dbeafe"/>
+                  <path d="M6,24 C6,20 26,20 26,24 L28,54 L21,54 L20,90 L13,90 L13,60 L11,60 L10,90 L4,90 L5,54 Z" fill="#1e56b8" stroke="#93c5fd" stroke-width="1"/>
+                  <!-- Directional OZZ arrow pointing left toward faulty pole -->
+                  <path d="M-2,42 L-30,42 M-24,36 L-32,42 L-24,48" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+
+                <!-- Lineman 2 (Dal + IVA-N) -->
+                <g transform="translate(492, 266)">
+                  <path d="M6,10 C6,2 24,2 24,10 Z" fill="#facc15" stroke="#fff" stroke-width="0.9"/>
+                  <circle cx="15" cy="14" r="6.5" fill="#dbeafe"/>
+                  <path d="M6,23 C6,19 24,19 24,23 L26,52 L20,52 L19,86 L13,86 L13,58 L11,58 L10,86 L4,86 L5,52 Z" fill="#1e56b8" stroke="#93c5fd" stroke-width="1"/>
+                </g>
+              </g>
+
+              <!-- ===== ZONE 4: HV TOWER 35-110 kV (IVA-N-3) ===== -->
+              <g class="scene-zone" data-scene-zone="vl110">
+                <!-- Lattice steel tower 110 kV -->
+                <g stroke="#93c5fd" stroke-opacity="0.68" stroke-width="1.3" fill="none">
+                  <path d="M636,354 L654,66 L666,66 L684,354"/>
+                  <!-- Cross-bracing -->
+                  <path d="M642,290 L678,290 M646,230 L674,230 M649,174 L671,174 M652,120 L668,120"/>
+                  <path d="M642,290 L674,230 M678,290 L646,230 M646,230 L671,174 M674,230 L649,174"/>
+                  <!-- Traverses -->
+                  <path d="M612,102 L708,102 L666,86 M612,102 L654,86"/>
+                  <path d="M618,144 L702,144 L668,128 M618,144 L652,128"/>
+                  <!-- Suspension insulator strings -->
+                  <line x1="616" y1="102" x2="616" y2="118" stroke="#38bdf8" stroke-width="2.2"/>
+                  <line x1="704" y1="102" x2="704" y2="118" stroke="#38bdf8" stroke-width="2.2"/>
+                  <line x1="622" y1="144" x2="622" y2="158" stroke="#38bdf8" stroke-width="2.2"/>
+                  <line x1="698" y1="144" x2="698" y2="158" stroke="#38bdf8" stroke-width="2.2"/>
+                </g>
+                <!-- E-field waves from 110 kV lines down to ground -->
+                <g fill="none" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.4" stroke-dasharray="4 4">
+                  <path d="M622,174 Q660,192 698,174"/>
+                  <path d="M612,244 Q660,266 708,244"/>
+                </g>
+                <text x="660" y="60" fill="#7dd3fc" font-size="10.5" font-weight="800" text-anchor="middle">110 кВ</text>
+              </g>
+
+              <!-- ===== ZONE 5: RAILWAY 25 kV CATENARY (Dal-2, IVA-N-2) ===== -->
+              <g class="scene-zone" data-scene-zone="rail">
+                <!-- Cantilever railway mast -->
+                <rect x="876" y="88" width="10" height="266" fill="#1c458c" stroke="#93c5fd" stroke-opacity="0.65" stroke-width="1.3"/>
+                <path d="M876,108 L742,138 L876,154" fill="none" stroke="#bae6fd" stroke-width="2"/>
+                <!-- Messenger wire & contact wire 25 kV -->
+                <path d="M736,120 Q810,136 876,112" fill="none" stroke="#7dd3fc" stroke-opacity="0.6" stroke-width="1.4"/>
+                <line x1="736" y1="154" x2="876" y2="154" stroke="#ff9a52" stroke-width="2.2"/>
+                <!-- Dropper wires -->
+                <g stroke="rgba(186,230,253,0.45)" stroke-width="1">
+                  <line x1="764" y1="128" x2="764" y2="154"/><line x1="806" y1="133" x2="806" y2="154"/><line x1="846" y1="126" x2="846" y2="154"/>
+                </g>
+                <!-- Ultrasonic cone & zigzag marker for Dal-2 -->
+                <polygon points="784,296 762,158 806,158" fill="url(#usCone)"/>
+                <path d="M766,144 L802,144" stroke="#7dd3fc" stroke-width="1.4" stroke-dasharray="3 2"/>
+                <text x="784" y="138" fill="#7dd3fc" font-size="9.5" font-weight="800" text-anchor="middle">H + зигзаг</text>
+                <!-- Railway sleepers & rails -->
+                <rect x="742" y="347" width="144" height="7" rx="2" fill="#1e3a8a" stroke="#60a5fa" stroke-opacity="0.5"/>
+                <g fill="#93c5fd">
+                  <rect x="760" y="344" width="10" height="4" rx="1"/>
+                  <rect x="816" y="344" width="10" height="4" rx="1"/>
+                </g>
+                <text x="793" y="372" fill="rgba(186,230,253,0.75)" font-size="10" font-weight="700" text-anchor="middle">Путь · 25 кВ</text>
+              </g>
+
+              <!-- Ground zone summary bars -->
+              <g font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="rgba(191,219,254,0.78)">
+                <text x="93" y="408" text-anchor="middle">КРУ / Щит 0,4 кВ</text>
+                <text x="268" y="408" text-anchor="middle">Опора ВЛ 6–35 кВ</text>
+                <text x="469" y="408" text-anchor="middle">Безопасная работа с земли</text>
+                <text x="658" y="408" text-anchor="middle">ВЛ 35–110 кВ</text>
+                <text x="824" y="408" text-anchor="middle">Контактная сеть ЖД</text>
+              </g>
+
+              <!-- ===== 12 INTERACTIVE HOTSPOTS ===== -->
+              <g class="map-node active" data-map-node="vektor" data-map-zone="ground" tabindex="0" role="button" aria-label="Указатель места ОЗЗ «Вектор»">
+                <circle class="node-halo" cx="376" cy="304" r="17"/>
+                <circle class="node-core" cx="376" cy="304" r="11"/>
+                <text class="node-num" x="376" y="308" text-anchor="middle">1</text>
+                <g class="node-tag">
+                  <rect x="344" y="323" width="64" height="20" rx="6"/>
+                  <text x="376" y="337" text-anchor="middle">Вектор</text>
+                </g>
+              </g>
+              <g class="map-node" data-map-node="iskra" data-map-zone="vl" tabindex="0" role="button" aria-label="Сигнализатор тока замыкания (ИКЗ) «Искра»">
+                <circle class="node-halo" cx="244" cy="196" r="17"/>
+                <circle class="node-core" cx="244" cy="196" r="11"/>
+                <text class="node-num" x="244" y="200" text-anchor="middle">2</text>
+                <g class="node-tag">
+                  <rect x="262" y="189" width="56" height="20" rx="6"/>
+                  <text x="290" y="203" text-anchor="middle">Искра</text>
+                </g>
+              </g>
+              <g class="map-node" data-map-node="puls-v" data-map-zone="kru" tabindex="0" role="button" aria-label="Сигнализатор напряжения стационарный «Пульс-В»">
+                <circle class="node-halo" cx="78" cy="202" r="17"/>
+                <circle class="node-core" cx="78" cy="202" r="11"/>
+                <text class="node-num" x="78" y="206" text-anchor="middle">3</text>
+                <g class="node-tag">
+                  <rect x="42" y="163" width="72" height="20" rx="6"/>
+                  <text x="78" y="177" text-anchor="middle">Пульс-В</text>
+                </g>
+              </g>
+              <g class="map-node" data-map-node="puls-n" data-map-zone="vl" tabindex="0" role="button" aria-label="Сигнализатор напряжения стационарный «Пульс-Н»">
+                <circle class="node-halo" cx="284" cy="114" r="17"/>
+                <circle class="node-core" cx="284" cy="114" r="11"/>
+                <text class="node-num" x="284" y="118" text-anchor="middle">4</text>
+                <g class="node-tag">
+                  <rect x="302" y="107" width="72" height="20" rx="6"/>
+                  <text x="338" y="121" text-anchor="middle">Пульс-Н</text>
+                </g>
+              </g>
+              <g class="map-node" data-map-node="radius" data-map-zone="ground" tabindex="0" role="button" aria-label="Сигнализатор напряжения касочный «Радиус»">
+                <circle class="node-halo" cx="408" cy="222" r="17"/>
+                <circle class="node-core" cx="408" cy="222" r="11"/>
+                <text class="node-num" x="408" y="226" text-anchor="middle">5</text>
+                <g class="node-tag">
+                  <rect x="376" y="183" width="64" height="20" rx="6"/>
+                  <text x="408" y="197" text-anchor="middle">Радиус</text>
+                </g>
+              </g>
+              <g class="map-node" data-map-node="dal" data-map-zone="ground" tabindex="0" role="button" aria-label="Ультразвуковой измеритель расстояния «Даль»">
+                <circle class="node-halo" cx="490" cy="216" r="17"/>
+                <circle class="node-core" cx="490" cy="216" r="11"/>
+                <text class="node-num" x="490" y="220" text-anchor="middle">6</text>
+                <g class="node-tag">
+                  <rect x="463" y="177" width="54" height="20" rx="6"/>
+                  <text x="490" y="191" text-anchor="middle">Даль</text>
+                </g>
+              </g>
+              <g class="map-node" data-map-node="iva-n" data-map-zone="ground" tabindex="0" role="button" aria-label="Сигнализатор напряжения «ИВА-Н»">
+                <circle class="node-halo" cx="540" cy="304" r="17"/>
+                <circle class="node-core" cx="540" cy="304" r="11"/>
+                <text class="node-num" x="540" y="308" text-anchor="middle">7</text>
+                <g class="node-tag">
+                  <rect x="512" y="323" width="56" height="20" rx="6"/>
+                  <text x="540" y="337" text-anchor="middle">ИВА-Н</text>
+                </g>
+              </g>
+              <g class="map-node" data-map-node="iva-n-3" data-map-zone="vl110" tabindex="0" role="button" aria-label="Сигнализатор напряжения «ИВА-Н-3» для ВЛ 35–110 кВ">
+                <circle class="node-halo" cx="660" cy="218" r="17"/>
+                <circle class="node-core" cx="660" cy="218" r="11"/>
+                <text class="node-num" x="660" y="222" text-anchor="middle">8</text>
+                <g class="node-tag">
+                  <rect x="624" y="179" width="72" height="20" rx="6"/>
+                  <text x="660" y="193" text-anchor="middle">ИВА-Н-3</text>
+                </g>
+              </g>
+              <g class="map-node" data-map-node="sprut" data-map-zone="vl" tabindex="0" role="button" aria-label="Комплект раскрепляющий «Спрут»">
+                <circle class="node-halo" cx="214" cy="312" r="17"/>
+                <circle class="node-core" cx="214" cy="312" r="11"/>
+                <text class="node-num" x="214" y="316" text-anchor="middle">9</text>
+                <g class="node-tag">
+                  <rect x="232" y="305" width="56" height="20" rx="6"/>
+                  <text x="260" y="319" text-anchor="middle">Спрут</text>
+                </g>
+              </g>
+              <g class="map-node" data-map-node="dal-2" data-map-zone="rail" tabindex="0" role="button" aria-label="Ультразвуковой измеритель «Даль-2» для железных дорог">
+                <circle class="node-halo" cx="784" cy="220" r="17"/>
+                <circle class="node-core" cx="784" cy="220" r="11"/>
+                <text class="node-num" x="784" y="224" text-anchor="middle">10</text>
+                <g class="node-tag">
+                  <rect x="752" y="181" width="64" height="20" rx="6"/>
+                  <text x="784" y="195" text-anchor="middle">Даль-2</text>
+                </g>
+              </g>
+              <g class="map-node" data-map-node="iva-n-2" data-map-zone="rail" tabindex="0" role="button" aria-label="Сигнализатор напряжения «ИВА-Н-2» железнодорожный">
+                <circle class="node-halo" cx="850" cy="304" r="17"/>
+                <circle class="node-core" cx="850" cy="304" r="11"/>
+                <text class="node-num" x="850" y="308" text-anchor="middle">11</text>
+                <g class="node-tag">
+                  <rect x="814" y="323" width="72" height="20" rx="6"/>
+                  <text x="850" y="337" text-anchor="middle">ИВА-Н-2</text>
+                </g>
+              </g>
+              <g class="map-node" data-map-node="kombi" data-map-zone="kru" tabindex="0" role="button" aria-label="Указатель напряжения двухполюсный УНН «Комби»">
+                <circle class="node-halo" cx="148" cy="298" r="17"/>
+                <circle class="node-core" cx="148" cy="298" r="11"/>
+                <text class="node-num" x="148" y="302" text-anchor="middle">12</text>
+                <g class="node-tag">
+                  <rect x="120" y="315" width="56" height="20" rx="6"/>
+                  <text x="148" y="329" text-anchor="middle">Комби</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="map-inspector" id="mapInspector" aria-live="polite">
+            <div class="insp-top">
+              <span class="badge blue" id="inspZone">Работа с земли · ВЛ 6–35 кВ</span>
+              <span class="badge orange" id="inspFlag" style="">🎬 Видеоинструкция</span>
+            </div>
+            <div class="insp-photo">
+              <img id="inspImg" src="assets/img/vektor_photo.png" alt="Указатель места ОЗЗ «Вектор»" />
+            </div>
+            <h3 id="inspTitle">Указатель места ОЗЗ «Вектор»</h3>
+            <p class="insp-role" id="inspRole">Бесконтактный поиск повреждённой ВЛ и точного направления к месту однофазного замыкания на землю (ОЗЗ) с земли.</p>
+            <div class="insp-safety">
+              <span class="insp-safety-ico">🛡</span>
+              <span id="inspSafety">Работа с земли одной кнопкой — без обхода всей трассы и приближения к проводам.</span>
+            </div>
+            <div class="insp-kpis" id="inspKpis"><div class="insp-kpi"><span>Линии</span><strong>ВЛ 6–35 кВ</strong></div><div class="insp-kpi"><span>Управление</span><strong>1 кнопка</strong></div><div class="insp-kpi"><span>Питание</span><strong>4 × LR6 (6 В)</strong></div></div>
+            <div class="insp-actions">
+              <a class="btn btn-blue btn-sm" id="inspHref" href="products/vektor.html">Подробнее о приборе →</a>
+              <button class="btn btn-outline btn-sm" id="inspScrollBtn" type="button" data-scroll-slug="vektor">В каталоге ↓</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="map-chips-bar" aria-label="Быстрый выбор прибора на схеме">
+            <button class="map-chip active" type="button" data-map-node="vektor" data-map-zone="ground"><span class="map-chip-num">1</span>Вектор</button>
+            <button class="map-chip" type="button" data-map-node="iskra" data-map-zone="vl"><span class="map-chip-num">2</span>Искра</button>
+            <button class="map-chip" type="button" data-map-node="puls-v" data-map-zone="kru"><span class="map-chip-num">3</span>Пульс-В</button>
+            <button class="map-chip" type="button" data-map-node="puls-n" data-map-zone="vl"><span class="map-chip-num">4</span>Пульс-Н</button>
+            <button class="map-chip" type="button" data-map-node="radius" data-map-zone="ground"><span class="map-chip-num">5</span>Радиус</button>
+            <button class="map-chip" type="button" data-map-node="dal" data-map-zone="ground"><span class="map-chip-num">6</span>Даль</button>
+            <button class="map-chip" type="button" data-map-node="iva-n" data-map-zone="ground"><span class="map-chip-num">7</span>ИВА-Н</button>
+            <button class="map-chip" type="button" data-map-node="iva-n-3" data-map-zone="vl110"><span class="map-chip-num">8</span>ИВА-Н-3</button>
+            <button class="map-chip" type="button" data-map-node="sprut" data-map-zone="vl"><span class="map-chip-num">9</span>Спрут</button>
+            <button class="map-chip" type="button" data-map-node="dal-2" data-map-zone="rail"><span class="map-chip-num">10</span>Даль-2</button>
+            <button class="map-chip" type="button" data-map-node="iva-n-2" data-map-zone="rail"><span class="map-chip-num">11</span>ИВА-Н-2</button>
+            <button class="map-chip" type="button" data-map-node="kombi" data-map-zone="kru"><span class="map-chip-num">12</span>Комби</button>
+        </div>
+      </div>
+      <script id="safetyMapData" type="application/json">[{"slug": "vektor", "n": 1, "zone": "ground", "zoneLabel": "Работа с земли · ВЛ 6–35 кВ", "name": "Указатель места ОЗЗ «Вектор»", "short": "Указатель «Вектор»", "img": "assets/img/vektor_photo.png", "href": "products/vektor.html", "role": "Бесконтактный поиск повреждённой ВЛ и точного направления к месту однофазного замыкания на землю (ОЗЗ) с земли.", "safety": "Работа с земли одной кнопкой — без обхода всей трассы и приближения к проводам.", "kpis": [["Линии", "ВЛ 6–35 кВ"], ["Управление", "1 кнопка"], ["Питание", "4 × LR6 (6 В)"]], "flagship": true}, {"slug": "iskra", "n": 2, "zone": "vl", "zoneLabel": "Опора ВЛ 6–35 кВ", "name": "Сигнализатор тока замыкания (ИКЗ) «Искра»", "short": "ИКЗ «Искра»", "img": "assets/img/iskra_main.png", "href": "products/iskra.html", "role": "Стационарный моноблочный сигнализатор тока КЗ (порог 50 А) на опоре на 1–1,5 м ниже проводов.", "safety": "Круговая световая индикация 360° в течение 24 ч видна бригаде с земли и из автомобиля.", "kpis": [["Порог КЗ", "50 А / 20 мс"], ["Индикация", "24 ч · 360°"], ["Защита", "IP 65 (УХЛ 1.1)"]], "flagship": true}, {"slug": "puls-v", "n": 3, "zone": "kru", "zoneLabel": "Ячейка КРУ / КРУН 6–35 кВ", "name": "Сигнализатор напряжения стационарный «Пульс-В»", "short": "СНС «Пульс-В»", "img": "assets/img/puls_v_main.jpg", "href": "products/puls-v.html", "role": "Внутренний стационарный сигнализатор наличия напряжения прямо на токоведущих шинах КРУ и КРУН 6–35 кВ.", "safety": "Питается от электрического поля без батарей, непрерывный визуальный контроль ≥ 25 лет.", "kpis": [["Напряжение", "6–35 кВ"], ["Питание", "Без батарей"], ["Срок службы", "≥ 25 лет"]], "flagship": false}, {"slug": "puls-n", "n": 4, "zone": "vl", "zoneLabel": "Провода ВЛ 6–35 кВ", "name": "Сигнализатор напряжения стационарный «Пульс-Н»", "short": "СНС «Пульс-Н»", "img": "assets/img/puls_n_main.png", "href": "products/puls-n.html", "role": "Наружный стационарный сигнализатор напряжения на проводах ВЛ, спусках разъединителей и шлейфах КТП.", "safety": "Система линз и затенитель обеспечивают видимость вспышки днём; срок службы ≥ 25 лет без батарей.", "kpis": [["Напряжение", "6–35 кВ"], ["Питание", "Без батарей"], ["Срок службы", "≥ 25 лет"]], "flagship": false}, {"slug": "radius", "n": 5, "zone": "ground", "zoneLabel": "СИЗ персонала · ВЛ 6–10 кВ", "name": "Сигнализатор напряжения касочный «Радиус»", "short": "СНК «Радиус»", "img": "assets/img/radius_main.png", "href": "products/radius.html", "role": "Касочный сигнализатор напряжения, устанавливаемый враспор внутри защитной каски электромонтёра.", "safety": "Звуковой сигнал направлен внутрь каски и заранее предупреждает об опасном приближении к проводам.", "kpis": [["Напряжение", "6–10 кВ"], ["Установка", "Внутри каски"], ["Сигнал", "Звуковой внутрь"]], "flagship": false}, {"slug": "dal", "n": 6, "zone": "ground", "zoneLabel": "Контроль габарита · ВЛ", "name": "Ультразвуковой измеритель расстояния «Даль»", "short": "Измеритель «Даль»", "img": "assets/img/dal_main.png", "href": "products/dal.html", "role": "Ультразвуковой измеритель высоты подвеса (габарита) проводов ВЛ с земли (Госреестр СИ № 40490-09).", "safety": "Точный цифровой замер габарита без подъёма на опору и без снятия напряжения.", "kpis": [["Диапазон", "3,5…15 м"], ["Погрешность", "±2 %"], ["Госреестр СИ", "№ 40490-09"]], "flagship": false}, {"slug": "iva-n", "n": 7, "zone": "ground", "zoneLabel": "Бесконтактный контроль · 6–35 кВ", "name": "Сигнализатор напряжения «ИВА-Н»", "short": "СН «ИВА-Н»", "img": "assets/img/ivan_main.jpg", "href": "products/iva-n.html", "role": "Индивидуальный сигнализатор напряжения 50 Гц для проверки наличия напряжения на ВЛ 6–35 кВ, заземления и проводки 220/380 В.", "safety": "Определяет напряжение дистанционно с земли или при подъёме на опору.", "kpis": [["Линии", "ВЛ 6–35 кВ + 0,4 кВ"], ["Шкала", "4 + 1 светодиод"], ["Масса", "≤ 120 г"]], "flagship": false}, {"slug": "iva-n-3", "n": 8, "zone": "vl110", "zoneLabel": "Высоковольтные ВЛ 35–110 кВ", "name": "Сигнализатор напряжения «ИВА-Н-3» для ВЛ 35–110 кВ", "short": "СН «ИВА-Н-3»", "img": "assets/img/ivan3_main.png", "href": "products/iva-n-3.html", "role": "Высоковольтная модификация сигнализатора «ИВА-Н» с расширенным диапазоном для ВЛ 35–110 кВ.", "safety": "Позволяет с земли контролировать наличие напряжения на высоковольтных линиях до 110 кВ.", "kpis": [["Линии", "ВЛ 35–110 кВ"], ["Базовый режим", "ВЛ 6–35 кВ + 0,4 кВ"], ["Шкала", "4 + 1 светодиод"]], "flagship": false}, {"slug": "sprut", "n": 9, "zone": "vl", "zoneLabel": "Подготовка опоры ВЛ", "name": "Комплект раскрепляющий «Спрут»", "short": "Комплект «Спрут»", "img": "assets/img/sprut_main.png", "href": "products/sprut.html", "role": "Страховочный раскрепляющий комплект для дополнительного укрепления деревянных, ж/б и металлических опор ВЛ.", "safety": "Устанавливается с земли сборной штангой одним человеком до подъёма персонала на опору.", "kpis": [["Диаметр опор", "160–350 мм (до 500)"], ["Растяжки", "3 под углом 120°"], ["Якоря", "Лемешные / шнековые"]], "flagship": false}, {"slug": "dal-2", "n": 10, "zone": "rail", "zoneLabel": "Контактная сеть ЖД 25 кВ", "name": "Ультразвуковой измеритель «Даль-2» для железных дорог", "short": "Измеритель «Даль-2»", "img": "assets/img/dal2_main.png", "href": "products/dal-2.html", "role": "Ультразвуковой измеритель высоты контактного провода относительно рельсов и его бокового смещения (зигзага).", "safety": "Измерения проводятся с пути без снятия напряжения и без изолирующих штанг.", "kpis": [["Назначение", "Контактная сеть ЖД"], ["Измеряет", "Высота + зигзаг"], ["Калибровка", "Кировский ЦСМ"]], "flagship": false}, {"slug": "iva-n-2", "n": 11, "zone": "rail", "zoneLabel": "Контактная сеть ЖД 25 кВ", "name": "Сигнализатор напряжения «ИВА-Н-2» железнодорожный", "short": "СН «ИВА-Н-2»", "img": "assets/img/ivan2_main.png", "href": "products/iva-n-2.html", "role": "Железнодорожная модификация сигнализатора «ИВА-Н» для контроля наличия напряжения на контактной сети 25 кВ.", "safety": "Пониженная чувствительность по кнопке позволяет безопасно проверять провод 25 кВ с земли.", "kpis": [["Контактная сеть", "ЖД 25 кВ"], ["Также ВЛ", "6–35 кВ + 0,4 кВ"], ["Режим 25 кВ", "Пониж. чувств."]], "flagship": false}, {"slug": "kombi", "n": 12, "zone": "kru", "zoneLabel": "Щит и сети НН до 500 В", "name": "Указатель напряжения двухполюсный УНН «Комби»", "short": "УНН «Комби»", "img": "assets/img/kombi_main.png", "href": "products/kombi.html", "role": "Универсальный двухполюсный указатель низкого напряжения (AC до 380 В, DC до 500 В) без переключателей.", "safety": "Автоматический выбор режима, определение фазы, полярности и прозвонка цепей без риска ошибочного переключения.", "kpis": [["Напряжение", "AC 380 В / DC 500 В"], ["Уровни", "12 / 220 / 380 В"], ["Без батареи", "Работает индикация"]], "flagship": false}]</script>
+    </section>
+
     <section class="section" id="catalog">
       <div class="container">
         <div class="section-head">
@@ -115,7 +534,7 @@
         </div>
 
         <div class="products-grid">
-          <article class="product-card reveal is-flagship" data-product-cat="fault" data-search-text="Указатель места ОЗЗ «Вектор» Переносной цифровой прибор направленного типа для бесконтактного определения повреждённой ВЛ и точного направления к месту однофазного замыкания на землю (ОЗЗ) на линиях 6–35 кВ. Поиск ОЗЗ · ВЛ 6–35 кВ">
+          <article class="product-card reveal is-flagship" id="card-vektor" data-product-cat="fault" data-search-text="Указатель места ОЗЗ «Вектор» Переносной цифровой прибор направленного типа для бесконтактного определения повреждённой ВЛ и точного направления к месту однофазного замыкания на землю (ОЗЗ) на линиях 6–35 кВ. Поиск ОЗЗ · ВЛ 6–35 кВ">
             <a class="product-card-img" href="products/vektor.html">
               <div class="card-badges">
                 <span class="badge blue">Поиск ОЗЗ · ВЛ 6–35 кВ</span>
@@ -135,7 +554,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal is-flagship" data-product-cat="fault" data-search-text="Сигнализатор тока замыкания (ИКЗ) «Искра» Моноблочный стационарный сигнализатор тока короткого замыкания для установки на опору ВЛ 6–35 кВ на 1–1,5 м ниже проводов. Круговая световая индикация 360° в течение 24 часов. Локализация КЗ · ВЛ 6–35 кВ">
+          <article class="product-card reveal is-flagship" id="card-iskra" data-product-cat="fault" data-search-text="Сигнализатор тока замыкания (ИКЗ) «Искра» Моноблочный стационарный сигнализатор тока короткого замыкания для установки на опору ВЛ 6–35 кВ на 1–1,5 м ниже проводов. Круговая световая индикация 360° в течение 24 часов. Локализация КЗ · ВЛ 6–35 кВ">
             <a class="product-card-img" href="products/iskra.html">
               <div class="card-badges">
                 <span class="badge blue">Локализация КЗ · ВЛ 6–35 кВ</span>
@@ -155,7 +574,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" data-product-cat="measure" data-search-text="Ультразвуковой измеритель расстояния «Даль» Ультразвуковой цифровой измеритель высоты подвеса (габарита) проводов ВЛ с земли без приближения к токоведущим частям. Включён в Госреестр СИ № 40490-09, выпускается с первичной поверкой. Измеритель габарита · ВЛ">
+          <article class="product-card reveal" id="card-dal" data-product-cat="measure" data-search-text="Ультразвуковой измеритель расстояния «Даль» Ультразвуковой цифровой измеритель высоты подвеса (габарита) проводов ВЛ с земли без приближения к токоведущим частям. Включён в Госреестр СИ № 40490-09, выпускается с первичной поверкой. Измеритель габарита · ВЛ">
             <a class="product-card-img" href="products/dal.html">
               <div class="card-badges">
                 <span class="badge blue">Измеритель габарита · ВЛ</span>
@@ -175,7 +594,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" data-product-cat="measure" data-search-text="Ультразвуковой измеритель «Даль-2» для железных дорог Ультразвуковой цифровой измеритель высоты контактного провода относительно головок рельсов и его бокового смещения (зигзага) относительно оси железнодорожного пути без снятия напряжения. Контактная сеть ЖД">
+          <article class="product-card reveal" id="card-dal-2" data-product-cat="measure" data-search-text="Ультразвуковой измеритель «Даль-2» для железных дорог Ультразвуковой цифровой измеритель высоты контактного провода относительно головок рельсов и его бокового смещения (зигзага) относительно оси железнодорожного пути без снятия напряжения. Контактная сеть ЖД">
             <a class="product-card-img" href="products/dal-2.html">
               <div class="card-badges">
                 <span class="badge blue">Контактная сеть ЖД</span>
@@ -195,7 +614,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" data-product-cat="voltage" data-search-text="Сигнализатор напряжения касочный «Радиус» Индивидуальный касочный сигнализатор напряжения, устанавливаемый враспор внутри защитной каски. Длинная антенна вдоль всего ребра жёсткости и направленный внутрь каски звуковой сигнал. Касочный · ВЛ 6–10 кВ">
+          <article class="product-card reveal" id="card-radius" data-product-cat="voltage" data-search-text="Сигнализатор напряжения касочный «Радиус» Индивидуальный касочный сигнализатор напряжения, устанавливаемый враспор внутри защитной каски. Длинная антенна вдоль всего ребра жёсткости и направленный внутрь каски звуковой сигнал. Касочный · ВЛ 6–10 кВ">
             <a class="product-card-img" href="products/radius.html">
               <div class="card-badges">
                 <span class="badge blue">Касочный · ВЛ 6–10 кВ</span>
@@ -215,7 +634,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" data-product-cat="voltage" data-search-text="Сигнализатор напряжения стационарный «Пульс-В» Стационарный сигнализатор для внутренней установки на токоведущие шины КРУ и КРУН 6–35 кВ. Питается от электрического поля без батарей, срок службы не менее 25 лет. Стационарный КРУ · 6–35 кВ">
+          <article class="product-card reveal" id="card-puls-v" data-product-cat="voltage" data-search-text="Сигнализатор напряжения стационарный «Пульс-В» Стационарный сигнализатор для внутренней установки на токоведущие шины КРУ и КРУН 6–35 кВ. Питается от электрического поля без батарей, срок службы не менее 25 лет. Стационарный КРУ · 6–35 кВ">
             <a class="product-card-img" href="products/puls-v.html">
               <div class="card-badges">
                 <span class="badge blue">Стационарный КРУ · 6–35 кВ</span>
@@ -235,7 +654,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" data-product-cat="voltage" data-search-text="Сигнализатор напряжения стационарный «Пульс-Н» Стационарный сигнализатор для наружной установки непосредственно на провода ВЛ 6–35 кВ, спуски разъединителей и шлейфы КТП. Система линз и затенитель, работа без батарей ≥ 25 лет. Наружный на провода · 6–35 кВ">
+          <article class="product-card reveal" id="card-puls-n" data-product-cat="voltage" data-search-text="Сигнализатор напряжения стационарный «Пульс-Н» Стационарный сигнализатор для наружной установки непосредственно на провода ВЛ 6–35 кВ, спуски разъединителей и шлейфы КТП. Система линз и затенитель, работа без батарей ≥ 25 лет. Наружный на провода · 6–35 кВ">
             <a class="product-card-img" href="products/puls-n.html">
               <div class="card-badges">
                 <span class="badge blue">Наружный на провода · 6–35 кВ</span>
@@ -255,7 +674,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" data-product-cat="voltage" data-search-text="Сигнализатор напряжения «ИВА-Н» Бесконтактный индивидуальный сигнализатор напряжения 50 Гц для определения наличия напряжения с земли или опоры на ВЛ 6–35 кВ, а также проверки заземления и скрытой проводки 220/380 В. Бесконтактный · ВЛ 6–35 кВ">
+          <article class="product-card reveal" id="card-iva-n" data-product-cat="voltage" data-search-text="Сигнализатор напряжения «ИВА-Н» Бесконтактный индивидуальный сигнализатор напряжения 50 Гц для определения наличия напряжения с земли или опоры на ВЛ 6–35 кВ, а также проверки заземления и скрытой проводки 220/380 В. Бесконтактный · ВЛ 6–35 кВ">
             <a class="product-card-img" href="products/iva-n.html">
               <div class="card-badges">
                 <span class="badge blue">Бесконтактный · ВЛ 6–35 кВ</span>
@@ -275,7 +694,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" data-product-cat="voltage" data-search-text="Сигнализатор напряжения «ИВА-Н-2» железнодорожный Железнодорожная модификация сигнализатора «ИВА-Н»: дополнительно позволяет с земли определять наличие напряжения на контактной сети 25 кВ при нажатой кнопке понижения чувствительности. Контактная сеть ЖД 25 кВ">
+          <article class="product-card reveal" id="card-iva-n-2" data-product-cat="voltage" data-search-text="Сигнализатор напряжения «ИВА-Н-2» железнодорожный Железнодорожная модификация сигнализатора «ИВА-Н»: дополнительно позволяет с земли определять наличие напряжения на контактной сети 25 кВ при нажатой кнопке понижения чувствительности. Контактная сеть ЖД 25 кВ">
             <a class="product-card-img" href="products/iva-n-2.html">
               <div class="card-badges">
                 <span class="badge blue">Контактная сеть ЖД 25 кВ</span>
@@ -295,7 +714,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" data-product-cat="voltage" data-search-text="Сигнализатор напряжения «ИВА-Н-3» для ВЛ 35–110 кВ Модификация сигнализатора «ИВА-Н» с расширенным верхним диапазоном: при нажатой кнопке понижения чувствительности позволяет с земли определять наличие напряжения на ВЛ 35–110 кВ. Высоковольтный · ВЛ 35–110 кВ">
+          <article class="product-card reveal" id="card-iva-n-3" data-product-cat="voltage" data-search-text="Сигнализатор напряжения «ИВА-Н-3» для ВЛ 35–110 кВ Модификация сигнализатора «ИВА-Н» с расширенным верхним диапазоном: при нажатой кнопке понижения чувствительности позволяет с земли определять наличие напряжения на ВЛ 35–110 кВ. Высоковольтный · ВЛ 35–110 кВ">
             <a class="product-card-img" href="products/iva-n-3.html">
               <div class="card-badges">
                 <span class="badge blue">Высоковольтный · ВЛ 35–110 кВ</span>
@@ -315,7 +734,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" data-product-cat="tools" data-search-text="Указатель напряжения двухполюсный УНН «Комби» Универсальный двухполюсный указатель низкого напряжения без переключателей: контроль AC до 380 В и DC до 500 В, определение полярности, фазного провода, прозвонка цепей и проверка диодов. Указатель НН · до 500 В">
+          <article class="product-card reveal" id="card-kombi" data-product-cat="tools" data-search-text="Указатель напряжения двухполюсный УНН «Комби» Универсальный двухполюсный указатель низкого напряжения без переключателей: контроль AC до 380 В и DC до 500 В, определение полярности, фазного провода, прозвонка цепей и проверка диодов. Указатель НН · до 500 В">
             <a class="product-card-img" href="products/kombi.html">
               <div class="card-badges">
                 <span class="badge blue">Указатель НН · до 500 В</span>
@@ -335,7 +754,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" data-product-cat="tools" data-search-text="Комплект раскрепляющий «Спрут» Страховочный раскрепляющий комплект для дополнительного укрепления деревянных, ж/б и металлических опор ВЛ перед подъёмом персонала. Устанавливается с земли сборной штангой одним человеком. Укрепление опор ВЛ">
+          <article class="product-card reveal" id="card-sprut" data-product-cat="tools" data-search-text="Комплект раскрепляющий «Спрут» Страховочный раскрепляющий комплект для дополнительного укрепления деревянных, ж/б и металлических опор ВЛ перед подъёмом персонала. Устанавливается с земли сборной штангой одним человеком. Укрепление опор ВЛ">
             <a class="product-card-img" href="products/sprut.html">
               <div class="card-badges">
                 <span class="badge blue">Укрепление опор ВЛ</span>
@@ -381,6 +800,14 @@
         </div>
       </div>
     </section>
+
+    <div class="viz-switcher" id="vizSwitcher" role="group" aria-label="Сравнение вида сайта">
+      <span class="viz-switcher-label">⚡ Визуализация</span>
+      <div class="viz-switcher-seg">
+        <button class="viz-seg-btn active" type="button" data-viz-mode="on">Вкл</button>
+        <button class="viz-seg-btn" type="button" data-viz-mode="off">Выкл</button>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">

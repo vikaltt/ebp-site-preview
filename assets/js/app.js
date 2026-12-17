@@ -201,4 +201,160 @@
       modal.classList.add('open');
     });
   });
+
+  // ===== Visualization Mode Switcher (On / Off comparison for stakeholders) =====
+  const vizSwitcher = document.getElementById('vizSwitcher');
+  if (vizSwitcher) {
+    const params = new URLSearchParams(window.location.search);
+    const urlViz = params.get('viz');
+    const noToggle = params.get('notoggle') === '1';
+    if (noToggle) {
+      vizSwitcher.style.display = 'none';
+    }
+
+    const segBtns = vizSwitcher.querySelectorAll('[data-viz-mode]');
+    function setVizMode(mode, persist) {
+      const isOff = mode === 'off';
+      document.body.classList.toggle('viz-off', isOff);
+      segBtns.forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-viz-mode') === (isOff ? 'off' : 'on'));
+      });
+      if (persist) {
+        try {
+          localStorage.setItem('ebp_viz_mode', isOff ? 'off' : 'on');
+        } catch (e) {}
+      }
+    }
+
+    let initialMode = 'on';
+    if (urlViz === '0' || urlViz === 'off') {
+      initialMode = 'off';
+    } else if (urlViz === '1' || urlViz === 'on') {
+      initialMode = 'on';
+    } else {
+      try {
+        const saved = localStorage.getItem('ebp_viz_mode');
+        if (saved === 'off' || saved === 'on') initialMode = saved;
+      } catch (e) {}
+    }
+    setVizMode(initialMode, false);
+
+    segBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-viz-mode') || 'on';
+        setVizMode(mode, true);
+      });
+    });
+  }
+
+  // ===== Interactive Safety Object Map (12 devices) =====
+  const mapDataEl = document.getElementById('safetyMapData');
+  if (mapDataEl) {
+    let nodesList = [];
+    try {
+      nodesList = JSON.parse(mapDataEl.textContent || '[]');
+    } catch (e) {}
+    const bySlug = {};
+    nodesList.forEach((item) => {
+      bySlug[item.slug] = item;
+    });
+
+    const svgNodes = document.querySelectorAll('.map-node[data-map-node]');
+    const chipBtns = document.querySelectorAll('.map-chip[data-map-node]');
+    const zoneBtns = document.querySelectorAll('.zone-pill[data-zone-filter]');
+    const sceneZones = document.querySelectorAll('.scene-zone[data-scene-zone]');
+
+    const inspZone = document.getElementById('inspZone');
+    const inspFlag = document.getElementById('inspFlag');
+    const inspImg = document.getElementById('inspImg');
+    const inspTitle = document.getElementById('inspTitle');
+    const inspRole = document.getElementById('inspRole');
+    const inspSafety = document.getElementById('inspSafety');
+    const inspKpis = document.getElementById('inspKpis');
+    const inspHref = document.getElementById('inspHref');
+    const inspScrollBtn = document.getElementById('inspScrollBtn');
+
+    function selectNode(slug) {
+      const item = bySlug[slug];
+      if (!item) return;
+
+      svgNodes.forEach((n) => n.classList.toggle('active', n.getAttribute('data-map-node') === slug));
+      chipBtns.forEach((c) => c.classList.toggle('active', c.getAttribute('data-map-node') === slug));
+
+      if (inspZone) inspZone.textContent = item.zoneLabel;
+      if (inspFlag) inspFlag.style.display = item.flagship ? '' : 'none';
+      if (inspImg) {
+        inspImg.src = item.img;
+        inspImg.alt = item.name;
+      }
+      if (inspTitle) inspTitle.textContent = item.name;
+      if (inspRole) inspRole.textContent = item.role;
+      if (inspSafety) inspSafety.textContent = item.safety;
+      if (inspHref) inspHref.href = item.href;
+      if (inspScrollBtn) inspScrollBtn.setAttribute('data-scroll-slug', item.slug);
+      if (inspKpis && Array.isArray(item.kpis)) {
+        inspKpis.innerHTML = item.kpis
+          .map((pair) => `<div class="insp-kpi"><span>${pair[0]}</span><strong>${pair[1]}</strong></div>`)
+          .join('');
+      }
+    }
+
+    svgNodes.forEach((nodeEl) => {
+      const slug = nodeEl.getAttribute('data-map-node');
+      nodeEl.addEventListener('click', () => selectNode(slug));
+      nodeEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectNode(slug);
+        }
+      });
+    });
+
+    chipBtns.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const slug = chip.getAttribute('data-map-node');
+        selectNode(slug);
+      });
+    });
+
+    zoneBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const z = btn.getAttribute('data-zone-filter') || 'all';
+        zoneBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        sceneZones.forEach((sz) => {
+          sz.classList.toggle('dimmed', z !== 'all' && sz.getAttribute('data-scene-zone') !== z);
+        });
+        svgNodes.forEach((n) => {
+          n.classList.toggle('dimmed', z !== 'all' && n.getAttribute('data-map-zone') !== z);
+        });
+        chipBtns.forEach((c) => {
+          c.classList.toggle('dimmed', z !== 'all' && c.getAttribute('data-map-zone') !== z);
+        });
+        if (z !== 'all') {
+          const firstInZone = nodesList.find((item) => item.zone === z);
+          if (firstInZone) selectNode(firstInZone.slug);
+        }
+      });
+    });
+
+    if (inspScrollBtn) {
+      inspScrollBtn.addEventListener('click', () => {
+        const slug = inspScrollBtn.getAttribute('data-scroll-slug');
+        if (!slug) return;
+        // Reset catalog filter if hidden
+        const allBtn = document.querySelector('[data-cat-filter="all"]');
+        if (allBtn) allBtn.click();
+        if (searchInput && searchInput.value) {
+          searchInput.value = '';
+          applyCatalogFilter();
+        }
+        const card = document.getElementById('card-' + slug);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('card-highlight');
+          setTimeout(() => card.classList.remove('card-highlight'), 2200);
+        }
+      });
+    }
+  }
 })();
