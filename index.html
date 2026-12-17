@@ -522,6 +522,55 @@
           <a class="btn btn-outline btn-sm" href="docs.html">Вся документация →</a>
         </div>
 
+        <div class="voltage-panel" id="voltagePanel" aria-label="Подбор по классу напряжения и сценарию безопасности">
+          <div class="voltage-row">
+            <div class="voltage-row-head">
+              <span class="voltage-title">⚡ Шкала напряжения электроустановок</span>
+              <div class="voltage-status">
+                <span class="voltage-count" id="catalogCount">Показано: 12 из 12</span>
+                <button class="voltage-reset" id="catalogResetBtn" type="button" style="display:none;">✕ Сбросить</button>
+              </div>
+            </div>
+            <div class="voltage-scale" role="group" aria-label="Класс напряжения">
+              <button class="v-step active" type="button" data-volt-filter="all" data-v-tier="all">
+                <strong>Все уровни</strong>
+                <span>0,4–110 кВ</span>
+              </button>
+              <button class="v-step" type="button" data-volt-filter="04" data-v-tier="lv">
+                <strong>0,4 кВ</strong>
+                <span>сети НН до 500 В</span>
+              </button>
+              <button class="v-step" type="button" data-volt-filter="6-10" data-v-tier="mv1">
+                <strong>6–10 кВ</strong>
+                <span>распредсети и ВЛ</span>
+              </button>
+              <button class="v-step" type="button" data-volt-filter="6-35" data-v-tier="mv2">
+                <strong>6–35 кВ</strong>
+                <span>ВЛ, КРУ и КТП</span>
+              </button>
+              <button class="v-step" type="button" data-volt-filter="25-rail" data-v-tier="rail">
+                <strong>25 кВ ЖД</strong>
+                <span>контактная сеть</span>
+              </button>
+              <button class="v-step" type="button" data-volt-filter="35-110" data-v-tier="hv">
+                <strong>35–110 кВ</strong>
+                <span>высоковольтные ВЛ</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="scenario-row">
+            <span class="scenario-label">Сценарий безопасности:</span>
+            <div class="scenario-pills" role="group" aria-label="Сценарий безопасности">
+              <button class="scenario-pill active" type="button" data-scenario-filter="all">Любой сценарий</button>
+              <button class="scenario-pill" type="button" data-scenario-filter="ppe">🛡 Индивидуальная защита (СИЗ)</button>
+              <button class="scenario-pill" type="button" data-scenario-filter="fixed">💡 Стационарная индикация</button>
+              <button class="scenario-pill" type="button" data-scenario-filter="fault">⚡ Поиск аварий ОЗЗ / КЗ</button>
+              <button class="scenario-pill" type="button" data-scenario-filter="ground">📐 Бесконтактные замеры с земли</button>
+            </div>
+          </div>
+        </div>
+
         <div class="catalog-toolbar">
           <div class="filter-pills">
             <button class="filter-pill active" type="button" data-cat-filter="all">Все приборы (12)</button>
@@ -534,7 +583,7 @@
         </div>
 
         <div class="products-grid">
-          <article class="product-card reveal is-flagship" id="card-vektor" data-product-cat="fault" data-search-text="Указатель места ОЗЗ «Вектор» Переносной цифровой прибор направленного типа для бесконтактного определения повреждённой ВЛ и точного направления к месту однофазного замыкания на землю (ОЗЗ) на линиях 6–35 кВ. Поиск ОЗЗ · ВЛ 6–35 кВ">
+          <article class="product-card reveal is-flagship" id="card-vektor" data-product-cat="fault" data-voltages="6-10 6-35" data-scenarios="fault ground" data-search-text="Указатель места ОЗЗ «Вектор» Переносной цифровой прибор направленного типа для бесконтактного определения повреждённой ВЛ и точного направления к месту однофазного замыкания на землю (ОЗЗ) на линиях 6–35 кВ. Поиск ОЗЗ · ВЛ 6–35 кВ">
             <a class="product-card-img" href="products/vektor.html">
               <div class="card-badges">
                 <span class="badge blue">Поиск ОЗЗ · ВЛ 6–35 кВ</span>
@@ -554,7 +603,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal is-flagship" id="card-iskra" data-product-cat="fault" data-search-text="Сигнализатор тока замыкания (ИКЗ) «Искра» Моноблочный стационарный сигнализатор тока короткого замыкания для установки на опору ВЛ 6–35 кВ на 1–1,5 м ниже проводов. Круговая световая индикация 360° в течение 24 часов. Локализация КЗ · ВЛ 6–35 кВ">
+          <article class="product-card reveal is-flagship" id="card-iskra" data-product-cat="fault" data-voltages="6-10 6-35" data-scenarios="fault fixed" data-search-text="Сигнализатор тока замыкания (ИКЗ) «Искра» Моноблочный стационарный сигнализатор тока короткого замыкания для установки на опору ВЛ 6–35 кВ на 1–1,5 м ниже проводов. Круговая световая индикация 360° в течение 24 часов. Локализация КЗ · ВЛ 6–35 кВ">
             <a class="product-card-img" href="products/iskra.html">
               <div class="card-badges">
                 <span class="badge blue">Локализация КЗ · ВЛ 6–35 кВ</span>
@@ -574,7 +623,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" id="card-dal" data-product-cat="measure" data-search-text="Ультразвуковой измеритель расстояния «Даль» Ультразвуковой цифровой измеритель высоты подвеса (габарита) проводов ВЛ с земли без приближения к токоведущим частям. Включён в Госреестр СИ № 40490-09, выпускается с первичной поверкой. Измеритель габарита · ВЛ">
+          <article class="product-card reveal" id="card-dal" data-product-cat="measure" data-voltages="04 6-10 6-35 35-110" data-scenarios="ground" data-search-text="Ультразвуковой измеритель расстояния «Даль» Ультразвуковой цифровой измеритель высоты подвеса (габарита) проводов ВЛ с земли без приближения к токоведущим частям. Включён в Госреестр СИ № 40490-09, выпускается с первичной поверкой. Измеритель габарита · ВЛ">
             <a class="product-card-img" href="products/dal.html">
               <div class="card-badges">
                 <span class="badge blue">Измеритель габарита · ВЛ</span>
@@ -594,7 +643,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" id="card-dal-2" data-product-cat="measure" data-search-text="Ультразвуковой измеритель «Даль-2» для железных дорог Ультразвуковой цифровой измеритель высоты контактного провода относительно головок рельсов и его бокового смещения (зигзага) относительно оси железнодорожного пути без снятия напряжения. Контактная сеть ЖД">
+          <article class="product-card reveal" id="card-dal-2" data-product-cat="measure" data-voltages="25-rail 6-10 6-35" data-scenarios="ground" data-search-text="Ультразвуковой измеритель «Даль-2» для железных дорог Ультразвуковой цифровой измеритель высоты контактного провода относительно головок рельсов и его бокового смещения (зигзага) относительно оси железнодорожного пути без снятия напряжения. Контактная сеть ЖД">
             <a class="product-card-img" href="products/dal-2.html">
               <div class="card-badges">
                 <span class="badge blue">Контактная сеть ЖД</span>
@@ -614,7 +663,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" id="card-radius" data-product-cat="voltage" data-search-text="Сигнализатор напряжения касочный «Радиус» Индивидуальный касочный сигнализатор напряжения, устанавливаемый враспор внутри защитной каски. Длинная антенна вдоль всего ребра жёсткости и направленный внутрь каски звуковой сигнал. Касочный · ВЛ 6–10 кВ">
+          <article class="product-card reveal" id="card-radius" data-product-cat="voltage" data-voltages="6-10" data-scenarios="ppe" data-search-text="Сигнализатор напряжения касочный «Радиус» Индивидуальный касочный сигнализатор напряжения, устанавливаемый враспор внутри защитной каски. Длинная антенна вдоль всего ребра жёсткости и направленный внутрь каски звуковой сигнал. Касочный · ВЛ 6–10 кВ">
             <a class="product-card-img" href="products/radius.html">
               <div class="card-badges">
                 <span class="badge blue">Касочный · ВЛ 6–10 кВ</span>
@@ -634,7 +683,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" id="card-puls-v" data-product-cat="voltage" data-search-text="Сигнализатор напряжения стационарный «Пульс-В» Стационарный сигнализатор для внутренней установки на токоведущие шины КРУ и КРУН 6–35 кВ. Питается от электрического поля без батарей, срок службы не менее 25 лет. Стационарный КРУ · 6–35 кВ">
+          <article class="product-card reveal" id="card-puls-v" data-product-cat="voltage" data-voltages="6-10 6-35" data-scenarios="fixed" data-search-text="Сигнализатор напряжения стационарный «Пульс-В» Стационарный сигнализатор для внутренней установки на токоведущие шины КРУ и КРУН 6–35 кВ. Питается от электрического поля без батарей, срок службы не менее 25 лет. Стационарный КРУ · 6–35 кВ">
             <a class="product-card-img" href="products/puls-v.html">
               <div class="card-badges">
                 <span class="badge blue">Стационарный КРУ · 6–35 кВ</span>
@@ -654,7 +703,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" id="card-puls-n" data-product-cat="voltage" data-search-text="Сигнализатор напряжения стационарный «Пульс-Н» Стационарный сигнализатор для наружной установки непосредственно на провода ВЛ 6–35 кВ, спуски разъединителей и шлейфы КТП. Система линз и затенитель, работа без батарей ≥ 25 лет. Наружный на провода · 6–35 кВ">
+          <article class="product-card reveal" id="card-puls-n" data-product-cat="voltage" data-voltages="6-10 6-35" data-scenarios="fixed" data-search-text="Сигнализатор напряжения стационарный «Пульс-Н» Стационарный сигнализатор для наружной установки непосредственно на провода ВЛ 6–35 кВ, спуски разъединителей и шлейфы КТП. Система линз и затенитель, работа без батарей ≥ 25 лет. Наружный на провода · 6–35 кВ">
             <a class="product-card-img" href="products/puls-n.html">
               <div class="card-badges">
                 <span class="badge blue">Наружный на провода · 6–35 кВ</span>
@@ -674,7 +723,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" id="card-iva-n" data-product-cat="voltage" data-search-text="Сигнализатор напряжения «ИВА-Н» Бесконтактный индивидуальный сигнализатор напряжения 50 Гц для определения наличия напряжения с земли или опоры на ВЛ 6–35 кВ, а также проверки заземления и скрытой проводки 220/380 В. Бесконтактный · ВЛ 6–35 кВ">
+          <article class="product-card reveal" id="card-iva-n" data-product-cat="voltage" data-voltages="04 6-10 6-35" data-scenarios="ppe ground" data-search-text="Сигнализатор напряжения «ИВА-Н» Бесконтактный индивидуальный сигнализатор напряжения 50 Гц для определения наличия напряжения с земли или опоры на ВЛ 6–35 кВ, а также проверки заземления и скрытой проводки 220/380 В. Бесконтактный · ВЛ 6–35 кВ">
             <a class="product-card-img" href="products/iva-n.html">
               <div class="card-badges">
                 <span class="badge blue">Бесконтактный · ВЛ 6–35 кВ</span>
@@ -694,7 +743,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" id="card-iva-n-2" data-product-cat="voltage" data-search-text="Сигнализатор напряжения «ИВА-Н-2» железнодорожный Железнодорожная модификация сигнализатора «ИВА-Н»: дополнительно позволяет с земли определять наличие напряжения на контактной сети 25 кВ при нажатой кнопке понижения чувствительности. Контактная сеть ЖД 25 кВ">
+          <article class="product-card reveal" id="card-iva-n-2" data-product-cat="voltage" data-voltages="04 6-10 6-35 25-rail" data-scenarios="ppe ground" data-search-text="Сигнализатор напряжения «ИВА-Н-2» железнодорожный Железнодорожная модификация сигнализатора «ИВА-Н»: дополнительно позволяет с земли определять наличие напряжения на контактной сети 25 кВ при нажатой кнопке понижения чувствительности. Контактная сеть ЖД 25 кВ">
             <a class="product-card-img" href="products/iva-n-2.html">
               <div class="card-badges">
                 <span class="badge blue">Контактная сеть ЖД 25 кВ</span>
@@ -714,7 +763,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" id="card-iva-n-3" data-product-cat="voltage" data-search-text="Сигнализатор напряжения «ИВА-Н-3» для ВЛ 35–110 кВ Модификация сигнализатора «ИВА-Н» с расширенным верхним диапазоном: при нажатой кнопке понижения чувствительности позволяет с земли определять наличие напряжения на ВЛ 35–110 кВ. Высоковольтный · ВЛ 35–110 кВ">
+          <article class="product-card reveal" id="card-iva-n-3" data-product-cat="voltage" data-voltages="04 6-10 6-35 35-110" data-scenarios="ppe ground" data-search-text="Сигнализатор напряжения «ИВА-Н-3» для ВЛ 35–110 кВ Модификация сигнализатора «ИВА-Н» с расширенным верхним диапазоном: при нажатой кнопке понижения чувствительности позволяет с земли определять наличие напряжения на ВЛ 35–110 кВ. Высоковольтный · ВЛ 35–110 кВ">
             <a class="product-card-img" href="products/iva-n-3.html">
               <div class="card-badges">
                 <span class="badge blue">Высоковольтный · ВЛ 35–110 кВ</span>
@@ -734,7 +783,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" id="card-kombi" data-product-cat="tools" data-search-text="Указатель напряжения двухполюсный УНН «Комби» Универсальный двухполюсный указатель низкого напряжения без переключателей: контроль AC до 380 В и DC до 500 В, определение полярности, фазного провода, прозвонка цепей и проверка диодов. Указатель НН · до 500 В">
+          <article class="product-card reveal" id="card-kombi" data-product-cat="tools" data-voltages="04" data-scenarios="ppe" data-search-text="Указатель напряжения двухполюсный УНН «Комби» Универсальный двухполюсный указатель низкого напряжения без переключателей: контроль AC до 380 В и DC до 500 В, определение полярности, фазного провода, прозвонка цепей и проверка диодов. Указатель НН · до 500 В">
             <a class="product-card-img" href="products/kombi.html">
               <div class="card-badges">
                 <span class="badge blue">Указатель НН · до 500 В</span>
@@ -754,7 +803,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card reveal" id="card-sprut" data-product-cat="tools" data-search-text="Комплект раскрепляющий «Спрут» Страховочный раскрепляющий комплект для дополнительного укрепления деревянных, ж/б и металлических опор ВЛ перед подъёмом персонала. Устанавливается с земли сборной штангой одним человеком. Укрепление опор ВЛ">
+          <article class="product-card reveal" id="card-sprut" data-product-cat="tools" data-voltages="04 6-10 6-35" data-scenarios="ppe" data-search-text="Комплект раскрепляющий «Спрут» Страховочный раскрепляющий комплект для дополнительного укрепления деревянных, ж/б и металлических опор ВЛ перед подъёмом персонала. Устанавливается с земли сборной штангой одним человеком. Укрепление опор ВЛ">
             <a class="product-card-img" href="products/sprut.html">
               <div class="card-badges">
                 <span class="badge blue">Укрепление опор ВЛ</span>
@@ -773,6 +822,148 @@
                 <a class="btn btn-pdf btn-sm" href="docs/sprut/Спрут_Инструкция_и_комплектации.pdf" download title="Скачать руководство в формате PDF">⬇ PDF</a>
               </div>
             </div>
+          </article>
+        </div>
+        <div class="catalog-empty" id="catalogEmpty" style="display:none;">
+          <p>По выбранному сочетанию фильтров приборов не найдено.</p>
+          <button class="btn btn-blue btn-sm" id="catalogEmptyReset" type="button">Показать все 12 приборов</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section safety-principles-section" id="safety-principles">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow green">Инженерный стандарт безопасности</span>
+            <h2>Принцип работы — с земли и без контакта</h2>
+            <p>Конструкция приборов НПЦ «Электробезопасность» исключает лишний подъём на опоры и приближение персонала к токоведущим частям под напряжением.</p>
+          </div>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card reveal">
+            <div class="principle-viz">
+              <svg viewBox="0 0 260 112" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pCone1" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0%" stop-color="#155eef" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.04"/>
+                  </linearGradient>
+                </defs>
+                <!-- Overhead wire -->
+                <path d="M16,24 Q130,42 244,24" fill="none" stroke="#ff6a1a" stroke-width="2.4"/>
+                <circle cx="26" cy="24" r="3.5" fill="#1346a8"/><circle cx="234" cy="24" r="3.5" fill="#1346a8"/>
+                <!-- Safe clearance dashed band -->
+                <line x1="20" y1="54" x2="240" y2="54" stroke="#0f8a53" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.65"/>
+                <!-- Measurement / field cone from ground -->
+                <polygon points="122,86 92,31 152,31" fill="url(#pCone1)"/>
+                <path class="sm-blink" d="M107,66 Q122,58 137,66" fill="none" stroke="#155eef" stroke-width="1.8" stroke-linecap="round"/>
+                <path class="sm-blink-alt" d="M99,50 Q122,40 145,50" fill="none" stroke="#155eef" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Ground & lineman silhouette -->
+                <line x1="16" y1="100" x2="244" y2="100" stroke="#94a3b8" stroke-width="1.6"/>
+                <g transform="translate(110,64)">
+                  <path d="M5,7 C5,1 19,1 19,7 Z" fill="#ff6a1a"/>
+                  <circle cx="12" cy="10" r="4.5" fill="#0b2968"/>
+                  <rect x="6" y="16" width="12" height="19" rx="4" fill="#1346a8"/>
+                </g>
+                <!-- Safe shield badge -->
+                <g transform="translate(180,62)">
+                  <rect width="64" height="24" rx="8" fill="#eafaf2" stroke="#0f8a53" stroke-width="1.3"/>
+                  <text x="32" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f8a53">✓ С земли</text>
+                </g>
+              </svg>
+            </div>
+            <div class="principle-metric">Бесконтактный контроль</div>
+            <h3>Дистанционный замер с земли</h3>
+            <p>Поиск ОЗЗ, проверка напряжения и ультразвуковой замер габарита выполняются с безопасного расстояния без подъёма на опору.</p>
+          </article>
+
+          <article class="principle-card reveal">
+            <div class="principle-viz">
+              <svg viewBox="0 0 260 112" aria-hidden="true">
+                <!-- Busbar / phase conductor -->
+                <line x1="20" y1="30" x2="240" y2="30" stroke="#0b2968" stroke-width="4" stroke-linecap="round"/>
+                <!-- Electric field rings -->
+                <ellipse cx="130" cy="30" rx="54" ry="18" fill="none" stroke="#155eef" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="4 3"/>
+                <ellipse cx="130" cy="30" rx="82" ry="26" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <!-- Stationary indicator body -->
+                <rect x="114" y="42" width="32" height="44" rx="7" fill="#ffffff" stroke="#1346a8" stroke-width="2"/>
+                <circle class="sm-blink" cx="130" cy="68" r="14" fill="#ff6a1a" opacity="0.35"/>
+                <circle cx="130" cy="68" r="7" fill="#ff6a1a"/>
+                <!-- Zero battery pill -->
+                <g transform="translate(18,74)">
+                  <rect width="74" height="24" rx="8" fill="#ebf3ff" stroke="#155eef" stroke-opacity="0.4"/>
+                  <text x="37" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1346a8">0 батарей</text>
+                </g>
+                <g transform="translate(168,74)">
+                  <rect width="74" height="24" rx="8" fill="#fff2ea" stroke="#ff6a1a" stroke-opacity="0.5"/>
+                  <text x="37" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#c2410c">≥ 25 лет</text>
+                </g>
+              </svg>
+            </div>
+            <div class="principle-metric">Питание от поля ВЛ</div>
+            <h3>Автономность не менее 25 лет</h3>
+            <p>Стационарные сигнализаторы «Пульс-В» и «Пульс-Н» работают от энергии электрического поля шины или провода без замены батарей.</p>
+          </article>
+
+          <article class="principle-card reveal">
+            <div class="principle-viz">
+              <svg viewBox="0 0 260 112" aria-hidden="true">
+                <defs>
+                  <linearGradient id="tempBar" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#0284c7"/>
+                    <stop offset="50%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#ff6a1a"/>
+                  </linearGradient>
+                </defs>
+                <!-- Climate temperature scale -->
+                <rect x="28" y="46" width="204" height="12" rx="6" fill="url(#tempBar)"/>
+                <circle cx="38" cy="52" r="9" fill="#ffffff" stroke="#0284c7" stroke-width="2.4"/>
+                <circle cx="222" cy="52" r="9" fill="#ffffff" stroke="#ff6a1a" stroke-width="2.4"/>
+                <text x="38" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">−45 °C</text>
+                <text x="222" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">+50 °C</text>
+                <!-- Protection badges -->
+                <g transform="translate(46,74)">
+                  <rect width="76" height="24" rx="8" fill="#ebf3ff" stroke="#155eef" stroke-opacity="0.4"/>
+                  <text x="38" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#1346a8">УХЛ 1 / 1.1</text>
+                </g>
+                <g transform="translate(138,74)">
+                  <rect width="76" height="24" rx="8" fill="#eafaf2" stroke="#0f8a53" stroke-opacity="0.45"/>
+                  <text x="38" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#0f8a53">до IP 65</text>
+                </g>
+              </svg>
+            </div>
+            <div class="principle-metric">Климатика УХЛ1 · IP65</div>
+            <h3>Всепогодное исполнение</h3>
+            <p>Устойчивость к морозу, жаре, ветру, гололёду и осадкам — проверено в филиалах ПАО «Россети», нефтегазовом секторе и на ЖД.</p>
+          </article>
+
+          <article class="principle-card reveal">
+            <div class="principle-viz">
+              <svg viewBox="0 0 260 112" aria-hidden="true">
+                <!-- Precision metrological gauge -->
+                <rect x="28" y="22" width="136" height="68" rx="12" fill="#ffffff" stroke="#a9c3e5" stroke-width="1.6"/>
+                <g stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="44" y1="68" x2="148" y2="68"/>
+                  <line x1="48" y1="60" x2="48" y2="68"/><line x1="68" y1="54" x2="68" y2="68"/>
+                  <line x1="88" y1="60" x2="88" y2="68"/><line x1="108" y1="52" x2="108" y2="68"/>
+                  <line x1="128" y1="60" x2="128" y2="68"/><line x1="144" y1="54" x2="144" y2="68"/>
+                </g>
+                <text x="96" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0b2968">Госреестр СИ</text>
+                <text x="96" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="#5c7394">№ 40490-09 · Поверка</text>
+                <!-- Warranty seal -->
+                <g transform="translate(178,22)">
+                  <circle cx="28" cy="34" r="28" fill="#ebf3ff" stroke="#155eef" stroke-width="2"/>
+                  <circle cx="28" cy="34" r="21" fill="none" stroke="#155eef" stroke-dasharray="3 2" stroke-opacity="0.5"/>
+                  <text x="28" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#0b2968">2–3</text>
+                  <text x="28" y="44" text-anchor="middle" font-size="9.5" font-weight="700" fill="#155eef">года</text>
+                </g>
+              </svg>
+            </div>
+            <div class="principle-metric">Завод-изготовитель · Киров</div>
+            <h3>Госреестр СИ и сервис</h3>
+            <p>Первичная и периодическая поверка, гарантия 2–3 года, прямой гарантийный и послегарантийный ремонт от разработчика.</p>
           </article>
         </div>
       </div>

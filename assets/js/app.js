@@ -32,21 +32,57 @@
     reveals.forEach((el) => el.classList.add('visible'));
   }
 
-  // ===== Catalog category filter & search (index.html) =====
+  // ===== Catalog category, voltage, scenario filter & search (index.html) =====
   const filterPills = document.querySelectorAll('[data-cat-filter]');
+  const voltPills = document.querySelectorAll('[data-volt-filter]');
+  const scenarioPills = document.querySelectorAll('[data-scenario-filter]');
   const catalogCards = document.querySelectorAll('[data-product-cat]');
   const searchInput = document.getElementById('catalogSearch');
+  const catalogCount = document.getElementById('catalogCount');
+  const catalogResetBtn = document.getElementById('catalogResetBtn');
+  const catalogEmpty = document.getElementById('catalogEmpty');
+  const catalogEmptyReset = document.getElementById('catalogEmptyReset');
   let activeCat = 'all';
+  let activeVolt = 'all';
+  let activeScenario = 'all';
 
   function applyCatalogFilter() {
     const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    let shown = 0;
     catalogCards.forEach((card) => {
       const cat = card.getAttribute('data-product-cat') || '';
+      const volts = (card.getAttribute('data-voltages') || '').split(/\s+/).filter(Boolean);
+      const scens = (card.getAttribute('data-scenarios') || '').split(/\s+/).filter(Boolean);
       const text = (card.getAttribute('data-search-text') || card.textContent || '').toLowerCase();
       const okCat = activeCat === 'all' || cat === activeCat;
+      const okVolt = activeVolt === 'all' || volts.includes(activeVolt);
+      const okScen = activeScenario === 'all' || scens.includes(activeScenario);
       const okText = !q || text.includes(q);
-      card.style.display = okCat && okText ? '' : 'none';
+      const visible = okCat && okVolt && okScen && okText;
+      card.style.display = visible ? '' : 'none';
+      if (visible) shown += 1;
     });
+    if (catalogCount) {
+      catalogCount.textContent = `Показано: ${shown} из ${catalogCards.length}`;
+    }
+    const isFiltered = activeCat !== 'all' || activeVolt !== 'all' || activeScenario !== 'all' || !!q;
+    if (catalogResetBtn) {
+      catalogResetBtn.style.display = isFiltered ? '' : 'none';
+    }
+    if (catalogEmpty) {
+      catalogEmpty.style.display = shown === 0 ? '' : 'none';
+    }
+  }
+
+  function resetAllCatalogFilters() {
+    activeCat = 'all';
+    activeVolt = 'all';
+    activeScenario = 'all';
+    if (searchInput) searchInput.value = '';
+    filterPills.forEach((b) => b.classList.toggle('active', b.getAttribute('data-cat-filter') === 'all'));
+    voltPills.forEach((b) => b.classList.toggle('active', b.getAttribute('data-volt-filter') === 'all'));
+    scenarioPills.forEach((b) => b.classList.toggle('active', b.getAttribute('data-scenario-filter') === 'all'));
+    applyCatalogFilter();
   }
 
   if (filterPills.length) {
@@ -59,8 +95,34 @@
       });
     });
   }
+  if (voltPills.length) {
+    voltPills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        voltPills.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeVolt = btn.getAttribute('data-volt-filter') || 'all';
+        applyCatalogFilter();
+      });
+    });
+  }
+  if (scenarioPills.length) {
+    scenarioPills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        scenarioPills.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeScenario = btn.getAttribute('data-scenario-filter') || 'all';
+        applyCatalogFilter();
+      });
+    });
+  }
   if (searchInput) {
     searchInput.addEventListener('input', applyCatalogFilter);
+  }
+  if (catalogResetBtn) {
+    catalogResetBtn.addEventListener('click', resetAllCatalogFilters);
+  }
+  if (catalogEmptyReset) {
+    catalogEmptyReset.addEventListener('click', resetAllCatalogFilters);
   }
 
   // ===== Hub tabs (Video / Online Manual / Downloads) =====
@@ -219,6 +281,13 @@
       segBtns.forEach((b) => {
         b.classList.toggle('active', b.getAttribute('data-viz-mode') === (isOff ? 'off' : 'on'));
       });
+      if (isOff && (activeVolt !== 'all' || activeScenario !== 'all')) {
+        activeVolt = 'all';
+        activeScenario = 'all';
+        voltPills.forEach((b) => b.classList.toggle('active', b.getAttribute('data-volt-filter') === 'all'));
+        scenarioPills.forEach((b) => b.classList.toggle('active', b.getAttribute('data-scenario-filter') === 'all'));
+        applyCatalogFilter();
+      }
       if (persist) {
         try {
           localStorage.setItem('ebp_viz_mode', isOff ? 'off' : 'on');
@@ -341,13 +410,7 @@
       inspScrollBtn.addEventListener('click', () => {
         const slug = inspScrollBtn.getAttribute('data-scroll-slug');
         if (!slug) return;
-        // Reset catalog filter if hidden
-        const allBtn = document.querySelector('[data-cat-filter="all"]');
-        if (allBtn) allBtn.click();
-        if (searchInput && searchInput.value) {
-          searchInput.value = '';
-          applyCatalogFilter();
-        }
+        resetAllCatalogFilters();
         const card = document.getElementById('card-' + slug);
         if (card) {
           card.scrollIntoView({ behavior: 'smooth', block: 'center' });

@@ -1703,6 +1703,8 @@ button, input { font-family: inherit; }
 body.viz-off .hero-energy-viz { display: none; }
 body.viz-off .hero-waves { display: block; }
 body.viz-off .safety-map-section { display: none; }
+body.viz-off .voltage-panel { display: none; }
+body.viz-off .safety-principles-section { display: none; }
 
 /* ===== INTERACTIVE SAFETY OBJECT MAP ===== */
 .safety-map-section {
@@ -2074,4 +2076,261 @@ body.viz-off .safety-map-section { display: none; }
   .hero-osc-svg, .energy-pulse-wire, .tower-beacon-ring, .sm-blink, .sm-blink-alt, .sm-wire-flow, .map-node .node-halo {
     animation: none !important;
   }
+}
+
+/* ===== VOLTAGE SCALE & SAFETY SCENARIO PANEL (ITEM 4) ===== */
+.voltage-panel {
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid #c3d6f2;
+  box-shadow: var(--shadow-sm);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.voltage-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.voltage-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.voltage-title {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--navy-900);
+}
+.voltage-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.voltage-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.voltage-reset {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: #c2410c;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+}
+.voltage-reset:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.voltage-scale {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.v-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-hi);
+  background: var(--surface-soft);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.v-step::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--navy-800);
+}
+.v-step[data-v-tier="all"]::before { background: linear-gradient(180deg, #0ea5e9, #1346a8, #ff6a1a); }
+.v-step[data-v-tier="lv"]::before { background: #0f8a53; }
+.v-step[data-v-tier="mv1"]::before { background: #0284c7; }
+.v-step[data-v-tier="mv2"]::before { background: #155eef; }
+.v-step[data-v-tier="rail"]::before { background: #6366f1; }
+.v-step[data-v-tier="hv"]::before { background: #ff6a1a; }
+
+.v-step strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--navy-950);
+  line-height: 1.2;
+}
+.v-step span {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.25;
+}
+.v-step:hover {
+  border-color: var(--blue);
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(11, 41, 104, 0.08);
+}
+.v-step.active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  box-shadow: 0 8px 18px rgba(11, 41, 104, 0.24);
+}
+.v-step.active strong { color: #ffffff; }
+.v-step.active span { color: rgba(219, 234, 254, 0.86); }
+.v-step.active[data-v-tier="hv"] {
+  background: linear-gradient(135deg, #c2410c, #ff6a1a);
+  border-color: #ff6a1a;
+}
+
+.scenario-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.scenario-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.scenario-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.scenario-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hi);
+  background: var(--surface-soft);
+  color: var(--text-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.scenario-pill:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+.scenario-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(255, 106, 26, 0.26);
+}
+
+.catalog-empty {
+  margin-top: 18px;
+  padding: 28px 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px dashed var(--border-hi);
+  text-align: center;
+}
+.catalog-empty p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--text-body);
+}
+
+/* ===== SAFETY PRINCIPLES INFOGRAPHIC (ITEM 5) ===== */
+.safety-principles-section {
+  background: linear-gradient(180deg, #ffffff 0%, #eef4fc 100%);
+  border-top: 1px solid var(--border);
+  padding: 46px 0 50px;
+}
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.principle-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 18px 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.principle-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hi);
+  box-shadow: var(--shadow);
+}
+.principle-viz {
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f8fbff 0%, #edf4fe 100%);
+  border: 1px solid var(--border);
+  padding: 8px;
+  margin-bottom: 14px;
+}
+.principle-viz svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.principle-metric {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--blue);
+  margin-bottom: 5px;
+}
+.principle-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.26;
+  color: var(--navy-950);
+}
+.principle-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-body);
+}
+
+@media (max-width: 1120px) {
+  .voltage-scale {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .voltage-panel { padding: 14px; }
+  .voltage-scale {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .principles-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .safety-principles-section { padding: 36px 0; }
 }
