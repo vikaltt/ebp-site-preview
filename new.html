@@ -744,6 +744,7 @@
 #vyatka-home .vh-slot p{color:var(--gray);margin:9px 0;font-size:15px}
 #vyatka-home .vh-slot .vh-close{float:right;font-size:26px;text-align:center;width:34px;line-height:1;color:var(--gray)}
 #vyatka-home .vh-slot button.vh-docrow{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;border-top:1px solid var(--stroke);padding:10px 0;color:var(--link)}
+#vyatka-home .vh-slot a{color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0}
 #vyatka-home .vh-docrow span{font-size:13px;color:var(--gray)}
 #vyatka-home .vh-slot .vh-row{gap:16px;margin-top:14px}
 #vyatka-home .vh-slot .vh-thumb{float:right;max-width:20%;height:115px;object-fit:contain;margin:14px}
@@ -1729,9 +1730,83 @@ function info(id,place){
  const d=devices[id],f=facts[id]
  return '<img class="vh-thumb" alt="" src="'+photo[id]+'"><h3>'+f.name+'</h3><p>'+d[2]+'</p><p>'+f.kpis.map(([k,v])=>'<b>'+k+'</b> '+v).join(' &nbsp; · &nbsp; ')+'</p><div class="vh-row">'+action('quote',id,'Запросить КП','vh-btn vh-hot')+action('locate',id,place===target('heroslot')?'На схеме ↓':'На схеме ↑','vh-link vh-visual')+action('doc',id,'Документация')+'</div>'
 }
+const documentFiles = {
+ "dal-2": [
+  "Даль-2_Инструкция_по_применению_и_ТТХ.docx",
+  "Даль-2_Инструкция_по_применению_и_ТТХ.pdf",
+  "Даль-2_Техническое_описание.doc"
+ ],
+ "dal": [
+  "Даль_Инструкция_по_применению_и_ТТХ.docx",
+  "Даль_РЭ_НПЦЭ_422199_001.pdf",
+  "Даль_Инструкция_по_применению_и_ТТХ.pdf"
+ ],
+ "iskra": [
+  "Искра_РЭ.docx",
+  "Искра_РЭ.pdf",
+  "Статья_ОЗЗ_и_КЗ.docx",
+  "Искра_Итоги_ОПЭ_Кировэнерго.pdf"
+ ],
+ "iva-n-2": [
+  "ИВА-Н-2_РЭ.doc",
+  "ИВА-Н-2_РЭ.pdf"
+ ],
+ "iva-n-3": [
+  "ИВА-Н-3_РЭ.doc",
+  "ИВА-Н-3_РЭ.pdf"
+ ],
+ "iva-n": [
+  "ИВА-Н_РЭ.doc",
+  "ИВА-Н_РЭ.pdf"
+ ],
+ "kombi": [
+  "УНН_Комби_РЭ.docx",
+  "УНН_Комби_РЭ.pdf"
+ ],
+ "puls-n": [
+  "Пульс-Н_РЭ.docx",
+  "Пульс-Н_РЭ.pdf",
+  "Пульс_Однолинейная_схема.pdf",
+  "Пульс-Н_План_подстанции_110_35_10.pdf"
+ ],
+ "puls-v": [
+  "Пульс-В_РЭ.docx",
+  "Пульс-В_РЭ.pdf",
+  "Пульс_Однолинейная_схема.pdf"
+ ],
+ "radius": [
+  "Радиус_Паспорт_РЭ.docx",
+  "Радиус_Паспорт_РЭ.pdf"
+ ],
+ "sprut": [
+  "Спрут_Инструкция_и_комплектации.docx",
+  "Спрут_Инструкция_и_комплектации.pdf",
+  "Спрут_Техническое_описание.doc"
+ ],
+ "vektor": [
+  "Вектор_РЭ.doc",
+  "Вектор_РЭ.pdf",
+  "Вектор_Рекомендации_полевые_испытания.docx",
+  "Вектор_Рекомендации_полевые_испытания.pdf",
+  "Вектор_ПАСПОРТ.doc",
+  "Вектор_ПАСПОРТ.pdf",
+  "Статья_ОЗЗ_и_КЗ.docx",
+  "Вектор_Патент_2852671.pdf"
+ ]
+}
 function docs(id){
- const d=devices[id]
- return '<h3>Документация «'+d[0]+'»</h3><p>'+facts[id].doc+' · PDF / Word</p>'+(id==='vektor'?'<p>Паспорт · Полевые испытания · Видеоинструкция · Руководство онлайн</p>':id==='iskra'?'<p>Видеоинструкция · Руководство онлайн · Итоги эксплуатации</p>':'')+'<div class="vh-row">'+action('item',id,'О приборе →')+action('view','docs','Все документы')+'</div>'
+ const groups=new Map()
+ for(const file of documentFiles[id]){
+  const name=file.slice(0,file.lastIndexOf('.')).replaceAll('_',' ')
+  if(!groups.has(name))groups.set(name,[])
+  const url='docs/'+id+'/'+file
+  const links=groups.get(name)
+  if(file.endsWith('.pdf'))links.unshift('<a href="'+url+'" target="_blank" rel="noopener">Открыть PDF ↗</a>')
+  links.push('<a href="'+url+'" download>Скачать '+file.split('.').pop().toUpperCase()+'</a>')
+ }
+ const rows=Array.from(groups,([name,links])=>'<p><b>'+name+'</b></p><div class="vh-row">'+links.join('')+'</div>').join('')
+ const online=['vektor','iskra'].includes(id)?'<p><a href="manuals/'+id+'-re.html">Руководство онлайн</a> · <a href="players/'+id+'-re/index.html">Видеоинструкция</a></p>':''
+ return '<h3>Документация «'+devices[id][0]+'»</h3>'+online+rows+'<p><a href="docs.html">Все документы →</a></p>'
 }
 function quote(id){
  return '<h3>Запрос коммерческого предложения</h3><label>Прибор &nbsp; <select class="vh-which"><option value="">Нужна помощь в подборе</option>'+catalog.map(([key])=>'<option value="'+key+'" '+(key===id?'selected':'')+'>'+devices[key][0]+'</option>').join('')+'</select></label><p>Получатель &nbsp; <b>ebp@mail.ru</b></p><p>Тема письма &nbsp; <b class="vh-subject">'+subject(id)+'</b></p><p>В письме укажите количество, организацию, город поставки и телефон для связи.</p>'
@@ -1739,7 +1814,7 @@ function quote(id){
 function subject(id){return id?'Запрос КП на «'+devices[id][0]+'»':'Запрос на подбор приборов'}
 const views={
  about:'<h3>О компании</h3><p>ООО «Электробезопасность-Вятка» входит в группу предприятий «Электробезопасность». В Кирове мы разрабатываем, производим и обслуживаем приборы для электросетевых, промышленных и транспортных предприятий.</p>'+action('go','trials','Опыт эксплуатации ↓'),
- docs:'<h3>Документация по моделям</h3>'+catalog.map(([id])=>action('doc',id,'<b>'+devices[id][0]+'</b><span>'+devices[id][1]+' →</span>','vh-docrow')).join(''),
+ docs:'<h3>Документация по моделям</h3><p><a href="docs.html">Все документы</a> · <a href="docs/ebp_catalog.pdf" download>Скачать каталог PDF</a></p>'+catalog.map(([id])=>action('doc',id,'<b>'+devices[id][0]+'</b><span>'+devices[id][1]+' →</span>','vh-docrow')).join(''),
  contacts:'<h3>Контакты производителя</h3><p>ООО «Электробезопасность-Вятка»<br>Киров, ул. Менделеева, 2, офис 16</p><p>+7 (8332) 32-17-54 &nbsp; · &nbsp; +7 (8332) 35-00-90<br>ebp@mail.ru</p>',
  service:'<h3>Ремонт и поверка</h3><p>Для согласования ремонта сообщите модель, серийный номер и опишите неисправность. Перед отправкой свяжитесь с нами по телефону +7 (8332) 35-00-90 или по почте ebp@mail.ru.</p><p>Для «Дали» доступна поверка, для «Дали-2» — калибровка по договорённости.</p>',
  order:'<h3>Как купить приборы</h3><p>Мы работаем с юридическими лицами. Запросите цены и сроки поставки по почте ebp@mail.ru. Отгрузка после полной оплаты счёта. Доступны самовывоз, транспортные компании, почта и курьерские службы.</p>'+action('view','quote','Запросить КП','vh-btn vh-hot'),
