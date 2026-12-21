@@ -12,8 +12,19 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/css/style.css" />
+<style>
+#preview-versions{display:flex;justify-content:center;align-items:center;gap:4px;padding:5px;background:#081e46;color:#fff;font:600 14px/20px Arial,sans-serif}
+#preview-versions a{color:#d9e8ff;padding:7px 18px;border-radius:6px;text-decoration:none}
+#preview-versions a:hover{background:#234479;color:white}
+#preview-versions a[aria-current]{background:white;color:#133f85}
+#preview-versions a:focus-visible{outline:2px solid #ff963f}
+</style>
 </head>
 <body>
+<nav id="preview-versions" aria-label="Версия главной страницы">
+  <a href="index.html" aria-current="page">Версия 1</a>
+  <a href="new.html">Версия 2</a>
+</nav>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
