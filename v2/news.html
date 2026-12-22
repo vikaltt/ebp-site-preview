@@ -13,6 +13,8 @@
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
   <link rel="stylesheet" href="../assets/css/style.css" />
   <link rel="stylesheet" href="../assets/css/edition.css">
+<link rel="stylesheet" href="../assets/css/chrome.css">
+<script defer src="../assets/js/edition.js"></script>
 </head>
 <body>
 <!-- editions --><style>
@@ -26,61 +28,43 @@
   <a href="../news.html">Версия 1</a>
   <a href="news.html" aria-current="page">Версия 2</a>
 </nav><!-- /editions -->
-<div class="company-line"><div class="container">ООО «Электробезопасность-Вятка» · Киров<a href="tel:+78332321754">+7 (8332) 32-17-54</a></div></div>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="../new.html">
-        <img class="brand-logo" src="../assets/img/logo_small.png" alt="Электробезопасность-Вятка" />
-        <div class="brand-meta">
-          <span class="brand-name">Электробезопасность-Вятка</span>
-          <span class="brand-sub">НПЦ «Электробезопасность» · г. Киров</span>
-        </div>
-      </a>
-
-      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
-        <a class="nav-link" href="../new.html#vh-catalog">Продукция</a>
-        <a class="nav-link" href="docs.html">Документация</a>
-        <a class="nav-link active" href="news.html">Новости и отзывы</a>
-        <a class="nav-link" href="uslugi.html">Обслуживание</a>
-        <a class="nav-link" href="faq.html">Вопрос-ответ</a>
-        <a class="nav-link" href="contacts.html">Контакты</a>
-        <a class="hdr-btn nav-catalog-mobile" href="../docs/ebp_catalog.pdf" download>⬇ Скачать каталог (PDF)</a>
-      </nav>
-
-      <div class="header-actions"><a class="request" href="../new.html?quote">Запросить КП</a>
-        <a class="hdr-btn" href="../docs/ebp_catalog.pdf" download>⬇ Каталог PDF</a>
-        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Меню">☰</button>
-      </div>
-    </div>
-  </header>
+<header class="eb-header">
+  <div class="eb-meta"><div class="eb-width"><span>ООО «Электробезопасность-Вятка» · Киров</span><a href="tel:+78332321754">+7 (8332) 32-17-54</a></div></div>
+  <div class="eb-width eb-bar">
+    <a href="../new.html" aria-label="Главная"><img src="../assets/img/logo_small.png" alt="Электробезопасность-Вятка"></a>
+    <nav class="eb-nav" id="eb-nav" aria-label="Разделы сайта"><a href="../new.html#vh-catalog">Продукция</a><a href="../v2/docs.html">Документация</a><a href="../v2/uslugi.html">Сервис</a><a href="../v2/news.html" aria-current="page">Новости</a><a href="../new.html?order">Как купить</a><a href="../v2/contacts.html">Контакты</a></nav>
+    <a class="eb-order" href="../new.html?quote">Запросить КП</a>
+    <button class="eb-menu" data-menu aria-controls="eb-nav" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 5H22 M2 12H22 M2 19H22"/></svg></button>
+  </div>
+</header>
 
   <main>
     <section class="page-banner">
       <div class="container">
         <span class="eyebrow on-dark">Новости и опыт эксплуатации</span>
-        <h1>Итоги испытаний, отзывы и публикации</h1>
+        <h1>Опыт эксплуатации и результаты испытаний</h1>
         <p>Официальные отчёты об опытно-промышленной эксплуатации указателя «Вектор» и сигнализатора «Искра» в энергосистемах РФ.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <article class="news-card reveal">
+        <article class="news-card field reveal" id="vektor"><img src="../assets/img/vektor_photo.png" alt="Прибор «Вектор»">
           <span class="badge blue">2022–2024 · Роснефть</span>
           <h2>Итоги опытной эксплуатации «Вектор» в ООО «РН-Краснодарнефтегаз»</h2>
-          <p>С сентября 2022 г. по декабрь 2024 г. проходили опытно-промышленные испытания указателя места однофазного замыкания на землю «Вектор» в сетях 6–10 кВ ООО «РН-Краснодарнефтегаз». По результатам испытаний составлен отчёт с положительным заключением и рекомендацией к применению.</p>
+          <p>С сентября 2022 г. по декабрь 2024 г. проходили опытно-промышленные испытания указателя места однофазного замыкания на землю «Вектор» в сетях 6–10 кВ ООО «РН-Краснодарнефтегаз». По результатам испытаний составлен отчёт с <strong>положительным заключением и рекомендацией к применению</strong>.</p>
           <div class="pdf-chips">
-            <a class="btn btn-pdf btn-sm" href="../docs/news/Отчет_ОПИ_Вектор_Краснодарнефтегаз.pdf" download>⬇ Отчёт ОПИ (957 КБ)</a>
+            <a class="btn btn-pdf btn-sm" href="../docs/news/Отчет_ОПИ_Вектор_Краснодарнефтегаз.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Отчёт ОПИ (957 КБ)</a>
             <a class="btn btn-blue btn-sm" href="products/vektor.html">Подробнее об указателе «Вектор» →</a>
           </div>
         </article>
 
-        <article class="news-card reveal">
+        <article class="news-card field reveal" id="iskra"><img src="../assets/img/iskra_main.png" alt="Прибор «Искра»">
           <span class="badge orange">С 2019 г. · Россети Центр и Приволжье</span>
           <h2>Опытно-промышленная эксплуатация сигнализатора тока замыкания «Искра»</h2>
-          <p>В филиале «Кировэнерго» ПАО «Россети Центр и Приволжье» проведена опытно-промышленная эксплуатация сигнализаторов тока замыкания «Искра». По итогам ОПЭ получено заключение, учтены замечания энергетиков и проведена модернизация прибора.</p>
+          <p>В филиале «Кировэнерго» ПАО «Россети Центр и Приволжье» проведена опытно-промышленная эксплуатация сигнализаторов тока замыкания «Искра». По итогам ОПЭ получено заключение, учтены замечания энергетиков и <strong>проведена модернизация прибора</strong>.</p>
           <div class="pdf-chips">
-            <a class="btn btn-pdf btn-sm" href="../docs/news/Итоги_ОПЭ_Искра_Кировэнерго.pdf" download>⬇ Заключение ОПЭ «Искра» (1,0 МБ)</a>
+            <a class="btn btn-pdf btn-sm" href="../docs/news/Итоги_ОПЭ_Искра_Кировэнерго.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Заключение ОПЭ «Искра» (1,0 МБ)</a>
             <a class="btn btn-accent btn-sm" href="products/iskra.html">Подробнее об ИКЗ «Искра» →</a>
           </div>
         </article>
@@ -90,17 +74,17 @@
           <h2>Отзывы об опытной эксплуатации указателя «Вектор»</h2>
           <p>С 2016 года переносные цифровые указатели «Вектор» успешно применяются в областных филиалах ПАО «Россети Центр и Приволжье». Официальные отзывы и публикации по результатам эксплуатации:</p>
           <div class="pdf-chips">
-            <a class="btn btn-pdf btn-xs" href="../docs/news/Статья_Вектор.pdf" download>⬇ Статья «Вектор» (537 КБ)</a>
-            <a class="btn btn-pdf btn-xs" href="../docs/news/Итоги_ОПЭ_Вектор.pdf" download>⬇ Итоги ОПЭ «Вектор» (320 КБ)</a>
-            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Кировэнерго.pdf" download>⬇ Кировэнерго (291 КБ)</a>
-            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Мариэнерго.pdf" download>⬇ Мариэнерго (365 КБ)</a>
-            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Калугаэнерго.pdf" download>⬇ Калугаэнерго (90 КБ)</a>
-            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Ивэнерго.pdf" download>⬇ Ивэнерго (522 КБ)</a>
-            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Удмуртэнерго.pdf" download>⬇ Удмуртэнерго (325 КБ)</a>
-            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Рязаньэнерго.pdf" download>⬇ Рязаньэнерго (2,9 МБ)</a>
-            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Нижновэнерго.pdf" download>⬇ Нижновэнерго (262 КБ)</a>
-            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Тулаэнерго.pdf" download>⬇ Тулаэнерго (786 КБ)</a>
-            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Владимирэнерго.pdf" download>⬇ Владимирэнерго (538 КБ)</a>
+            <a class="btn btn-pdf btn-xs" href="../docs/news/Статья_Вектор.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Статья «Вектор» (537 КБ)</a>
+            <a class="btn btn-pdf btn-xs" href="../docs/news/Итоги_ОПЭ_Вектор.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Итоги ОПЭ «Вектор» (320 КБ)</a>
+            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Кировэнерго.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Кировэнерго (291 КБ)</a>
+            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Мариэнерго.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Мариэнерго (365 КБ)</a>
+            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Калугаэнерго.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Калугаэнерго (90 КБ)</a>
+            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Ивэнерго.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Ивэнерго (522 КБ)</a>
+            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Удмуртэнерго.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Удмуртэнерго (325 КБ)</a>
+            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Рязаньэнерго.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Рязаньэнерго (2,9 МБ)</a>
+            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Нижновэнерго.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Нижновэнерго (262 КБ)</a>
+            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Тулаэнерго.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Тулаэнерго (786 КБ)</a>
+            <a class="btn btn-pdf btn-xs" href="../docs/news/Отзыв_Владимирэнерго.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Владимирэнерго (538 КБ)</a>
           </div>
         </article>
 
@@ -109,45 +93,28 @@
           <h2>Об истории электротехники — видеолекции НПЦ «Электробезопасность»</h2>
           <p>Специалисты организации имеют учёные степени и научные труды. Видеолекции об истории электротехники:</p>
           <div class="pdf-chips">
-            <a class="btn btn-outline btn-sm" href="https://rutube.ru/video/dec26c5f054462598e0099f576fa0c0a/" target="_blank" rel="noopener">▶ История электротехники, ч. 1 ↗</a>
-            <a class="btn btn-outline btn-sm" href="https://rutube.ru/video/a5b7130ebb4cb409b7c3ba4367e2a1a2/" target="_blank" rel="noopener">▶ История электротехники, ч. 2 ↗</a>
-            <a class="btn btn-outline btn-sm" href="https://rutube.ru/video/48324f0771c8e30af94705117d3db5a6/" target="_blank" rel="noopener">▶ История электротехники, ч. 3 ↗</a>
+            <a class="btn btn-outline btn-sm" href="https://rutube.ru/video/dec26c5f054462598e0099f576fa0c0a/" target="_blank" rel="noopener"><i class="eb-icon play" aria-hidden="true"></i>История электротехники, ч. 1 ↗</a>
+            <a class="btn btn-outline btn-sm" href="https://rutube.ru/video/a5b7130ebb4cb409b7c3ba4367e2a1a2/" target="_blank" rel="noopener"><i class="eb-icon play" aria-hidden="true"></i>История электротехники, ч. 2 ↗</a>
+            <a class="btn btn-outline btn-sm" href="https://rutube.ru/video/48324f0771c8e30af94705117d3db5a6/" target="_blank" rel="noopener"><i class="eb-icon play" aria-hidden="true"></i>История электротехники, ч. 3 ↗</a>
           </div>
         </article>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>ООО «Электробезопасность-Вятка»</h4>
-          <p>Сбытовая и производственная компания группы предприятий «Электробезопасность» (г. Киров). Разработка и производство средств защиты и диагностики в электроустановках более 25 лет.</p>
-        </div>
-        <div>
-          <h4>Разделы сайта</h4>
-          <a href="../new.html#vh-catalog">Каталог продукции</a>
-          <a href="docs.html">Техническая документация</a>
-          <a href="news.html">Новости и отзывы</a>
-          <a href="uslugi.html">Обслуживание и поверка</a>
-          <a href="faq.html">Вопрос-ответ</a>
-          <a href="contacts.html">Контакты и представители</a>
-        </div>
-        <div>
-          <h4>Контакты</h4>
-          <p>610050, Кировская обл., г. Киров, ул. Менделеева, д. 2, оф. 16</p>
-          <a href="tel:+78332321754">+7 (8332) 32-17-54</a>
-          <a href="tel:+78332350090">+7 (8332) 35-00-90</a>
-          <a href="mailto:ebp@mail.ru">ebp@mail.ru</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2004–2026 ООО «Электробезопасность-Вятка». Все права защищены.</span>
-        <span>Группа предприятий «Электробезопасность», г. Киров</span>
-      </div>
+  <footer class="eb-footer vh-foot" id="vh-contacts">
+  <div class="eb-width">
+    <div class="eb-contact"><div><strong>Связаться с производителем</strong><div>Подбор приборов, цены и сроки поставки для организаций</div></div><a class="eb-order" href="../new.html?quote">Запросить КП</a></div>
+    <div class="eb-columns">
+      <div><b>ООО «Электробезопасность-Вятка»</b><span>Киров, ул. Менделеева, 2, офис 16</span><a href="../docs/ebp_info.pdf" download>Реквизиты · PDF</a></div>
+      <div><a href="tel:+78332321754">+7 (8332) 32-17-54</a><a href="tel:+78332350090">+7 (8332) 35-00-90</a><a href="mailto:ebp@mail.ru">ebp@mail.ru</a></div>
+      <div><a href="../new.html#vh-catalog">Продукция</a><a href="../v2/docs.html">Документация</a><a href="../v2/uslugi.html">Сервис и поверка</a></div>
+      <div><a href="../new.html?about">О компании</a><a href="../v2/news.html">Новости и отзывы</a><a href="../v2/contacts.html">Контакты</a></div>
+      <div><a href="../new.html?order">Как купить</a><a href="../v2/faq.html">Вопрос-ответ</a><a href="../docs/ebp_catalog.pdf" download>Каталог · PDF</a></div>
     </div>
-  </footer>
+
+  </div>
+</footer>
 
   <div class="modal-backdrop" id="imgModal" role="dialog" aria-modal="true">
     <div class="modal-box">

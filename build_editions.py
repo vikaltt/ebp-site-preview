@@ -12,6 +12,10 @@ def save(path, text):
     path.parent.mkdir(exist_ok=True,parents=True)
     path.write_text(text,encoding='utf8')
 
+from edition_layout import redesign, homepage
+
+save(root/'new.html',homepage(home))
+
 for page in pages:
     rel = page.relative_to(root)
     product = rel.parent.name=='products'
@@ -20,24 +24,24 @@ for page in pages:
     src = page.read_text(encoding='utf8')
     # Strip only the generated switch when running again.
     src = re.sub(r'<!-- editions -->.*?<!-- /editions -->\n','',src,flags=re.S)
-    def edition(second):
-        first = base+rel.as_posix() if second else page.name
-        other = page.name if second else prefix+'v2/'+rel.as_posix()
+    def edition():
+        first = base+rel.as_posix()
+        other = page.name
         active = ' aria-current="page"'
         nav = f"""<!-- editions --><style>{switch_css}</style>
 <nav id="preview-versions" aria-label="Версия сайта">
-  <a href="{first}"{'' if second else active}>Версия 1</a>
-  <a href="{other}"{active if second else ''}>Версия 2</a>
+  <a href="{first}">Версия 1</a>
+  <a href="{other}"{active}>Версия 2</a>
 </nav><!-- /editions -->
 """
         return nav
-    save(page,src.replace('<body>\n','<body>\n'+edition(False)))
+
     s = re.sub(r'="((?:\.\./)?(?:docs|assets|videos)/)',r'="../\1',src)
     s = re.sub(r'="((?:\.\./)?(?:manuals|players)/[^"]+\.html)"',r'="../\1?v=2"',s)
     s = s.replace(f'href="{prefix}index.html"',f'href="{base}new.html#vh-catalog"')
     s = s.replace('new.html#vh-catalog','new.html',1)
     s = s.replace('</head>',f'  <link rel="stylesheet" href="{base}assets/css/edition.css">\n</head>')
-    s = s.replace('<body>\n','<body>\n'+edition(True)+f"""<div class="company-line"><div class="container">ООО «Электробезопасность-Вятка» · Киров<a href="tel:+78332321754">+7 (8332) 32-17-54</a></div></div>
+    s = s.replace('<body>\n','<body>\n'+edition()+f"""<div class="company-line"><div class="container">ООО «Электробезопасность-Вятка» · Киров<a href="tel:+78332321754">+7 (8332) 32-17-54</a></div></div>
 """)
     s = s.replace('<div class="header-actions">',f'<div class="header-actions"><a class="request" href="{base}new.html?quote{("&amp;model="+page.stem) if product else ""}">Запросить КП</a>')
     if product:
@@ -62,10 +66,5 @@ for page in pages:
                 docs=re.sub(f'class="hub-{kind}"([^>]*data-hub-{kind}="downloads")',rf'class="hub-{kind} active"\1',docs)
         anchors=f"""<nav class="model-nav container" aria-label="О приборе"><a href="#description">Описание и характеристики</a><a href="#{hub}">Документы и материалы</a><a href="#gallery">Иллюстрации</a></nav>"""
         s=s[:s.index(sections[0])]+'\n'.join([hero,anchors,specs,docs,gallery])+s[s.rindex('</section>')+10:]
+    s = redesign(s,page.stem,base,product)
     save(root/'v2'/rel,re.sub(r'[ \t]+\n', '\n', s))
-
-for page in [*(root/'manuals').glob('*.html'),*(root/'players').glob('*/index.html')]:
-    src=page.read_text(encoding='utf8')
-    if 'media-edition.js' not in src:
-        base='../' * (len(page.relative_to(root).parts)-1)
-        save(page,src.replace('</head>',f'<script defer src="{base}assets/js/media-edition.js"></script>\n</head>'))

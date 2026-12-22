@@ -13,8 +13,10 @@
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
   <link rel="stylesheet" href="../../assets/css/style.css" />
   <link rel="stylesheet" href="../../assets/css/edition.css">
+<link rel="stylesheet" href="../../assets/css/chrome.css">
+<script defer src="../../assets/js/edition.js"></script>
 </head>
-<body>
+<body data-model="vektor">
 <!-- editions --><style>
 #preview-versions{display:flex;justify-content:center;align-items:center;gap:4px;padding:5px;background:#081e46;color:#fff;font:600 14px/20px Arial,sans-serif}
 #preview-versions a{color:#d9e8ff;padding:7px 18px;border-radius:6px;text-decoration:none}
@@ -26,42 +28,20 @@
   <a href="../../products/vektor.html">Версия 1</a>
   <a href="vektor.html" aria-current="page">Версия 2</a>
 </nav><!-- /editions -->
-<div class="company-line"><div class="container">ООО «Электробезопасность-Вятка» · Киров<a href="tel:+78332321754">+7 (8332) 32-17-54</a></div></div>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="../../new.html">
-        <img class="brand-logo" src="../../assets/img/logo_small.png" alt="Электробезопасность-Вятка" />
-        <div class="brand-meta">
-          <span class="brand-name">Электробезопасность-Вятка</span>
-          <span class="brand-sub">НПЦ «Электробезопасность» · г. Киров</span>
-        </div>
-      </a>
-
-      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
-        <a class="nav-link active" href="../../new.html#vh-catalog">Продукция</a>
-        <a class="nav-link" href="../docs.html">Документация</a>
-        <a class="nav-link" href="../news.html">Новости и отзывы</a>
-        <a class="nav-link" href="../uslugi.html">Обслуживание</a>
-        <a class="nav-link" href="../faq.html">Вопрос-ответ</a>
-        <a class="nav-link" href="../contacts.html">Контакты</a>
-        <a class="hdr-btn nav-catalog-mobile" href="../../docs/ebp_catalog.pdf" download>⬇ Скачать каталог (PDF)</a>
-      </nav>
-
-      <div class="header-actions"><a class="request" href="../../new.html?quote&amp;model=vektor">Запросить КП</a>
-        <a class="hdr-btn" href="../../docs/ebp_catalog.pdf" download>⬇ Каталог PDF</a>
-        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Меню">☰</button>
-      </div>
-    </div>
-  </header>
+<header class="eb-header">
+  <div class="eb-meta"><div class="eb-width"><span>ООО «Электробезопасность-Вятка» · Киров</span><a href="tel:+78332321754">+7 (8332) 32-17-54</a></div></div>
+  <div class="eb-width eb-bar">
+    <a href="../../new.html" aria-label="Главная"><img src="../../assets/img/logo_small.png" alt="Электробезопасность-Вятка"></a>
+    <nav class="eb-nav" id="eb-nav" aria-label="Разделы сайта"><a href="../../new.html#vh-catalog" aria-current="page">Продукция</a><a href="../../v2/docs.html">Документация</a><a href="../../v2/uslugi.html">Сервис</a><a href="../../v2/news.html">Новости</a><a href="../../new.html?order">Как купить</a><a href="../../v2/contacts.html">Контакты</a></nav>
+    <a class="eb-order" href="../../new.html?quote&amp;model=vektor">Запросить КП</a>
+    <button class="eb-menu" data-menu aria-controls="eb-nav" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 5H22 M2 12H22 M2 19H22"/></svg></button>
+  </div>
+</header>
 
   <main>
     <section class="product-top">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-          <a href="../../new.html#vh-catalog">Продукция</a>
-          <span>/</span>
-          <span>Указатель места ОЗЗ «Вектор»</span>
-        </nav>
+        <a class="back-catalog" href="../../new.html#vh-catalog">← Все приборы</a>
 
         <div class="product-hero-box">
           <div>
@@ -80,7 +60,7 @@
               <a href="../../new.html?map&amp;model=vektor">На схеме →</a>
             </div>
           </div>
-          <div class="product-photo-stage">
+          <div class="product-photo-stage"><svg viewBox="0 0 500 310" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path transform="translate(80 86)" d="M0 0L-12 65L-30 192H30L12 65ZM-24 150L18 112H-18L25 150H-25L30 192M-30 192L25 150M-10 60L17 110M10 60L-17 110M-12 63H-58L-10 45M12 63H58L10 45M-6 33H-40L-4 21M6 33H40L4 21"/><path transform="translate(420 23) scale(1.35)" d="M0 0L-12 65L-30 192H30L12 65ZM-24 150L18 112H-18L25 150H-25L30 192M-30 192L25 150M-10 60L17 110M10 60L-17 110M-12 63H-58L-10 45M12 63H58L10 45M-6 33H-40L-4 21M6 33H40L4 21"/><path d="M22 149Q175 200 342 108M138 149Q315 211 498 108M120 119Q295 160 474 68"/><circle cx="420" cy="141" r="22"/><circle cx="420" cy="141" r="38"/><circle cx="420" cy="141" r="54"/></svg>
             <img src="../../assets/img/vektor_photo.png" alt="Указатель места ОЗЗ «Вектор»" />
           </div>
         </div>
@@ -122,7 +102,7 @@
             <p style="font-size:14px;margin:0;">Изделие сертифицировано. Разработан и изготавливается НПЦ «Электробезопасность» (г. Киров). Гарантийный срок эксплуатации — 2 года со дня отгрузки. Доступен гарантийный и послегарантийный ремонт.</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-            <a class="btn btn-accent btn-sm" href="mailto:ebp@mail.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%B8%D0%B1%D0%BE%D1%80%D1%83">Запросить КП / цену</a>
+            <a class="btn btn-accent btn-sm" href="../../new.html?quote&amp;model=vektor">Запросить КП</a>
             <a class="btn btn-outline btn-sm" href="../uslugi.html">Обслуживание и поверка</a>
           </div>
         </div>
@@ -130,14 +110,14 @@
     </section>
 <section class="section" id="training-hub" style="padding-top:10px;">
       <div class="container"><div class="quick-dl-strip">
-              <a class="btn btn-accent btn-sm" href="#training-hub" data-open-hub-tab="video">🎬 Видеоинструкция</a> <a class="btn btn-word btn-sm" href="../../docs/vektor/Вектор_РЭ.doc" download>⬇ Руководство (DOC, 4,5 МБ)</a> <a class="btn btn-pdf btn-sm" href="../../docs/vektor/Вектор_РЭ.pdf" download>⬇ Скачать PDF (452 КБ)</a>
+              <a class="btn btn-accent btn-sm" href="#training-hub" data-open-hub-tab="video"><i class="eb-icon play" aria-hidden="true"></i>Видеоинструкция</a> <a class="btn btn-word btn-sm" href="../../docs/vektor/Вектор_РЭ.doc" download><i class="eb-icon download" aria-hidden="true"></i>Руководство (DOC, 4,5 МБ)</a> <a class="btn btn-pdf btn-sm" href="../../docs/vektor/Вектор_РЭ.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Скачать PDF (452 КБ)</a>
             </div>
         <div class="learning-hub">
           <div class="hub-tabs-bar">
             <div class="hub-tabs" role="tablist">
-              <button class="hub-tab" type="button" data-hub-tab="video">🎬 Видеоинструкции</button>
-              <button class="hub-tab" type="button" data-hub-tab="manual">📘 Руководство онлайн</button>
-              <button class="hub-tab active" type="button" data-hub-tab="downloads">📥 Документация</button>
+              <button class="hub-tab" type="button" data-hub-tab="video"><i class="eb-icon play" aria-hidden="true"></i>Видеоинструкции</button>
+              <button class="hub-tab" type="button" data-hub-tab="manual"><i class="eb-icon book" aria-hidden="true"></i>Руководство онлайн</button>
+              <button class="hub-tab active" type="button" data-hub-tab="downloads"><i class="eb-icon download" aria-hidden="true"></i>Документация</button>
             </div>
             <span class="hub-code">НПЦЭ.431442.020РЭ</span>
           </div>
@@ -151,7 +131,7 @@
                     <div class="player-caption-title" id="inlineVideoTitle">Видеоинструкция по эксплуатации указателя «Вектор»</div>
                     <div class="player-caption-sub" id="inlineVideoSub">Устройство, ЖК-дисплей, проверка на стенде 550 Гц, поиск ОЗЗ от подстанции до опоры и меры безопасности.</div>
                   </div>
-                  <a class="btn btn-outline btn-xs" id="inlineVideoDownload" href="../../videos/vektor/Указатель_Вектор_Инструкция.mp4" download>⬇ Скачать MP4</a>
+                  <a class="btn btn-outline btn-xs" id="inlineVideoDownload" href="../../videos/vektor/Указатель_Вектор_Инструкция.mp4" download><i class="eb-icon download" aria-hidden="true"></i>Скачать MP4</a>
                 </div>
               </div>
 
@@ -198,7 +178,7 @@
 
           <div class="hub-panel" data-hub-panel="manual">
             <div class="manual-subbar">
-              <div class="filter-pills"><button class="filter-pill active" type="button" data-manual-src="../../manuals/vektor-re.html?v=2">📘 Руководство по эксплуатации (РЭ)</button><button class="filter-pill" type="button" data-manual-src="../../manuals/vektor-trials.html?v=2">⚡ Полевые испытания ОЗЗ</button></div>
+              <div class="filter-pills"><button class="filter-pill active" type="button" data-manual-src="../../manuals/vektor-re.html?v=2"><i class="eb-icon book" aria-hidden="true"></i>Руководство по эксплуатации (РЭ)</button><button class="filter-pill" type="button" data-manual-src="../../manuals/vektor-trials.html?v=2">⚡ Полевые испытания ОЗЗ</button></div>
               <a class="btn btn-blue btn-sm" id="manualFullLink" href="../../manuals/vektor-re.html?v=2" target="_blank">Открыть на весь экран ↗</a>
             </div>
             <div class="manual-frame-box">
@@ -217,8 +197,8 @@
               </div>
             </div>
             <div class="doc-card-actions">
-              <a class="btn btn-word btn-sm" href="../../docs/vektor/Вектор_РЭ.doc" download>⬇ DOC (4,5 МБ)</a>
-              <a class="btn btn-pdf btn-sm" href="../../docs/vektor/Вектор_РЭ.pdf" download>⬇ PDF (452 КБ)</a>
+              <a class="btn btn-word btn-sm" href="../../docs/vektor/Вектор_РЭ.doc" download><i class="eb-icon download" aria-hidden="true"></i>DOC (4,5 МБ)</a>
+              <a class="btn btn-pdf btn-sm" href="../../docs/vektor/Вектор_РЭ.pdf" download><i class="eb-icon download" aria-hidden="true"></i>PDF (452 КБ)</a>
             </div>
           </div>
           <div class="doc-card">
@@ -230,8 +210,8 @@
               </div>
             </div>
             <div class="doc-card-actions">
-              <a class="btn btn-word btn-sm" href="../../docs/vektor/Вектор_Рекомендации_полевые_испытания.docx" download>⬇ DOCX (725 КБ)</a>
-              <a class="btn btn-pdf btn-sm" href="../../docs/vektor/Вектор_Рекомендации_полевые_испытания.pdf" download>⬇ PDF (279 КБ)</a>
+              <a class="btn btn-word btn-sm" href="../../docs/vektor/Вектор_Рекомендации_полевые_испытания.docx" download><i class="eb-icon download" aria-hidden="true"></i>DOCX (725 КБ)</a>
+              <a class="btn btn-pdf btn-sm" href="../../docs/vektor/Вектор_Рекомендации_полевые_испытания.pdf" download><i class="eb-icon download" aria-hidden="true"></i>PDF (279 КБ)</a>
             </div>
           </div>
           <div class="doc-card">
@@ -243,8 +223,8 @@
               </div>
             </div>
             <div class="doc-card-actions">
-              <a class="btn btn-word btn-sm" href="../../docs/vektor/Вектор_ПАСПОРТ.doc" download>⬇ DOC (81 КБ)</a>
-              <a class="btn btn-pdf btn-sm" href="../../docs/vektor/Вектор_ПАСПОРТ.pdf" download>⬇ PDF (160 КБ)</a>
+              <a class="btn btn-word btn-sm" href="../../docs/vektor/Вектор_ПАСПОРТ.doc" download><i class="eb-icon download" aria-hidden="true"></i>DOC (81 КБ)</a>
+              <a class="btn btn-pdf btn-sm" href="../../docs/vektor/Вектор_ПАСПОРТ.pdf" download><i class="eb-icon download" aria-hidden="true"></i>PDF (160 КБ)</a>
             </div>
           </div>
           <div class="doc-card">
@@ -256,8 +236,8 @@
               </div>
             </div>
             <div class="doc-card-actions">
-              <a class="btn btn-word btn-sm" href="../../docs/vektor/Статья_ОЗЗ_и_КЗ.docx" download>⬇ DOCX (667 КБ)</a>
-              <a class="btn btn-pdf btn-sm" href="../../docs/vektor/Вектор_Патент_2852671.pdf" download>⬇ PDF (1,1 МБ)</a>
+              <a class="btn btn-word btn-sm" href="../../docs/vektor/Статья_ОЗЗ_и_КЗ.docx" download><i class="eb-icon download" aria-hidden="true"></i>DOCX (667 КБ)</a>
+              <a class="btn btn-pdf btn-sm" href="../../docs/vektor/Вектор_Патент_2852671.pdf" download><i class="eb-icon download" aria-hidden="true"></i>PDF (1,1 МБ)</a>
             </div>
           </div>
             </div>
@@ -274,7 +254,7 @@
             <p>Нажмите на любое изображение для увеличения.</p>
           </div>
         </div>
-        <div class="gallery-grid reveal">
+        <div class="gallery-grid">
           <div class="gallery-card contain" data-lightbox-src="../../assets/img/vektor_ebp.png" data-lightbox-title="Внешний вид и ЖК-дисплей">
             <img src="../../assets/img/vektor_ebp.png" alt="Внешний вид и ЖК-дисплей" loading="lazy" />
             <div class="gallery-cap">Внешний вид и ЖК-дисплей</div>
@@ -298,8 +278,8 @@
             <span style="font-size:13.5px;color:var(--muted);">Демонстрация работы прибора и полевых испытаний.</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-outline btn-sm" href="https://rutube.ru/video/04e87452ad4690ed4199d1dd0b12dd42/" target="_blank" rel="noopener">▶ Указатель места ОЗЗ «Вектор» — Коми ↗</a>
-            <a class="btn btn-outline btn-sm" href="https://rutube.ru/video/4a1a10cc814f7e358a72618d7fb931d7/" target="_blank" rel="noopener">▶ Указатель места ОЗЗ «Вектор» — обзор ↗</a>
+            <a class="btn btn-outline btn-sm" href="https://rutube.ru/video/04e87452ad4690ed4199d1dd0b12dd42/" target="_blank" rel="noopener"><i class="eb-icon play" aria-hidden="true"></i>Указатель места ОЗЗ «Вектор» — Коми ↗</a>
+            <a class="btn btn-outline btn-sm" href="https://rutube.ru/video/4a1a10cc814f7e358a72618d7fb931d7/" target="_blank" rel="noopener"><i class="eb-icon play" aria-hidden="true"></i>Указатель места ОЗЗ «Вектор» — обзор ↗</a>
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;">
@@ -311,36 +291,19 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>ООО «Электробезопасность-Вятка»</h4>
-          <p>Сбытовая и производственная компания группы предприятий «Электробезопасность» (г. Киров). Разработка и производство средств защиты и диагностики в электроустановках более 25 лет.</p>
-        </div>
-        <div>
-          <h4>Разделы сайта</h4>
-          <a href="../../new.html#vh-catalog">Каталог продукции</a>
-          <a href="../docs.html">Техническая документация</a>
-          <a href="../news.html">Новости и отзывы</a>
-          <a href="../uslugi.html">Обслуживание и поверка</a>
-          <a href="../faq.html">Вопрос-ответ</a>
-          <a href="../contacts.html">Контакты и представители</a>
-        </div>
-        <div>
-          <h4>Контакты</h4>
-          <p>610050, Кировская обл., г. Киров, ул. Менделеева, д. 2, оф. 16</p>
-          <a href="tel:+78332321754">+7 (8332) 32-17-54</a>
-          <a href="tel:+78332350090">+7 (8332) 35-00-90</a>
-          <a href="mailto:ebp@mail.ru">ebp@mail.ru</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2004–2026 ООО «Электробезопасность-Вятка». Все права защищены.</span>
-        <span>Группа предприятий «Электробезопасность», г. Киров</span>
-      </div>
+  <footer class="eb-footer vh-foot" id="vh-contacts">
+  <div class="eb-width">
+    <div class="eb-contact"><div><strong>Связаться с производителем</strong><div>Подбор приборов, цены и сроки поставки для организаций</div></div><a class="eb-order" href="../../new.html?quote&amp;model=vektor">Запросить КП</a></div>
+    <div class="eb-columns">
+      <div><b>ООО «Электробезопасность-Вятка»</b><span>Киров, ул. Менделеева, 2, офис 16</span><a href="../../docs/ebp_info.pdf" download>Реквизиты · PDF</a></div>
+      <div><a href="tel:+78332321754">+7 (8332) 32-17-54</a><a href="tel:+78332350090">+7 (8332) 35-00-90</a><a href="mailto:ebp@mail.ru">ebp@mail.ru</a></div>
+      <div><a href="../../new.html#vh-catalog">Продукция</a><a href="../../v2/docs.html">Документация</a><a href="../../v2/uslugi.html">Сервис и поверка</a></div>
+      <div><a href="../../new.html?about">О компании</a><a href="../../v2/news.html">Новости и отзывы</a><a href="../../v2/contacts.html">Контакты</a></div>
+      <div><a href="../../new.html?order">Как купить</a><a href="../../v2/faq.html">Вопрос-ответ</a><a href="../../docs/ebp_catalog.pdf" download>Каталог · PDF</a></div>
     </div>
-  </footer>
+
+  </div>
+</footer>
 
   <div class="modal-backdrop" id="imgModal" role="dialog" aria-modal="true">
     <div class="modal-box">

@@ -13,8 +13,10 @@
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
   <link rel="stylesheet" href="../../assets/css/style.css" />
   <link rel="stylesheet" href="../../assets/css/edition.css">
+<link rel="stylesheet" href="../../assets/css/chrome.css">
+<script defer src="../../assets/js/edition.js"></script>
 </head>
-<body>
+<body data-model="radius">
 <!-- editions --><style>
 #preview-versions{display:flex;justify-content:center;align-items:center;gap:4px;padding:5px;background:#081e46;color:#fff;font:600 14px/20px Arial,sans-serif}
 #preview-versions a{color:#d9e8ff;padding:7px 18px;border-radius:6px;text-decoration:none}
@@ -26,42 +28,20 @@
   <a href="../../products/radius.html">Версия 1</a>
   <a href="radius.html" aria-current="page">Версия 2</a>
 </nav><!-- /editions -->
-<div class="company-line"><div class="container">ООО «Электробезопасность-Вятка» · Киров<a href="tel:+78332321754">+7 (8332) 32-17-54</a></div></div>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="../../new.html">
-        <img class="brand-logo" src="../../assets/img/logo_small.png" alt="Электробезопасность-Вятка" />
-        <div class="brand-meta">
-          <span class="brand-name">Электробезопасность-Вятка</span>
-          <span class="brand-sub">НПЦ «Электробезопасность» · г. Киров</span>
-        </div>
-      </a>
-
-      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
-        <a class="nav-link active" href="../../new.html#vh-catalog">Продукция</a>
-        <a class="nav-link" href="../docs.html">Документация</a>
-        <a class="nav-link" href="../news.html">Новости и отзывы</a>
-        <a class="nav-link" href="../uslugi.html">Обслуживание</a>
-        <a class="nav-link" href="../faq.html">Вопрос-ответ</a>
-        <a class="nav-link" href="../contacts.html">Контакты</a>
-        <a class="hdr-btn nav-catalog-mobile" href="../../docs/ebp_catalog.pdf" download>⬇ Скачать каталог (PDF)</a>
-      </nav>
-
-      <div class="header-actions"><a class="request" href="../../new.html?quote&amp;model=radius">Запросить КП</a>
-        <a class="hdr-btn" href="../../docs/ebp_catalog.pdf" download>⬇ Каталог PDF</a>
-        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Меню">☰</button>
-      </div>
-    </div>
-  </header>
+<header class="eb-header">
+  <div class="eb-meta"><div class="eb-width"><span>ООО «Электробезопасность-Вятка» · Киров</span><a href="tel:+78332321754">+7 (8332) 32-17-54</a></div></div>
+  <div class="eb-width eb-bar">
+    <a href="../../new.html" aria-label="Главная"><img src="../../assets/img/logo_small.png" alt="Электробезопасность-Вятка"></a>
+    <nav class="eb-nav" id="eb-nav" aria-label="Разделы сайта"><a href="../../new.html#vh-catalog" aria-current="page">Продукция</a><a href="../../v2/docs.html">Документация</a><a href="../../v2/uslugi.html">Сервис</a><a href="../../v2/news.html">Новости</a><a href="../../new.html?order">Как купить</a><a href="../../v2/contacts.html">Контакты</a></nav>
+    <a class="eb-order" href="../../new.html?quote&amp;model=radius">Запросить КП</a>
+    <button class="eb-menu" data-menu aria-controls="eb-nav" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 5H22 M2 12H22 M2 19H22"/></svg></button>
+  </div>
+</header>
 
   <main>
     <section class="product-top">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-          <a href="../../new.html#vh-catalog">Продукция</a>
-          <span>/</span>
-          <span>Сигнализатор напряжения касочный «Радиус»</span>
-        </nav>
+        <a class="back-catalog" href="../../new.html#vh-catalog">← Все приборы</a>
 
         <div class="product-hero-box">
           <div>
@@ -80,7 +60,7 @@
               <a href="../../new.html?map&amp;model=radius">На схеме →</a>
             </div>
           </div>
-          <div class="product-photo-stage">
+          <div class="product-photo-stage"><svg viewBox="0 0 500 310" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M55 205Q56 42 250 42Q444 42 445 205L474 225H26ZM205 110V30H295V110M55 205H445M120 225Q250 390 380 225"/></svg>
             <img src="../../assets/img/radius_main.png" alt="Сигнализатор напряжения касочный «Радиус»" />
           </div>
         </div>
@@ -118,7 +98,7 @@
             <p style="font-size:14px;margin:0;">Изделие сертифицировано. Производитель — НПЦ «Электробезопасность» (г. Киров). Гарантийный срок эксплуатации — 2 года.</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-            <a class="btn btn-accent btn-sm" href="mailto:ebp@mail.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%B8%D0%B1%D0%BE%D1%80%D1%83">Запросить КП / цену</a>
+            <a class="btn btn-accent btn-sm" href="../../new.html?quote&amp;model=radius">Запросить КП</a>
             <a class="btn btn-outline btn-sm" href="../uslugi.html">Обслуживание и поверка</a>
           </div>
         </div>
@@ -126,14 +106,14 @@
     </section>
 <section class="section" id="downloads" style="padding-top:10px;">
       <div class="container"><div class="quick-dl-strip">
-              <a class="btn btn-word btn-sm" href="../../docs/radius/Радиус_Паспорт_РЭ.docx" download>⬇ Руководство (DOCX, 20 КБ)</a> <a class="btn btn-pdf btn-sm" href="../../docs/radius/Радиус_Паспорт_РЭ.pdf" download>⬇ Скачать PDF (370 КБ)</a>
+              <a class="btn btn-word btn-sm" href="../../docs/radius/Радиус_Паспорт_РЭ.docx" download><i class="eb-icon download" aria-hidden="true"></i>Руководство (DOCX, 20 КБ)</a> <a class="btn btn-pdf btn-sm" href="../../docs/radius/Радиус_Паспорт_РЭ.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Скачать PDF (370 КБ)</a>
             </div>
         <div class="section-head" style="margin-bottom:18px;">
           <div>
             <span class="eyebrow">Техническая документация</span>
             <h2>Руководство по эксплуатации и паспорт</h2>
           </div>
-          <a class="btn btn-outline btn-sm" href="../../docs/ebp_catalog.pdf" download>⬇ Каталог продукции (PDF)</a>
+          <a class="btn btn-outline btn-sm" href="../../docs/ebp_catalog.pdf" download><i class="eb-icon download" aria-hidden="true"></i>Каталог продукции (PDF)</a>
         </div>
         <div class="docs-grid">
           <div class="doc-card">
@@ -145,8 +125,8 @@
               </div>
             </div>
             <div class="doc-card-actions">
-              <a class="btn btn-word btn-sm" href="../../docs/radius/Радиус_Паспорт_РЭ.docx" download>⬇ DOCX (20 КБ)</a>
-              <a class="btn btn-pdf btn-sm" href="../../docs/radius/Радиус_Паспорт_РЭ.pdf" download>⬇ PDF (370 КБ)</a>
+              <a class="btn btn-word btn-sm" href="../../docs/radius/Радиус_Паспорт_РЭ.docx" download><i class="eb-icon download" aria-hidden="true"></i>DOCX (20 КБ)</a>
+              <a class="btn btn-pdf btn-sm" href="../../docs/radius/Радиус_Паспорт_РЭ.pdf" download><i class="eb-icon download" aria-hidden="true"></i>PDF (370 КБ)</a>
             </div>
           </div>
         </div>
@@ -161,7 +141,7 @@
             <p>Нажмите на любое изображение для увеличения.</p>
           </div>
         </div>
-        <div class="gallery-grid reveal">
+        <div class="gallery-grid">
           <div class="gallery-card" data-lightbox-src="../../assets/img/radius1.jpg" data-lightbox-title="СНК «Радиус» в защитной каске">
             <img src="../../assets/img/radius1.jpg" alt="СНК «Радиус» в защитной каске" loading="lazy" />
             <div class="gallery-cap">СНК «Радиус» в защитной каске</div>
@@ -185,8 +165,8 @@
             <span style="font-size:13.5px;color:var(--muted);">Демонстрация работы прибора и полевых испытаний.</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-outline btn-sm" href="https://rutube.ru/video/4d37bff9761f0cf9341eab0c8210a82f/" target="_blank" rel="noopener">▶ Применение СНК «Радиус» в АНК «Башнефть» ↗</a>
-            <a class="btn btn-outline btn-sm" href="https://rutube.ru/video/746e2b3abd10637840f8611592fd31af/" target="_blank" rel="noopener">▶ Сигнализатор напряжения касочный «Радиус» ↗</a>
+            <a class="btn btn-outline btn-sm" href="https://rutube.ru/video/4d37bff9761f0cf9341eab0c8210a82f/" target="_blank" rel="noopener"><i class="eb-icon play" aria-hidden="true"></i>Применение СНК «Радиус» в АНК «Башнефть» ↗</a>
+            <a class="btn btn-outline btn-sm" href="https://rutube.ru/video/746e2b3abd10637840f8611592fd31af/" target="_blank" rel="noopener"><i class="eb-icon play" aria-hidden="true"></i>Сигнализатор напряжения касочный «Радиус» ↗</a>
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;">
@@ -198,36 +178,19 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>ООО «Электробезопасность-Вятка»</h4>
-          <p>Сбытовая и производственная компания группы предприятий «Электробезопасность» (г. Киров). Разработка и производство средств защиты и диагностики в электроустановках более 25 лет.</p>
-        </div>
-        <div>
-          <h4>Разделы сайта</h4>
-          <a href="../../new.html#vh-catalog">Каталог продукции</a>
-          <a href="../docs.html">Техническая документация</a>
-          <a href="../news.html">Новости и отзывы</a>
-          <a href="../uslugi.html">Обслуживание и поверка</a>
-          <a href="../faq.html">Вопрос-ответ</a>
-          <a href="../contacts.html">Контакты и представители</a>
-        </div>
-        <div>
-          <h4>Контакты</h4>
-          <p>610050, Кировская обл., г. Киров, ул. Менделеева, д. 2, оф. 16</p>
-          <a href="tel:+78332321754">+7 (8332) 32-17-54</a>
-          <a href="tel:+78332350090">+7 (8332) 35-00-90</a>
-          <a href="mailto:ebp@mail.ru">ebp@mail.ru</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2004–2026 ООО «Электробезопасность-Вятка». Все права защищены.</span>
-        <span>Группа предприятий «Электробезопасность», г. Киров</span>
-      </div>
+  <footer class="eb-footer vh-foot" id="vh-contacts">
+  <div class="eb-width">
+    <div class="eb-contact"><div><strong>Связаться с производителем</strong><div>Подбор приборов, цены и сроки поставки для организаций</div></div><a class="eb-order" href="../../new.html?quote&amp;model=radius">Запросить КП</a></div>
+    <div class="eb-columns">
+      <div><b>ООО «Электробезопасность-Вятка»</b><span>Киров, ул. Менделеева, 2, офис 16</span><a href="../../docs/ebp_info.pdf" download>Реквизиты · PDF</a></div>
+      <div><a href="tel:+78332321754">+7 (8332) 32-17-54</a><a href="tel:+78332350090">+7 (8332) 35-00-90</a><a href="mailto:ebp@mail.ru">ebp@mail.ru</a></div>
+      <div><a href="../../new.html#vh-catalog">Продукция</a><a href="../../v2/docs.html">Документация</a><a href="../../v2/uslugi.html">Сервис и поверка</a></div>
+      <div><a href="../../new.html?about">О компании</a><a href="../../v2/news.html">Новости и отзывы</a><a href="../../v2/contacts.html">Контакты</a></div>
+      <div><a href="../../new.html?order">Как купить</a><a href="../../v2/faq.html">Вопрос-ответ</a><a href="../../docs/ebp_catalog.pdf" download>Каталог · PDF</a></div>
     </div>
-  </footer>
+
+  </div>
+</footer>
 
   <div class="modal-backdrop" id="imgModal" role="dialog" aria-modal="true">
     <div class="modal-box">

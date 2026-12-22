@@ -13,6 +13,8 @@
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
   <link rel="stylesheet" href="../assets/css/style.css" />
   <link rel="stylesheet" href="../assets/css/edition.css">
+<link rel="stylesheet" href="../assets/css/chrome.css">
+<script defer src="../assets/js/edition.js"></script>
 </head>
 <body>
 <!-- editions --><style>
@@ -26,33 +28,15 @@
   <a href="../uslugi.html">Версия 1</a>
   <a href="uslugi.html" aria-current="page">Версия 2</a>
 </nav><!-- /editions -->
-<div class="company-line"><div class="container">ООО «Электробезопасность-Вятка» · Киров<a href="tel:+78332321754">+7 (8332) 32-17-54</a></div></div>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="../new.html">
-        <img class="brand-logo" src="../assets/img/logo_small.png" alt="Электробезопасность-Вятка" />
-        <div class="brand-meta">
-          <span class="brand-name">Электробезопасность-Вятка</span>
-          <span class="brand-sub">НПЦ «Электробезопасность» · г. Киров</span>
-        </div>
-      </a>
-
-      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
-        <a class="nav-link" href="../new.html#vh-catalog">Продукция</a>
-        <a class="nav-link" href="docs.html">Документация</a>
-        <a class="nav-link" href="news.html">Новости и отзывы</a>
-        <a class="nav-link active" href="uslugi.html">Обслуживание</a>
-        <a class="nav-link" href="faq.html">Вопрос-ответ</a>
-        <a class="nav-link" href="contacts.html">Контакты</a>
-        <a class="hdr-btn nav-catalog-mobile" href="../docs/ebp_catalog.pdf" download>⬇ Скачать каталог (PDF)</a>
-      </nav>
-
-      <div class="header-actions"><a class="request" href="../new.html?quote">Запросить КП</a>
-        <a class="hdr-btn" href="../docs/ebp_catalog.pdf" download>⬇ Каталог PDF</a>
-        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Меню">☰</button>
-      </div>
-    </div>
-  </header>
+<header class="eb-header">
+  <div class="eb-meta"><div class="eb-width"><span>ООО «Электробезопасность-Вятка» · Киров</span><a href="tel:+78332321754">+7 (8332) 32-17-54</a></div></div>
+  <div class="eb-width eb-bar">
+    <a href="../new.html" aria-label="Главная"><img src="../assets/img/logo_small.png" alt="Электробезопасность-Вятка"></a>
+    <nav class="eb-nav" id="eb-nav" aria-label="Разделы сайта"><a href="../new.html#vh-catalog">Продукция</a><a href="../v2/docs.html">Документация</a><a href="../v2/uslugi.html" aria-current="page">Сервис</a><a href="../v2/news.html">Новости</a><a href="../new.html?order">Как купить</a><a href="../v2/contacts.html">Контакты</a></nav>
+    <a class="eb-order" href="../new.html?quote">Запросить КП</a>
+    <button class="eb-menu" data-menu aria-controls="eb-nav" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 5H22 M2 12H22 M2 19H22"/></svg></button>
+  </div>
+</header>
 
   <main>
     <section class="page-banner">
@@ -64,7 +48,9 @@
     </section>
 
     <section class="section">
-      <div class="container two-col">
+      <div class="container"><h2>Как передать прибор в ремонт</h2>
+          <ol class="steps"><li><a href="contacts.html">Связаться с нами</a></li><li>Согласовать ремонт</li><li>Отправить прибор</li><li>Получить прибор</li></ol></div>
+          <div class="container two-col">
         <div class="card reveal">
           <span class="badge green">Гарантия 2–3 года</span>
           <h3 style="margin-top:10px;">Гарантийное обслуживание</h3>
@@ -96,36 +82,19 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>ООО «Электробезопасность-Вятка»</h4>
-          <p>Сбытовая и производственная компания группы предприятий «Электробезопасность» (г. Киров). Разработка и производство средств защиты и диагностики в электроустановках более 25 лет.</p>
-        </div>
-        <div>
-          <h4>Разделы сайта</h4>
-          <a href="../new.html#vh-catalog">Каталог продукции</a>
-          <a href="docs.html">Техническая документация</a>
-          <a href="news.html">Новости и отзывы</a>
-          <a href="uslugi.html">Обслуживание и поверка</a>
-          <a href="faq.html">Вопрос-ответ</a>
-          <a href="contacts.html">Контакты и представители</a>
-        </div>
-        <div>
-          <h4>Контакты</h4>
-          <p>610050, Кировская обл., г. Киров, ул. Менделеева, д. 2, оф. 16</p>
-          <a href="tel:+78332321754">+7 (8332) 32-17-54</a>
-          <a href="tel:+78332350090">+7 (8332) 35-00-90</a>
-          <a href="mailto:ebp@mail.ru">ebp@mail.ru</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2004–2026 ООО «Электробезопасность-Вятка». Все права защищены.</span>
-        <span>Группа предприятий «Электробезопасность», г. Киров</span>
-      </div>
+  <footer class="eb-footer vh-foot" id="vh-contacts">
+  <div class="eb-width">
+    <div class="eb-contact"><div><strong>Связаться с производителем</strong><div>Подбор приборов, цены и сроки поставки для организаций</div></div><a class="eb-order" href="../new.html?quote">Запросить КП</a></div>
+    <div class="eb-columns">
+      <div><b>ООО «Электробезопасность-Вятка»</b><span>Киров, ул. Менделеева, 2, офис 16</span><a href="../docs/ebp_info.pdf" download>Реквизиты · PDF</a></div>
+      <div><a href="tel:+78332321754">+7 (8332) 32-17-54</a><a href="tel:+78332350090">+7 (8332) 35-00-90</a><a href="mailto:ebp@mail.ru">ebp@mail.ru</a></div>
+      <div><a href="../new.html#vh-catalog">Продукция</a><a href="../v2/docs.html">Документация</a><a href="../v2/uslugi.html">Сервис и поверка</a></div>
+      <div><a href="../new.html?about">О компании</a><a href="../v2/news.html">Новости и отзывы</a><a href="../v2/contacts.html">Контакты</a></div>
+      <div><a href="../new.html?order">Как купить</a><a href="../v2/faq.html">Вопрос-ответ</a><a href="../docs/ebp_catalog.pdf" download>Каталог · PDF</a></div>
     </div>
-  </footer>
+
+  </div>
+</footer>
 
   <div class="modal-backdrop" id="imgModal" role="dialog" aria-modal="true">
     <div class="modal-box">

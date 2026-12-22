@@ -4,6 +4,7 @@
   const second = url.searchParams.get('v') === '2';
   const actions = document.querySelector('.pub-actions, .topbar-actions');
   if (second) {
+    document.documentElement.classList.add('eb-media');
     for (const a of document.links) {
       const path = a.getAttribute('href') || '';
       if (/^(\.\.\/)+products\//.test(path)) a.href = path.replace('products/', 'v2/products/');
@@ -11,6 +12,15 @@
     }
     const style = document.createElement('style');
     style.textContent = `@media screen {
+      .eb-media body,.eb-media .top-btn,.eb-media .pub-btn,.eb-media .pub-title {font-family:'Segoe UI',Arial,sans-serif}
+      .eb-media body.theme-light {--accent:#154fb6;--text:#081e46;background:#f1f6fc}
+      .eb-media .pub-header .pub-btn,.eb-media .topbar .top-btn {font-weight:600;border-radius:6px;text-decoration:none}
+      .eb-media .pub-header .pub-btn:hover,.eb-media .topbar .top-btn:hover {border-color:#ff963f}
+      .eb-media .topbar .menu-btn {color:white;background:#0c2959;border-color:#547298}
+      .eb-media .pub-header .pub-title {letter-spacing:-.015em}
+      .eb-media .topbar .brand-pill {color:white;background:#0c2959;border:1px solid #547298}
+      .eb-media .topbar .brand-dot {background:#ff963f}
+      .eb-media .pub-header .pub-logo {filter:brightness(0) invert(1)}
       body .pub-header,body.theme-light .topbar,body .topbar {background:#081e46;color:white;border-bottom:2px solid #ff963f}
       .pub-header .pub-title,.topbar .topbar-title,.pub-header .pub-kicker,.topbar .topbar-doc {color:white}
       .pub-header .pub-btn-dl {background:#ff963f;color:#081e46}
