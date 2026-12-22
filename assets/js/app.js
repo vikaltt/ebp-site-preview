@@ -1,4 +1,21 @@
 (function () {
+  // Keep catalog links on the homepage selected in this tab, including after Back.
+  const firstHome = document.querySelector('a[href="index.html"][aria-current="page"]');
+  const homeLinks = document.querySelectorAll('a[href="index.html"], a[href="../index.html"]');
+  window.addEventListener('pageshow', () => {
+    try {
+      if (firstHome) {
+        sessionStorage.removeItem('ebp.home');
+        return;
+      }
+      const interactive = sessionStorage.getItem('ebp.home') === 'new';
+      homeLinks.forEach(link => {
+        const page = interactive ? 'new.html' + (link.matches('.brand') ? '' : '#vh-catalog') : 'index.html';
+        link.href = link.getAttribute('href').replace(/(index|new)\.html.*$/, page);
+      });
+    } catch { /* Storage disabled: keep the static links. */ }
+  });
+
   // ===== Mobile nav =====
   const toggle = document.getElementById('mobileToggle');
   const nav = document.getElementById('mainNav');

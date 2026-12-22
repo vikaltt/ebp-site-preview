@@ -62,7 +62,11 @@
  </div>
  <div class="vh-map vh-visual" id="vh-map">
   <div class="vh-title">
-   <h2>Приборы на объекте</h2><p class="vh-tip">Выберите участок сети и прибор</p>
+   <h2>Приборы на объекте</h2>
+   <div class="vh-row vh-quick" role="group" aria-label="Быстрый выбор прибора">
+    <button data-locate="vektor" class="vh-link">Вектор</button>
+    <button data-locate="iskra" class="vh-link">Искра</button>
+   </div>
    <button data-go="catalog" class="vh-link">К каталогу ↓</button>
   </div>
 
@@ -650,7 +654,8 @@
   </div>
   <div class="vh-bottom">
    <div><strong>ООО «Электробезопасность-Вятка»</strong><p>Киров, ул. Менделеева, 2, офис 16</p></div>
-   <div><strong>+7 (8332) 32-17-54</strong><p>ebp@mail.ru</p></div>
+   <div><strong><a href="tel:+78332321754">+7 (8332) 32-17-54</a></strong><p><a href="mailto:ebp@mail.ru">ebp@mail.ru</a></p><a href="contacts.html">Все контакты</a></div>
+   <div><a href="news.html">Новости и отзывы</a><a href="faq.html">Вопрос-ответ</a><a href="uslugi.html">Обслуживание</a></div>
    <div><button data-view="about">О компании</button><button data-view="service">Сервис и поверка</button></div>
    <div><button data-view="docs">Документация</button><button data-view="order">Как купить</button></div>
   </div>
@@ -665,7 +670,7 @@
 #vyatka-home :is(.vh-head,.vh-bottom) button:hover,#vyatka-home button.vh-link:hover{text-decoration:underline;text-underline-offset:4px}
 #vyatka-home :is(h1,h2){font-family:'Segoe UI',Arial,sans-serif;font-weight:720;letter-spacing:-.035em;margin:0;line-height:1.12;color:inherit}
 #vyatka-home h2{font-size:clamp(23px,3.1cqw,31px)}
-#vyatka-home :is(.vh-pitch,.vh-foot,.vh-slot) p,#vyatka-home .vh-tip{font:inherit;line-height:1.52;letter-spacing:0;color:inherit;margin:0}
+#vyatka-home :is(.vh-pitch,.vh-foot,.vh-slot) p{font:inherit;line-height:1.52;letter-spacing:0;color:inherit;margin:0}
 #vyatka-home :is(.vh-head,.vh-meta,.vh-title,.vh-row,.vh-contact,.vh-bottom,.vh-map-actions,.vh-switch,.vh-search,.vh-nav){display:flex;align-items:center}
 #vyatka-home .vh-top{background:var(--deep);color:white}
 #vyatka-home .vh-meta{padding:6px var(--pad);gap:10px;justify-content:space-between;background:#071934;color:#c5d9f5;font-size:12px;line-height:1.28}
@@ -678,10 +683,10 @@
 #vyatka-home .vh-nav{gap:1.8cqw}
 #vyatka-home .vh-nav button,#vyatka-home .vh-phone{white-space:nowrap;min-height:40px}
 #vyatka-home .vh-menu{display:none}
-#vyatka-home button.vh-btn{display:inline-flex;gap:12px;justify-content:center;align-items:center;min-height:42px;padding:11px 16px;font-size:14px;font-weight:650;border-radius:6px;line-height:1.3;text-align:center;white-space:normal;transition:filter .16s,background .16s}
-#vyatka-home button.vh-btn:hover{filter:brightness(1.06);text-decoration:none}
+#vyatka-home button.vh-btn,#vyatka-home .vh-slot a.vh-btn{display:inline-flex;gap:12px;justify-content:center;align-items:center;min-height:42px;padding:11px 16px;font-size:14px;font-weight:650;border-radius:6px;line-height:1.3;text-align:center;white-space:normal;text-decoration:none;transition:filter .16s,background .16s}
+#vyatka-home button.vh-btn:hover,#vyatka-home .vh-slot a.vh-btn:hover{filter:brightness(1.06);text-decoration:none}
 #vyatka-home button.vh-btn span{font-size:18px;line-height:1}
-#vyatka-home button.vh-hot{background:var(--accent);color:#131e31}
+#vyatka-home button.vh-hot,#vyatka-home .vh-slot a.vh-hot{background:var(--accent);color:#131e31}
 #vyatka-home button.vh-white{background:#fff;color:#0c3977}
 #vyatka-home button.vh-clear{box-shadow:inset 0 0 0 1px #94b8f3;color:white;background:#163e794d}
 #vyatka-home button.vh-clear:hover{background:#ffffff26}
@@ -722,7 +727,6 @@
 #vyatka-home .vh-items b{display:block;font-size:17px;letter-spacing:-.015em}
 #vyatka-home .vh-items small{display:block;color:var(--gray);font:13px/1.25 'Segoe UI',Arial,sans-serif;margin-top:3px}
 #vyatka-home .vh-empty{grid-column:1/-1;color:var(--gray);padding:14px 0}
-#vyatka-home .vh-tip{margin:6px 0 17px;color:var(--gray)}
 #vyatka-home .vh-link,#vyatka-home button.vh-link{color:var(--link);font-size:14px;font-weight:600}
 #vyatka-home .vh-map-actions{justify-content:flex-end;flex-wrap:wrap;gap:20px;padding-top:14px}
 #vyatka-home .vh-trials{background:#fff}
@@ -737,6 +741,8 @@
 #vyatka-home .vh-contact h2{font-size:clamp(22px,2.85cqw,29px)}
 #vyatka-home .vh-foot p{color:#c9daf1;margin-top:5px;font-size:14px}
 #vyatka-home .vh-bottom{align-items:flex-start;justify-content:space-between;gap:17px;flex-wrap:wrap;margin-top:21px;font-size:14px}
+#vyatka-home .vh-slot a.vh-details{background:var(--deep);color:white}
+#vyatka-home .vh-bottom a{color:inherit;display:block;margin-bottom:6px;text-underline-offset:3px}
 #vyatka-home .vh-bottom button{display:block;margin-bottom:5px}
 #vyatka-home .vh-slot{background:white;color:var(--deep);padding:22px;border:1px solid #bdcfe6;border-radius:9px;margin-top:14px;scroll-margin-top:12px}
 #vyatka-home .vh-top .vh-slot{margin:0;border:0;border-radius:0;padding:25px var(--pad)}
@@ -747,6 +753,9 @@
 #vyatka-home .vh-slot a{color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0}
 #vyatka-home .vh-docrow span{font-size:13px;color:var(--gray)}
 #vyatka-home .vh-slot .vh-row{gap:16px;margin-top:14px}
+#vyatka-home .vh-slot button.vh-copy{border:1px solid var(--stroke);background:var(--mist);color:var(--link)}
+#vyatka-home .vh-slot .vh-quote-status:empty{margin:0}
+#vyatka-home .vh-slot .vh-quote-manual{width:100%;max-width:560px;padding:10px;border:1px solid var(--stroke);border-radius:6px;color:inherit;font:inherit;resize:vertical}
 #vyatka-home .vh-slot .vh-thumb{float:right;max-width:20%;height:115px;object-fit:contain;margin:14px}
 #vyatka-home .vh-slot select{color:var(--deep);font:16px 'Segoe UI',Arial,sans-serif;padding:9px;border-radius:7px;background:var(--mist);border:1px solid #c0d0e5;max-width:100%;margin:4px 0}
 @container(max-width:920px){
@@ -800,7 +809,6 @@
  #vyatka-home .vh-reports{grid-template-columns:1fr;gap:8px;margin-top:12px}
  #vyatka-home button.vh-report{padding:15px 17px}
  #vyatka-home :is(.vh-catalog,.vh-map,.vh-trials,.vh-foot){padding-block:21px}
- #vyatka-home .vh-tip{font-size:14px;margin:6px 0 12px}
  #vyatka-home .vh-map-actions{gap:10px;justify-content:space-between}
  #vyatka-home .vh-bottom{grid-template-columns:1fr;gap:11px}
  #vyatka-home .vh-slot{padding:14px}
@@ -831,8 +839,9 @@ html,body{margin:0; padding:0; background:#fff; color-scheme:light}
  
 #vyatka-home .vh-map{padding-block:clamp(12px,2.5dvh,26px);scroll-margin-top:0}
 #vyatka-home .vh-map .vh-title{margin-bottom:14px;gap:20px}
-#vyatka-home .vh-map .vh-tip{margin:3px auto 0 0;font-size:15px}
-#vyatka-home .vh-map .vh-title button{margin-left:auto}
+#vyatka-home .vh-map .vh-quick{margin-right:auto}
+#vyatka-home .vh-map .vh-quick button{min-height:36px;padding:6px 12px;border:1px solid var(--stroke);border-radius:6px;background:var(--mist)}
+#vyatka-home .vh-map .vh-title > button{margin-left:auto}
 #line-vyatka .vl-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,30%,365px)}
 #line-vyatka .vl-left{min-width:0;display:flex;flex-direction:column;justify-content:center;background:#102844}
 #line-vyatka .vl-scene{container-type:normal}
@@ -873,7 +882,6 @@ html,body{margin:0; padding:0; background:#fff; color-scheme:light}
  #line-vyatka .vl-models small{font-size:12px}
 }
 @media(max-width:900px) and (min-height:755px), (max-width:720px){
- #vyatka-home .vh-map .vh-tip{display:none}
  #line-vyatka .vl-layout{display:block}
  #line-vyatka .vl-details{display:grid;grid-template-columns:32% 1fr;column-gap:12px;row-gap:6px;align-items:center}
  #line-vyatka .vl-id{grid-row:span 2;padding:0;border-bottom:0}
@@ -889,6 +897,8 @@ html,body{margin:0; padding:0; background:#fff; color-scheme:light}
  #vyatka-home .vh-map .vh-title{gap:3px}
  #vyatka-home .vh-map h2{font-size:clamp(17px,5vw,23px)}
  #vyatka-home .vh-map .vh-title button{font-size:13px}
+ #vyatka-home .vh-map .vh-quick{order:1;width:100%;padding-top:4px}
+ #vyatka-home .vh-map .vh-quick button{min-height:44px}
  #line-vyatka .vl-layout{display:flex;flex-direction:column}
  #line-vyatka .vl-left{display:block}
  #line-vyatka .vl-scene{margin:auto;width:min(100%,max(205px,calc(100dvh - 374px)),490px)}
@@ -913,9 +923,6 @@ html,body{margin:0; padding:0; background:#fff; color-scheme:light}
  #line-vyatka .vl-id{padding-bottom:12px}
  #line-vyatka .vl-detail-img{height:118px}
  #line-vyatka .vl-details{gap:12px}
-}
-@media(max-width:980px){
- #vyatka-home .vh-map .vh-tip{display:none}
 }
 @media(min-width:721px) and (max-width:900px) and (max-height:754px){
  #line-vyatka .vl-layout{grid-template-columns:minmax(0,1fr) 280px}
@@ -987,6 +994,9 @@ html,body{margin:0; padding:0; background:#fff; color-scheme:light}
 </style>
 <script>
 (()=>{
+window.addEventListener('pageshow',()=>{
+ try { sessionStorage.setItem('ebp.home','new') } catch {}
+})
 const home=document.getElementById('vyatka-home')
 const q=s=>home.querySelector(s)
 const all=s=>[...home.querySelectorAll(s)]
@@ -1488,7 +1498,7 @@ let visual=true
  }
  const sections=[
   ['Работа с земли',['vektor','iva-n','dal']],
-  ['Подстанция и ВЛ',['puls-n','iskra','sprut']],
+  ['Подстанция и ВЛ',['iskra','puls-n','sprut']],
   ['КРУ и щит',['puls-v','kombi']],
   ['ВЛ 110 кВ',['iva-n-3']],
   ['Железная дорога',['dal-2','iva-n-2']],
@@ -1510,12 +1520,11 @@ let visual=true
  }
  const labels=root.querySelector('.vl-labels'),nav=root.querySelector('.vl-nav'),models=root.querySelector('.vl-models')
  const choice=(key,id,name)=>'<button type="button" class="cursor-interaction" data-'+key+'="'+id+'">'+name+'</button>'
- // Новая вкладка рядом с пролётом, номера ранее сохранённых участков остаются прежними.
  const menuOrder=[0,5,1,2,3,4]
  nav.innerHTML=menuOrder.map(i=>choice('section',i,sections[i][0])).join('')+'<select aria-label="Выбрать участок">'+menuOrder.map(i=>'<option value="'+i+'">'+sections[i][0]+'</option>').join('')+'</select>'
  const select=nav.querySelector('select')
  const last=sections.map(([,names])=>names[0])
- let section=2,small=innerWidth<=720,previous=-1
+ let section=menuOrder[0],small=innerWidth<=720,previous=-1
  const cache=new Map()
  function draw(which){
   if(which==='radius')return ascent.view()
@@ -1630,15 +1639,7 @@ let visual=true
   else choose(section,b.dataset.key)
  })
  select.addEventListener('change',()=>choose(+select.value))
- function restore(s){
-  const priv=s?.privateContent
-  if(!Number.isInteger(priv?.section)||!sections[priv.section])return
-  section=priv.section===0&&priv.chosen?.[0]==='radius'?5:priv.section
-  last.forEach((id,i)=>{if(sections[i][1].includes(priv.chosen?.[i]))last[i]=priv.chosen[i]})
-  update()
- }
  update()
- restore(window.openai?.widgetState)
  function fitDrawing(){
   if(!root.clientWidth)return
   const narrow=innerWidth<=720
@@ -1656,8 +1657,6 @@ let visual=true
  new ResizeObserver(fitDrawing).observe(root)
  window.addEventListener('resize',fitDrawing)
  
- window.addEventListener('openai:set_globals',e=>{restore(e.detail?.globals?.widgetState);updateActions()})
-
 const photo=photos,devices=data
 const facts={"vektor": {"name": "Указатель места ОЗЗ «Вектор»", "kpis": [["Линии", "ВЛ 6–35 кВ"], ["Управление", "1 кнопка"], ["Питание", "4 × LR6 (6 В)"]], "terms": "Продукция / Указатель места ОЗЗ «Вектор» Поиск ОЗЗ · ВЛ 6–35 кВ · НПЦЭ.431442.020РЭ Указатель места ОЗЗ «Вектор» Переносной цифровой прибор направленного типа для бесконтактного определения повреждённой ВЛ и точного направления к месту ", "doc": "Руководство по эксплуатации"}, "iskra": {"name": "Сигнализатор тока замыкания (ИКЗ) «Искра»", "kpis": [["Порог КЗ", "50 А / 20 мс"], ["Индикация", "24 ч · 360°"], ["Защита", "IP 65 (УХЛ 1.1)"]], "terms": "Продукция / Сигнализатор тока замыкания (ИКЗ) «Искра» Локализация КЗ · ВЛ 6–35 кВ · НПЦЭ.422691.021 РЭ Сигнализатор тока замыкания (ИКЗ) «Искра» Моноблочный стационарный сигнализатор тока короткого замыкания для установки на опору ВЛ 6–", "doc": "Руководство по эксплуатации"}, "puls-v": {"name": "Сигнализатор напряжения стационарный «Пульс-В»", "kpis": [["Напряжение", "6–35 кВ"], ["Питание", "Без батарей"], ["Срок службы", "≥ 25 лет"]], "terms": "Продукция / Сигнализатор напряжения стационарный «Пульс-В» Стационарный КРУ · 6–35 кВ · НПЦЭ.422473.019 РЭ Сигнализатор напряжения стационарный «Пульс-В» Стационарный сигнализатор для внутренней установки на токоведущие шины КРУ и КРУН ", "doc": "Руководство по эксплуатации"}, "puls-n": {"name": "Сигнализатор напряжения стационарный «Пульс-Н»", "kpis": [["Напряжение", "6–35 кВ"], ["Питание", "Без батарей"], ["Срок службы", "≥ 25 лет"]], "terms": "Продукция / Сигнализатор напряжения стационарный «Пульс-Н» Наружный на провода · 6–35 кВ · НПЦЭ.422473.018 РЭ Сигнализатор напряжения стационарный «Пульс-Н» Стационарный сигнализатор для наружной установки непосредственно на провода ВЛ ", "doc": "Руководство по эксплуатации"}, "radius": {"name": "Сигнализатор напряжения касочный «Радиус»", "kpis": [["Напряжение", "6–10 кВ"], ["Установка", "Внутри каски"], ["Сигнал", "Звуковой внутрь"]], "terms": "Продукция / Сигнализатор напряжения касочный «Радиус» Касочный · ВЛ 6–10 кВ · НПЦЭ.422473.017 ПС Сигнализатор напряжения касочный «Радиус» Индивидуальный касочный сигнализатор напряжения, устанавливаемый враспор внутри защитной каски. Д", "doc": "Паспорт"}, "dal": {"name": "Ультразвуковой измеритель расстояния «Даль»", "kpis": [["Диапазон", "3,5…15 м"], ["Погрешность", "±2 %"], ["Госреестр СИ", "№ 40490-09"]], "terms": "Продукция / Ультразвуковой измеритель расстояния «Даль» Измеритель габарита · ВЛ · Госреестр СИ № 40490-09 Ультразвуковой измеритель расстояния «Даль» Ультразвуковой цифровой измеритель высоты подвеса (габарита) проводов ВЛ с земли без ", "doc": "Инструкция по применению"}, "iva-n": {"name": "Сигнализатор напряжения «ИВА-Н»", "kpis": [["Линии", "ВЛ 6–35 кВ + 0,4 кВ"], ["Шкала", "4 + 1 светодиод"], ["Масса", "≤ 120 г"]], "terms": "Продукция / Сигнализатор напряжения «ИВА-Н» Бесконтактный · ВЛ 6–35 кВ · Серия ИВА-Н · 50 Гц Сигнализатор напряжения «ИВА-Н» Бесконтактный индивидуальный сигнализатор напряжения 50 Гц для определения наличия напряжения с земли или опоры", "doc": "Руководство по эксплуатации"}, "iva-n-3": {"name": "Сигнализатор напряжения «ИВА-Н-3»", "kpis": [["Дополнительный режим", "ВЛ 110 кВ"], ["Базовый режим", "ВЛ 6–35 кВ + 0,4 кВ"], ["Шкала", "4 + 1 светодиод"]], "terms": "Продукция / Сигнализатор напряжения «ИВА-Н-3» для ВЛ 35–110 кВ Высоковольтный · ВЛ 35–110 кВ · Серия ИВА-Н · 35–110 кВ Сигнализатор напряжения «ИВА-Н-3» для ВЛ 35–110 кВ Модификация сигнализатора «ИВА-Н» с расширенным верхним диапазоном", "doc": "Руководство по эксплуатации"}, "sprut": {"name": "Комплект раскрепляющий «Спрут»", "kpis": [["Диаметр опор", "160–350 мм (до 500)"], ["Растяжки", "3 под углом 120°"], ["Якоря", "Лемешные / шнековые"]], "terms": "Продукция / Комплект раскрепляющий «Спрут» Укрепление опор ВЛ · Опоры Ø 160–500 мм Комплект раскрепляющий «Спрут» Страховочный раскрепляющий комплект для дополнительного укрепления деревянных, ж/б и металлических опор ВЛ перед подъёмом ", "doc": "Инструкция по применению"}, "dal-2": {"name": "Ультразвуковой измеритель «Даль-2» для железных дорог", "kpis": [["Назначение", "Контактная сеть ЖД"], ["Измеряет", "Высота + зигзаг"], ["Калибровка", "Кировский ЦСМ"]], "terms": "Продукция / Ультразвуковой измеритель «Даль-2» для железных дорог Контактная сеть ЖД · Высота + зигзаг провода Ультразвуковой измеритель «Даль-2» для железных дорог Ультразвуковой цифровой измеритель высоты контактного провода относител", "doc": "Инструкция по применению"}, "iva-n-2": {"name": "Сигнализатор напряжения «ИВА-Н-2» железнодорожный", "kpis": [["Контактная сеть", "ЖД 25 кВ"], ["Также ВЛ", "6–35 кВ + 0,4 кВ"], ["Режим 25 кВ", "Пониж. чувств."]], "terms": "Продукция / Сигнализатор напряжения «ИВА-Н-2» железнодорожный Контактная сеть ЖД 25 кВ · НПЦЭ.422473.011 РЭ Сигнализатор напряжения «ИВА-Н-2» железнодорожный Железнодорожная модификация сигнализатора «ИВА-Н»: дополнительно позволяет с з", "doc": "Руководство по эксплуатации"}, "kombi": {"name": "Указатель напряжения двухполюсный УНН «Комби»", "kpis": [["Напряжение", "AC 380 В / DC 500 В"], ["Уровни", "12 / 220 / 380 В"], ["Без батареи", "Работает индикация"]], "terms": "Продукция / Указатель напряжения двухполюсный УНН «Комби» Указатель НН · до 500 В · НПЦЭ.422471.004 РЭ Указатель напряжения двухполюсный УНН «Комби» Универсальный двухполюсный указатель низкого напряжения без переключателей: контроль AC", "doc": "Руководство по эксплуатации"}}
 const catalog=[
@@ -1710,7 +1709,7 @@ function toggleDisplay(on){
  if(on){small=innerWidth<=720;update();fitDrawing()}
 }
 function persist(){
- window.openai?.setWidgetState?.({modelContent:{zone:sections[section][0],device:devices[last[section]][0],visual},privateContent:{section,chosen:[...last],visual,category}})?.catch(()=>{})
+ window.openai?.setWidgetState?.({modelContent:{zone:sections[section][0],device:devices[last[section]][0],visual},privateContent:{visual,category}})?.catch(()=>{})
 }
 function renderCatalog(){
  if(slot===target('catslot'))clearSlot()
@@ -1726,9 +1725,12 @@ function updateActions(){
  q('.vh-map-actions').innerHTML=action('item',id,'О приборе →')+action('quote',id,'Запросить КП','vh-btn vh-hot')
  if(slot===target('mapslot'))clearSlot()
 }
+function productLink(id){
+ return '<a class="vh-btn vh-details" href="products/'+id+'.html">Подробнее о приборе</a>'
+}
 function info(id,place){
  const d=devices[id],f=facts[id]
- return '<img class="vh-thumb" alt="" src="'+photo[id]+'"><h3>'+f.name+'</h3><p>'+d[2]+'</p><p>'+f.kpis.map(([k,v])=>'<b>'+k+'</b> '+v).join(' &nbsp; · &nbsp; ')+'</p><div class="vh-row">'+action('quote',id,'Запросить КП','vh-btn vh-hot')+action('locate',id,place===target('heroslot')?'На схеме ↓':'На схеме ↑','vh-link vh-visual')+action('doc',id,'Документация')+'</div>'
+ return '<img class="vh-thumb" alt="" src="'+photo[id]+'"><h3>'+f.name+'</h3><p>'+d[2]+'</p><p>'+f.kpis.map(([k,v])=>'<b>'+k+'</b> '+v).join(' &nbsp; · &nbsp; ')+'</p><div class="vh-row">'+productLink(id)+action('quote',id,'Запросить КП','vh-btn vh-hot')+action('locate',id,place===target('heroslot')?'На схеме ↓':'На схеме ↑','vh-link vh-visual')+action('doc',id,'Документация')+'</div>'
 }
 const documentFiles = {
  "dal-2": [
@@ -1806,31 +1808,92 @@ function docs(id){
  }
  const rows=Array.from(groups,([name,links])=>'<p><b>'+name+'</b></p><div class="vh-row">'+links.join('')+'</div>').join('')
  const online=['vektor','iskra'].includes(id)?'<p><a href="manuals/'+id+'-re.html">Руководство онлайн</a> · <a href="players/'+id+'-re/index.html">Видеоинструкция</a></p>':''
- return '<h3>Документация «'+devices[id][0]+'»</h3>'+online+rows+'<p><a href="docs.html">Все документы →</a></p>'
+ return '<h3>Документация «'+devices[id][0]+'»</h3>'+productLink(id)+online+rows+'<p><a href="docs.html">Все документы →</a></p>'
+}
+const quoteRecipient='ebp@mail.ru'
+function quoteLetter(id){
+ const model=id?devices[id][0]:''
+ const subject=model?'Запрос КП на «'+model+'»':'Запрос на подбор приборов'
+ const body=[
+  'Здравствуйте!',
+  '',
+  model?'Прошу прислать коммерческое предложение.':'Прошу помочь с подбором приборов и прислать коммерческое предложение.',
+  '',
+  model?'Прибор: '+model:'Задача и требования:',
+  'Количество:',
+  'Организация:',
+  'Город поставки:',
+  'Телефон для связи:'
+ ].join('\r\n')
+ const href='mailto:'+quoteRecipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+ return {subject,body,href}
 }
 function quote(id){
- return '<h3>Запрос коммерческого предложения</h3><label>Прибор &nbsp; <select class="vh-which"><option value="">Нужна помощь в подборе</option>'+catalog.map(([key])=>'<option value="'+key+'" '+(key===id?'selected':'')+'>'+devices[key][0]+'</option>').join('')+'</select></label><p>Получатель &nbsp; <b>ebp@mail.ru</b></p><p>Тема письма &nbsp; <b class="vh-subject">'+subject(id)+'</b></p><p>В письме укажите количество, организацию, город поставки и телефон для связи.</p>'
+ const letter=quoteLetter(id)
+ const options=catalog.map(([key])=>'<option value="'+key+'"'+(key===id?' selected':'')+'>'+devices[key][0]+'</option>').join('')
+ return `<h3 tabindex="-1">Запрос коммерческого предложения</h3>
+  <label>Прибор &nbsp; <select class="vh-which"><option value="">Нужна помощь в подборе</option>${options}</select></label>
+  <p>Получатель &nbsp; <b>${quoteRecipient}</b></p>
+  <p>Тема письма &nbsp; <b class="vh-subject">${letter.subject}</b></p>
+  <p>Дополните черновик и отправьте его из своей почты. Если почтовое приложение не открылось, скопируйте письмо для веб-почты.</p>
+  <div class="vh-row">
+   <a class="vh-btn vh-hot vh-quote-open" href="${letter.href.replace('&','&amp;')}">Открыть письмо</a>
+   ${action('copy-quote','','Скопировать письмо','vh-btn vh-copy')}
+  </div>
+  <p class="vh-quote-status" role="status"></p>
+  <textarea class="vh-quote-manual" rows="8" readonly hidden aria-label="Письмо для копирования"></textarea>`
 }
-function subject(id){return id?'Запрос КП на «'+devices[id][0]+'»':'Запрос на подбор приборов'}
+async function copyQuote(panel){
+ const select=panel.querySelector('.vh-which')
+ const id=select.value
+ const {subject,body}=quoteLetter(id)
+ const text='Кому: '+quoteRecipient+'\r\nТема: '+subject+'\r\n\r\n'+body
+ const status=panel.querySelector('.vh-quote-status')
+ const manual=panel.querySelector('.vh-quote-manual')
+ try{
+  await navigator.clipboard.writeText(text)
+ }catch{
+  if(!select.isConnected||select.value!==id)return
+  manual.value=text
+  manual.hidden=false
+  manual.focus()
+  manual.select()
+  status.textContent='Скопируйте выделенный текст и вставьте его в черновик в веб-почте.'
+  return
+ }
+ if(select.isConnected&&select.value===id){
+  manual.hidden=true
+  status.textContent='Письмо скопировано. Вставьте его в черновик в веб-почте.'
+ }
+}
 const views={
  about:'<h3>О компании</h3><p>ООО «Электробезопасность-Вятка» входит в группу предприятий «Электробезопасность». В Кирове мы разрабатываем, производим и обслуживаем приборы для электросетевых, промышленных и транспортных предприятий.</p>'+action('go','trials','Опыт эксплуатации ↓'),
  docs:'<h3>Документация по моделям</h3><p><a href="docs.html">Все документы</a> · <a href="docs/ebp_catalog.pdf" download>Скачать каталог PDF</a></p>'+catalog.map(([id])=>action('doc',id,'<b>'+devices[id][0]+'</b><span>'+devices[id][1]+' →</span>','vh-docrow')).join(''),
- contacts:'<h3>Контакты производителя</h3><p>ООО «Электробезопасность-Вятка»<br>Киров, ул. Менделеева, 2, офис 16</p><p>+7 (8332) 32-17-54 &nbsp; · &nbsp; +7 (8332) 35-00-90<br>ebp@mail.ru</p>',
- service:'<h3>Ремонт и поверка</h3><p>Для согласования ремонта сообщите модель, серийный номер и опишите неисправность. Перед отправкой свяжитесь с нами по телефону +7 (8332) 35-00-90 или по почте ebp@mail.ru.</p><p>Для «Дали» доступна поверка, для «Дали-2» — калибровка по договорённости.</p>',
+ contacts:'<h3>Контакты производителя</h3><p>ООО «Электробезопасность-Вятка»<br>Киров, ул. Менделеева, 2, офис 16</p><p>+7 (8332) 32-17-54 &nbsp; · &nbsp; +7 (8332) 35-00-90<br><a href="mailto:ebp@mail.ru">ebp@mail.ru</a></p><a href="contacts.html">Все контакты →</a>',
+ service:'<h3>Ремонт и поверка</h3><p>Для согласования ремонта сообщите модель, серийный номер и опишите неисправность. Перед отправкой свяжитесь с нами по телефону +7 (8332) 35-00-90 или по почте ebp@mail.ru.</p><p>Для «Дали» доступна поверка, для «Дали-2» — калибровка по договорённости.</p><a href="uslugi.html">Условия обслуживания →</a>',
  order:'<h3>Как купить приборы</h3><p>Мы работаем с юридическими лицами. Запросите цены и сроки поставки по почте ebp@mail.ru. Отгрузка после полной оплаты счёта. Доступны самовывоз, транспортные компании, почта и курьерские службы.</p>'+action('view','quote','Запросить КП','vh-btn vh-hot'),
- 'vektor-test':'<h3>«Вектор» в ООО «РН-Краснодарнефтегаз»</h3><p>С сентября 2022 по декабрь 2024 года указатель проходил испытания в сетях 6–10 кВ. По итогам испытаний предприятие рекомендовало прибор к применению.</p>'+action('item','vektor','О приборе →'),
- 'iskra-test':'<h3>«Искра» в «Кировэнерго»</h3><p>В филиале «Кировэнерго» прошла опытно-промышленная эксплуатация сигнализаторов тока замыкания. Разработчики доработали конструкцию с учётом замечаний энергетиков.</p>'+action('item','iskra','О приборе →')
+ 'vektor-test':'<h3>«Вектор» в ООО «РН-Краснодарнефтегаз»</h3><p>С сентября 2022 по декабрь 2024 года указатель проходил испытания в сетях 6–10 кВ. По итогам испытаний предприятие рекомендовало прибор к применению.</p><p><a href="news.html">Новости и отзывы →</a></p>'+action('item','vektor','О приборе →'),
+ 'iskra-test':'<h3>«Искра» в «Кировэнерго»</h3><p>В филиале «Кировэнерго» прошла опытно-промышленная эксплуатация сигнализаторов тока замыкания. Разработчики доработали конструкцию с учётом замечаний энергетиков.</p><p><a href="news.html">Новости и отзывы →</a></p>'+action('item','iskra','О приборе →')
 }
 const menu=q('[data-menu]'),navigation=q('.vh-nav')
 function showMenu(show){
  menu.setAttribute('aria-expanded',String(show))
  navigation.classList.toggle('vh-open',show)
 }
-home.addEventListener('change',e=>{if(e.target.matches('.vh-which'))q('.vh-subject').textContent=subject(e.target.value)})
+home.addEventListener('change',e=>{
+ if(!e.target.matches('.vh-which'))return
+ const panel=e.target.closest('.vh-slot')
+ const letter=quoteLetter(e.target.value)
+ panel.querySelector('.vh-subject').textContent=letter.subject
+ panel.querySelector('.vh-quote-open').href=letter.href
+ panel.querySelector('.vh-quote-manual').hidden=true
+ panel.querySelector('.vh-quote-status').textContent=''
+})
 home.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b||(root.contains(b)&&!b.closest('.vh-map-actions')))return
  const a=b.dataset
+ if('copyQuote' in a){copyQuote(b.closest('.vh-slot'));return}
  if('menu' in a){showMenu(!navigation.classList.contains('vh-open'));return}
  showMenu(false)
  if(a.setting){clearSlot();toggleDisplay(a.setting==='on');persist();return}
@@ -1843,7 +1906,10 @@ home.addEventListener('click',e=>{
  const out=b.closest('.vh-slot')||target(b.closest('.vh-catalog')?'catslot':b.closest('.vh-map')?'mapslot':b.closest('.vh-trials')?'trialslot':b.closest('.vh-foot')?'footslot':b.closest('.vh-hero')?'heroslot':'headslot')
  if(a.item&&b.getAttribute('aria-expanded')==='true'){clearSlot();return}
  if(a.item){put(out,info(a.item,out));if(b.closest('.vh-items'))b.setAttribute('aria-expanded','true')}
- else if(a.quote||a.view==='quote')put(out,quote(a.quote))
+ else if(a.quote||a.view==='quote'){
+  put(out,quote(a.quote))
+  out.querySelector('h3').focus({preventScroll:true})
+ }
  else if(a.doc)put(out,docs(a.doc))
  else if(views[a.view])put(out,views[a.view])
 })
