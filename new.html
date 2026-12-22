@@ -654,8 +654,8 @@
   </div>
   <div class="vh-bottom">
    <div><strong>ООО «Электробезопасность-Вятка»</strong><p>Киров, ул. Менделеева, 2, офис 16</p></div>
-   <div><strong><a href="tel:+78332321754">+7 (8332) 32-17-54</a></strong><p><a href="mailto:ebp@mail.ru">ebp@mail.ru</a></p><a href="contacts.html">Все контакты</a></div>
-   <div><a href="news.html">Новости и отзывы</a><a href="faq.html">Вопрос-ответ</a><a href="uslugi.html">Обслуживание</a></div>
+   <div><strong><a href="tel:+78332321754">+7 (8332) 32-17-54</a></strong><p><a href="mailto:ebp@mail.ru">ebp@mail.ru</a></p><a href="v2/contacts.html">Все контакты</a></div>
+   <div><a href="v2/news.html">Новости и отзывы</a><a href="v2/faq.html">Вопрос-ответ</a><a href="v2/uslugi.html">Обслуживание</a></div>
    <div><button data-view="about">О компании</button><button data-view="service">Сервис и поверка</button></div>
    <div><button data-view="docs">Документация</button><button data-view="order">Как купить</button></div>
   </div>
@@ -994,9 +994,6 @@ html,body{margin:0; padding:0; background:#fff; color-scheme:light}
 </style>
 <script>
 (()=>{
-window.addEventListener('pageshow',()=>{
- try { sessionStorage.setItem('ebp.home','new') } catch {}
-})
 const home=document.getElementById('vyatka-home')
 const q=s=>home.querySelector(s)
 const all=s=>[...home.querySelectorAll(s)]
@@ -1726,7 +1723,7 @@ function updateActions(){
  if(slot===target('mapslot'))clearSlot()
 }
 function productLink(id){
- return '<a class="vh-btn vh-details" href="products/'+id+'.html">Подробнее о приборе</a>'
+ return '<a class="vh-btn vh-details" href="v2/products/'+id+'.html">Подробнее о приборе</a>'
 }
 function info(id,place){
  const d=devices[id],f=facts[id]
@@ -1807,8 +1804,8 @@ function docs(id){
   links.push('<a href="'+url+'" download>Скачать '+file.split('.').pop().toUpperCase()+'</a>')
  }
  const rows=Array.from(groups,([name,links])=>'<p><b>'+name+'</b></p><div class="vh-row">'+links.join('')+'</div>').join('')
- const online=['vektor','iskra'].includes(id)?'<p><a href="manuals/'+id+'-re.html">Руководство онлайн</a> · <a href="players/'+id+'-re/index.html">Видеоинструкция</a></p>':''
- return '<h3>Документация «'+devices[id][0]+'»</h3>'+productLink(id)+online+rows+'<p><a href="docs.html">Все документы →</a></p>'
+ const online=['vektor','iskra'].includes(id)?'<p><a href="manuals/'+id+'-re.html?v=2">Руководство онлайн</a> · <a href="players/'+id+'-re/index.html?v=2">Видеоинструкция</a></p>':''
+ return '<h3>Документация «'+devices[id][0]+'»</h3>'+productLink(id)+online+rows+'<p><a href="v2/docs.html">Все документы →</a></p>'
 }
 const quoteRecipient='ebp@mail.ru'
 function quoteLetter(id){
@@ -1868,12 +1865,12 @@ async function copyQuote(panel){
 }
 const views={
  about:'<h3>О компании</h3><p>ООО «Электробезопасность-Вятка» входит в группу предприятий «Электробезопасность». В Кирове мы разрабатываем, производим и обслуживаем приборы для электросетевых, промышленных и транспортных предприятий.</p>'+action('go','trials','Опыт эксплуатации ↓'),
- docs:'<h3>Документация по моделям</h3><p><a href="docs.html">Все документы</a> · <a href="docs/ebp_catalog.pdf" download>Скачать каталог PDF</a></p>'+catalog.map(([id])=>action('doc',id,'<b>'+devices[id][0]+'</b><span>'+devices[id][1]+' →</span>','vh-docrow')).join(''),
- contacts:'<h3>Контакты производителя</h3><p>ООО «Электробезопасность-Вятка»<br>Киров, ул. Менделеева, 2, офис 16</p><p>+7 (8332) 32-17-54 &nbsp; · &nbsp; +7 (8332) 35-00-90<br><a href="mailto:ebp@mail.ru">ebp@mail.ru</a></p><a href="contacts.html">Все контакты →</a>',
- service:'<h3>Ремонт и поверка</h3><p>Для согласования ремонта сообщите модель, серийный номер и опишите неисправность. Перед отправкой свяжитесь с нами по телефону +7 (8332) 35-00-90 или по почте ebp@mail.ru.</p><p>Для «Дали» доступна поверка, для «Дали-2» — калибровка по договорённости.</p><a href="uslugi.html">Условия обслуживания →</a>',
+ docs:'<h3>Документация по моделям</h3><p><a href="v2/docs.html">Все документы</a> · <a href="docs/ebp_catalog.pdf" download>Скачать каталог PDF</a></p>'+catalog.map(([id])=>action('doc',id,'<b>'+devices[id][0]+'</b><span>'+devices[id][1]+' →</span>','vh-docrow')).join(''),
+ contacts:'<h3>Контакты производителя</h3><p>ООО «Электробезопасность-Вятка»<br>Киров, ул. Менделеева, 2, офис 16</p><p>+7 (8332) 32-17-54 &nbsp; · &nbsp; +7 (8332) 35-00-90<br><a href="mailto:ebp@mail.ru">ebp@mail.ru</a></p><a href="v2/contacts.html">Все контакты →</a>',
+ service:'<h3>Ремонт и поверка</h3><p>Для согласования ремонта сообщите модель, серийный номер и опишите неисправность. Перед отправкой свяжитесь с нами по телефону +7 (8332) 35-00-90 или по почте ebp@mail.ru.</p><p>Для «Дали» доступна поверка, для «Дали-2» — калибровка по договорённости.</p><a href="v2/uslugi.html">Условия обслуживания →</a>',
  order:'<h3>Как купить приборы</h3><p>Мы работаем с юридическими лицами. Запросите цены и сроки поставки по почте ebp@mail.ru. Отгрузка после полной оплаты счёта. Доступны самовывоз, транспортные компании, почта и курьерские службы.</p>'+action('view','quote','Запросить КП','vh-btn vh-hot'),
- 'vektor-test':'<h3>«Вектор» в ООО «РН-Краснодарнефтегаз»</h3><p>С сентября 2022 по декабрь 2024 года указатель проходил испытания в сетях 6–10 кВ. По итогам испытаний предприятие рекомендовало прибор к применению.</p><p><a href="news.html">Новости и отзывы →</a></p>'+action('item','vektor','О приборе →'),
- 'iskra-test':'<h3>«Искра» в «Кировэнерго»</h3><p>В филиале «Кировэнерго» прошла опытно-промышленная эксплуатация сигнализаторов тока замыкания. Разработчики доработали конструкцию с учётом замечаний энергетиков.</p><p><a href="news.html">Новости и отзывы →</a></p>'+action('item','iskra','О приборе →')
+ 'vektor-test':'<h3>«Вектор» в ООО «РН-Краснодарнефтегаз»</h3><p>С сентября 2022 по декабрь 2024 года указатель проходил испытания в сетях 6–10 кВ. По итогам испытаний предприятие рекомендовало прибор к применению.</p><p><a href="v2/news.html">Новости и отзывы →</a></p>'+action('item','vektor','О приборе →'),
+ 'iskra-test':'<h3>«Искра» в «Кировэнерго»</h3><p>В филиале «Кировэнерго» прошла опытно-промышленная эксплуатация сигнализаторов тока замыкания. Разработчики доработали конструкцию с учётом замечаний энергетиков.</p><p><a href="v2/news.html">Новости и отзывы →</a></p>'+action('item','iskra','О приборе →')
 }
 const menu=q('[data-menu]'),navigation=q('.vh-nav')
 function showMenu(show){
@@ -1922,6 +1919,14 @@ function restorePage(state){
 }
 renderCatalog();updateActions();fitDrawing()
 restorePage(window.openai?.widgetState)
+const request=new URLSearchParams(location.search)
+const model=request.get('model')
+if(zones.has(model)&&request.has('map')){
+ toggleDisplay(true)
+ choose(zones.get(model),model)
+ requestAnimationFrame(()=>go(target('map')))
+}
+if(request.has('quote'))put(target('headslot'),quote(zones.has(model)?model:undefined))
 window.addEventListener('openai:set_globals',e=>restorePage(e.detail?.globals?.widgetState))
 all('button').forEach(b=>{b.type='button';b.classList.add('cursor-interaction')})
 })()
