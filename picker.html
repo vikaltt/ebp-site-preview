@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Подбор оборудования по задачам и условиям применения." />
+  <title>Подбор прибора — Электробезопасность-Вятка</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+
+
+<link rel="stylesheet" href="assets/css/chrome.css">
+<script defer src="assets/js/edition.js"></script>
+<style>
+
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Segoe UI",Arial,sans-serif;background:#f3f7fc;color:#09244a}
+a{color:#124fae;text-underline-offset:4px}
+main{padding-bottom:54px}
+.banner{background:linear-gradient(115deg,#09244e,#134894);color:white;padding:26px 0 58px}
+.banner a{color:#d1e5ff;font-size:15px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3.3vw,46px);line-height:1.12;letter-spacing:-.035em;margin:16px 0 10px}
+.banner p{color:#dfecff;max-width:780px}
+.sheet{margin-top:-32px;background:white;border:1px solid #d3dfef;border-radius:14px;overflow:hidden;box-shadow:0 8px 28px #0b376409}
+button,select{font:inherit;cursor:pointer}
+.cta{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;background:#ff963f;color:#071e40;font-weight:700;min-height:44px;padding:10px 18px;border-radius:6px;border:0}
+.cta:hover{background:#ffb575}
+.note{border-left:3px solid #ee842e;padding:4px 16px;margin:24px 0;color:#384e69;font-size:15px}
+@media(max-width:760px){body{font-size:15px}.banner{padding:18px 0 48px}.sheet{margin-top:-25px}.note{padding:0 11px;font-size:14px}}
+.panel{padding:clamp(18px,3vw,38px)}
+.progress{display:flex;list-style:none;padding:0;gap:10px;margin:0 0 26px}
+.progress li{flex:1;border-top:4px solid #dce6f3;padding-top:9px;color:#526887;font-size:14px;font-weight:600}
+.progress .done{border-color:#1458b9;color:#1554aa}
+.progress [aria-current]{border-color:#f8842b;color:#082750}
+h2{font-size:clamp(22px,2vw,32px);line-height:1.2;letter-spacing:-.025em;outline:none}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:23px}
+.choice{display:flex;align-items:center;min-height:108px;gap:14px;border:1px solid #cad9ec;background:white;text-align:left;color:#09244a;padding:12px 18px;border-radius:10px}
+.choice:hover,.choice:focus-visible{border-color:#155eef;background:#f4f8ff}
+.choice b{display:block;font-size:18px;line-height:1.25}
+.choice small{display:block;color:#435e7c;font-size:14px;margin-top:5px}
+.choice img{width:74px;height:74px;object-fit:contain;mix-blend-mode:multiply}
+.choice::after{content:'→';font-size:23px;margin-left:auto;color:#1858ac}
+.controls,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:22px}
+.controls{border-top:1px solid #dce6f3;padding-top:14px;justify-content:space-between}
+.text{border:0;background:none;padding:8px 0;color:#134fae;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.result{display:grid;grid-template-columns:25% 1fr;align-items:center;gap:6%;padding:12px 2% 22px}
+.result img{width:100%;height:210px;object-fit:contain}
+.result h2{font-size:clamp(28px,3.5vw,46px);margin:10px 0}
+.result p{max-width:680px}
+.label{font-weight:600;letter-spacing:.06em;color:#1654ac;font-size:13px;text-transform:uppercase}
+.answers{margin:12px 0;color:#526887}
+.actions a{font-weight:600}
+@media(max-width:800px){
+ .options,.result{grid-template-columns:1fr;gap:9px}
+ .options{margin-top:15px}
+ .progress{margin-bottom:18px}
+ .progress li{font-size:12px}
+ .choice{padding:9px;gap:10px;min-height:78px}
+ .choice img{width:46px;height:52px}
+ .choice b{font-size:15px}
+ .choice small{font-size:13px}
+ .choice::after{font-size:18px}
+ .result img{height:120px}
+ .result{padding:0}
+ .controls{margin-top:16px;gap:5px}
+ .actions{gap:12px}
+}
+</style>
+</head>
+<body>
+<header class="eb-header">
+  <div class="eb-meta"><div class="eb-width"><span>ООО «Электробезопасность-Вятка» · Киров</span><a href="tel:+78332321754">+7 (8332) 32-17-54</a></div></div>
+  <div class="eb-width eb-bar">
+    <a href="index.html" aria-label="Главная"><img src="assets/img/logo_small.png" alt="Электробезопасность-Вятка"></a>
+    <nav class="eb-nav" id="eb-nav" aria-label="Разделы сайта"><a href="index.html#vh-catalog">Продукция</a><a href="docs.html">Документация</a><a href="uslugi.html">Сервис</a><a href="news.html">Новости</a><a href="about.html">О предприятии</a><a href="index.html?order">Как купить</a><a href="contacts.html">Контакты</a></nav>
+    <a class="eb-order" href="index.html?quote">Запросить КП</a>
+    <button class="eb-menu" data-menu aria-controls="eb-nav" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 5H22 M2 12H22 M2 19H22"/></svg></button>
+  </div>
+</header>
+<main>
+<div class="banner"><div class="eb-width"><a href="index.html#vh-catalog">← Все приборы</a>
+<h1>Подбор прибора</h1>
+<p>Выберите задачу. Если подходят несколько моделей, уточним условия применения.</p></div></div>
+<div class="eb-width">
+<section class="sheet panel" aria-label="Подбор по задаче">
+<ol class="progress"><li>1. Задача</li><li>2. Условия</li><li>3. Результат</li></ol>
+<div id="stage"></div>
+</section>
+<p class="note">Предварительный подбор по каталогу. Перед заказом сверьте характеристики с руководством и уточните применимость прибора у специалиста.</p>
+</div></main>
+<script>
+const models={"dal-2": {"name": "Даль-2", "img": "assets/img/dal2_main.png", "pdf": "docs/dal-2/Даль-2_Инструкция_по_применению_и_ТТХ.pdf"}, "dal": {"name": "Даль", "img": "assets/img/dal_main.png", "pdf": "docs/dal/Даль_РЭ_НПЦЭ_422199_001.pdf"}, "iskra": {"name": "Искра", "img": "assets/img/iskra_main.png", "pdf": "docs/iskra/Искра_РЭ.pdf"}, "iva-n-2": {"name": "ИВА-Н-2", "img": "assets/img/ivan2_main.png", "pdf": "docs/iva-n-2/ИВА-Н-2_РЭ.pdf"}, "iva-n-3": {"name": "ИВА-Н-3", "img": "assets/img/ivan3_main.png", "pdf": "docs/iva-n-3/ИВА-Н-3_РЭ.pdf"}, "iva-n": {"name": "ИВА-Н", "img": "assets/img/ivan_main.jpg", "pdf": "docs/iva-n/ИВА-Н_РЭ.pdf"}, "kombi": {"name": "УНН «Комби»", "img": "assets/img/kombi_main.png", "pdf": "docs/kombi/УНН_Комби_РЭ.pdf"}, "puls-n": {"name": "Пульс-Н", "img": "assets/img/puls_n_main.png", "pdf": "docs/puls-n/Пульс-Н_РЭ.pdf"}, "puls-v": {"name": "Пульс-В", "img": "assets/img/puls_v_main.jpg", "pdf": "docs/puls-v/Пульс-В_РЭ.pdf"}, "radius": {"name": "Радиус", "img": "assets/img/radius_main.png", "pdf": "docs/radius/Радиус_Паспорт_РЭ.pdf"}, "sprut": {"name": "Спрут", "img": "assets/img/sprut_main.png", "pdf": "docs/sprut/Спрут_Инструкция_и_комплектации.pdf"}, "vektor": {"name": "Вектор", "img": "assets/img/vektor_photo.png", "pdf": "docs/vektor/Вектор_РЭ.pdf"}};
+const tasks=[
+ ['Определить наличие напряжения','Переносные сигнализаторы ИВА-Н и указатель «Комби»','iva-n','Для какой сети нужен прибор?',[
+ ['ВЛ 6–35 кВ','Бесконтактная сигнализация','iva-n','Базовая модель для воздушных линий 6–35 кВ. Обе модификации сохраняют эти функции. Если нужен и другой тип сети, сравните дополнительные режимы.'],
+ ['Контактная сеть 25 кВ','Железная дорога','iva-n-2','У этой модификации есть дополнительный режим для железнодорожной контактной сети 25 кВ. Он отличает её от остальных моделей ИВА-Н.'],
+ ['ВЛ 110 кВ','Бесконтактная сигнализация','iva-n-3','В руководстве ИВА-Н-3 отдельно описан режим для воздушных линий 110 кВ. Модель также сохраняет функции базового сигнализатора.'],
+ ['Низкое напряжение','Нужен двухполюсный указатель','kombi','Двухполюсный указатель для низкого напряжения. Перед заказом уточните род тока и диапазон напряжения.']]],
+ ['Найти повреждение линии','Поиск замыкания или индикация тока на опоре','vektor','Что требуется на ВЛ 6–35 кВ?',[
+ ['Определить направление поиска','Однофазное замыкание на землю','vektor','Переносной указатель показывает направление к месту однофазного замыкания на землю на воздушной линии.'],
+ ['Зафиксировать ток замыкания','Стационарный сигнализатор на опоре','iskra','«Искра» устанавливается на опоре и сигнализирует о прохождении тока замыкания. Для поиска направления предусмотрен отдельный прибор «Вектор».']]],
+ ['Измерить высоту проводов','Воздушная линия или контактный провод железной дороги','dal','Что нужно измерить?',[
+ ['Высоту подвеса проводов ВЛ','Относительно земли','dal','«Даль» предназначена для ультразвукового измерения высоты проводов воздушной линии относительно земли.'],
+ ['Положение контактного провода','Высота относительно рельсов и боковое смещение','dal-2','Железнодорожное исполнение измеряет высоту контактного провода относительно головок рельсов и его боковое смещение.']]],
+ ['Контролировать напряжение стационарно','Стационарный контроль в сети 6–35 кВ','puls-v','Где будет установлен сигнализатор?',[
+ ['Внутри распределительного устройства','На шинах КРУ или КРУН','puls-v','Внутреннее исполнение для токоведущих шин распределительных устройств 6–35 кВ.'],
+ ['На открытом воздухе','На проводах воздушной линии','puls-n','Наружное исполнение для проводов воздушных линий 6–35 кВ.']]],
+ ['Получить предупреждение о приближении к частям под напряжением','Индивидуальный сигнализатор для защитной каски','radius',null,[
+ ['Касочный сигнализатор','','radius','«Радиус» устанавливается внутри защитной каски и подаёт звуковой сигнал при приближении к частям под напряжением. Сверьте условия применения с руководством.']]],
+ ['Дополнительно укрепить опору ВЛ','Раскрепление опоры перед подъёмом персонала','sprut',null,[
+ ['Раскрепляющий комплект','','sprut','«Спрут» предназначен для дополнительного укрепления опор воздушных линий. Для выбора исполнения уточните тип и характеристики опоры.']]]
+];
+const stage=document.querySelector('#stage');
+let task=null, answer=null;
+function show(focus=true){
+ const direct=task?.[4].length===1;
+ const step=answer?2:task?1:0;
+ const steps=document.querySelector('.progress').children;
+ steps[1].hidden=direct;
+ steps[2].textContent=direct?'2. Результат':'3. Результат';
+ document.querySelectorAll('.progress li').forEach((li,i)=>{
+  li.classList.toggle('done',i<step);
+  if(i===step)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
+ });
+ const options=task?task[4]:tasks;
+ const help='<a href="index.html?quote">Нужна помощь специалиста</a>';
+ let html='';
+ if(!answer){
+  html='<h2 tabindex="-1">'+(task?task[3]:'Какую задачу нужно решить?')+'</h2><div class="options">'+options.map(([title,sub,id],i)=>
+   '<button class="choice" data-pick="'+i+'"><img alt="" src="'+models[id].img+'"><span><b>'+title+'</b><small>'+sub+'</small></span></button>').join('')+'</div>';
+ }else{
+  const [,sub,id,reason]=answer, m=models[id];
+  const iva=id.startsWith('iva-n');
+  html='<div class="result"><img src="'+m.img+'" alt="'+m.name+'"><div><div class="label">По вашему запросу</div><h2 tabindex="-1">'+m.name+'</h2><p>'+reason+'</p>'+
+  (iva?'<p class="note">Сигнализатор не заменяет указатель напряжения.</p>':'')+
+  '<div class="actions"><a class="cta" href="index.html?quote&amp;model='+id+'">Запросить КП</a><a href="products/'+id+'.html">О приборе</a>'+(iva?'<a href="compare-iva.html?model='+id+'">Сравнить ИВА-Н</a>':'')+'<a href="'+m.pdf+'">Руководство · PDF</a></div></div></div>'+
+  '<p class="answers">'+task[0]+(direct?'':' → '+answer[0]+' · '+sub)+'</p>';
+ }
+ stage.innerHTML=html+'<div class="controls">'+(task?'<button class="text" data-back>← Назад</button>':'')+help+(task?'<button class="text" data-reset>Начать заново</button>':'<a href="index.html#vh-catalog">Весь каталог →</a>')+'</div>';
+ if(focus){
+  stage.querySelector('h2').focus({preventScroll:true});
+  document.querySelector('.panel').scrollIntoView({block:'start'});
+ }
+}
+stage.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-reset')){task=null;answer=null}
+ else if(b.hasAttribute('data-back')){if(answer && task[4].length>1)answer=null;else {task=null;answer=null}}
+ else if(!task){task=tasks[b.dataset.pick];if(task[4].length===1)answer=task[4][0]}
+ else answer=task[4][b.dataset.pick];
+ show();
+});
+show(false);
+</script>
+
+<footer class="eb-footer vh-foot" id="vh-contacts">
+  <div class="eb-width">
+    <div class="eb-contact"><div><strong>Связаться с производителем</strong><div>Подбор приборов, цены и сроки поставки для организаций</div></div><a class="eb-order" href="index.html?quote">Запросить КП</a></div>
+    <div class="eb-columns">
+      <div><b>ООО «Электробезопасность-Вятка»</b><a href="contacts.html#contact-info" aria-label="г. Киров, ул. Менделеева, д. 2 — открыть контакты">г. Киров, ул. Менделеева, д. 2</a><a href="docs/ebp_info.pdf" download>Реквизиты · PDF</a></div>
+      <div><a href="tel:+78332321754">+7 (8332) 32-17-54</a><a href="tel:+78332350090">+7 (8332) 35-00-90</a><a href="mailto:ebp@mail.ru">ebp@mail.ru</a></div>
+      <div><a href="index.html#vh-catalog">Продукция</a><a href="picker.html">Подбор оборудования</a><a href="docs.html">Документация</a><a href="uslugi.html">Сервис и поверка</a></div>
+      <div><a href="about.html">О предприятии</a><a href="news.html">Новости и отзывы</a><a href="contacts.html">Контакты</a></div>
+      <div><a href="index.html?order">Как купить</a><a href="faq.html">Вопрос-ответ</a><a href="docs/ebp_catalog.pdf" download>Каталог · PDF</a></div>
+    </div>
+
+  </div>
+</footer></body></html>

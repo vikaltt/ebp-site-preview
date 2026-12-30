@@ -30,7 +30,8 @@
     <h1>Диагностика линий<br>и средства защиты</h1>
     <p>Разрабатываем и выпускаем приборы для поиска повреждений на ВЛ, контроля напряжения и измерения габаритов проводов.</p>
     <div class="vh-row">
-     <button data-go="map" class="vh-btn vh-white vh-visual">Подобрать на схеме <span>↓</span></button>
+     <a class="vh-pick" href="picker.html">Подобрать прибор</a>
+     <button data-go="map" class="vh-btn vh-white vh-visual">Схема применения <span>↓</span></button>
      <button data-go="catalog" class="vh-btn vh-clear">Каталог приборов <span>↓</span></button>
     </div>
    </div>
@@ -607,7 +608,9 @@
  </div>
  <div class="vh-catalog" id="vh-catalog" aria-label="Каталог продукции">
   <div class="vh-title">
-   <h2>Каталог приборов</h2>
+   <div><h2>Каталог приборов</h2>
+    <a class="vh-pick-help" href="picker.html">Не знаете, какой прибор выбрать? →</a>
+   </div>
    <label class="vh-search">
     <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.2"/><path d="M16 16L22 22"/></svg>
     <input type="search" aria-label="Поиск по модели или задаче" placeholder="Модель или задача">
@@ -639,7 +642,7 @@
     <div class="eb-columns">
       <div><b>ООО «Электробезопасность-Вятка»</b><a href="contacts.html#contact-info" aria-label="г. Киров, ул. Менделеева, д. 2 — открыть контакты">г. Киров, ул. Менделеева, д. 2</a><a href="docs/ebp_info.pdf" download>Реквизиты · PDF</a></div>
       <div><a href="tel:+78332321754">+7 (8332) 32-17-54</a><a href="tel:+78332350090">+7 (8332) 35-00-90</a><a href="mailto:ebp@mail.ru">ebp@mail.ru</a></div>
-      <div><a href="index.html#vh-catalog">Продукция</a><a href="docs.html">Документация</a><a href="uslugi.html">Сервис и поверка</a></div>
+      <div><a href="index.html#vh-catalog">Продукция</a><a href="picker.html">Подбор оборудования</a><a href="docs.html">Документация</a><a href="uslugi.html">Сервис и поверка</a></div>
       <div><a href="about.html">О предприятии</a><a href="news.html">Новости и отзывы</a><a href="contacts.html">Контакты</a></div>
       <div><a href="index.html?order">Как купить</a><a href="faq.html">Вопрос-ответ</a><a href="docs/ebp_catalog.pdf" download>Каталог · PDF</a></div>
     </div>
@@ -683,6 +686,13 @@
 #vyatka-home h1{font-size:clamp(28px,4.6cqw,49px)}
 #vyatka-home .vh-pitch p{max-width:450px;font-size:clamp(14px,1.64cqw,17px);color:#d2e4ff;margin:14px 0 21px}
 #vyatka-home .vh-row{gap:10px;flex-wrap:wrap}
+#vyatka-home .vh-pitch .vh-pick{display:inline-flex;justify-content:center;align-items:center;min-height:44px;background:#ff963f;color:#081e46;font:650 14px/1.3 "Segoe UI",Arial,sans-serif;padding:11px 16px;border-radius:6px;text-decoration:none}
+#vyatka-home .vh-pick:hover{background:#ffb575}
+#vyatka-home .vh-title .vh-pick-help{display:inline-block;color:#124fae;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding-block:7px}
+@container(max-width:1010px){
+ #vyatka-home .vh-pitch .vh-row{display:grid;grid-template-columns:1fr 1fr}
+ #vyatka-home:not(.vh-off) .vh-pick{grid-column:1/-1}
+}
 #vyatka-home .vh-hero .vh-focus{display:flex;flex-direction:column;align-items:center;padding-left:3cqw;gap:0;text-align:center}
 #vyatka-home .vh-focus img{width:100%;height:clamp(160px,22.3cqw,244px);object-fit:contain;filter:drop-shadow(0 15px 13px #030e296e);transition:transform .25s}
 #vyatka-home .vh-focus:hover img{transform:translateY(-4px)}
