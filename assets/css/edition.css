@@ -202,3 +202,8 @@ section[id] {scroll-margin-top:calc(var(--header-h) + 12px)}
   .fold .btn {white-space:normal}
   .doc-tools {gap:10px}
 }
+.model-actions .compare-link {
+  display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;
+  border:1px solid #afceff;border-radius:6px;background:#ffffff0d;
+}
+.model-actions .compare-link:hover {background:#ffffff20}
