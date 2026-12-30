@@ -11,8 +11,8 @@
 .eb-meta a {font-size:14px;font-weight:600;color:white}
 .eb-bar {min-height:78px;padding-block:10px;box-sizing:border-box}
 .eb-bar img {display:block;width:126px;filter:brightness(0) invert(1)}
-.eb-nav {font-size:14px;font-weight:600;gap:clamp(14px,2vw,32px)}
-.eb-nav a {padding:10px 0}
+.eb-nav {font-size:14px;font-weight:600;gap:clamp(14px,1.55vw,26px)}
+.eb-nav a {padding:10px 0;white-space:nowrap}
 .eb-menu {display:none}
 .eb-header .eb-order,.eb-footer .eb-order,#vyatka-home .eb-footer .eb-order {
   background:#ff963f;color:#131e31;padding:12px 17px;border-radius:6px;border:0;font:650 14px/1.35 "Segoe UI",Arial,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap
@@ -25,7 +25,7 @@
 .eb-columns>div {display:grid;gap:7px}
 .eb-columns span {color:#c9daf1}
 .eb-columns a {text-decoration:underline;text-underline-offset:3px}
-@media(max-width:950px){
+@media(max-width:1100px){
  .eb-bar {flex-wrap:wrap;gap:12px;min-height:66px}
  .eb-bar img {width:100px}
  .eb-bar .eb-order {margin-left:auto}

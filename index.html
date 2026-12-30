@@ -16,7 +16,7 @@
     <div><button data-setting="on" aria-pressed="true">Вкл</button><button data-setting="off" aria-pressed="false">Выкл</button></div></div><a href="tel:+78332321754">+7 (8332) 32-17-54</a></div></div>
   <div class="eb-width eb-bar">
     <a href="index.html" aria-label="Главная"><img src="assets/img/logo_small.png" alt="Электробезопасность-Вятка"></a>
-    <nav class="eb-nav" id="eb-nav" aria-label="Разделы сайта"><a href="index.html#vh-catalog">Продукция</a><a href="docs.html">Документация</a><a href="uslugi.html">Сервис</a><a href="news.html">Новости</a><a href="index.html?order">Как купить</a><a href="contacts.html">Контакты</a></nav>
+    <nav class="eb-nav" id="eb-nav" aria-label="Разделы сайта"><a href="index.html#vh-catalog">Продукция</a><a href="docs.html">Документация</a><a href="uslugi.html">Сервис</a><a href="news.html">Новости</a><a href="about.html">О предприятии</a><a href="index.html?order">Как купить</a><a href="contacts.html">Контакты</a></nav>
     <button class="eb-order" data-view="quote">Запросить КП</button>
     <button class="eb-menu" data-menu aria-controls="eb-nav" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 5H22 M2 12H22 M2 19H22"/></svg></button>
   </div>
@@ -640,7 +640,7 @@
       <div><b>ООО «Электробезопасность-Вятка»</b><span>Киров, ул. Менделеева, 2, офис 16</span><a href="docs/ebp_info.pdf" download>Реквизиты · PDF</a></div>
       <div><a href="tel:+78332321754">+7 (8332) 32-17-54</a><a href="tel:+78332350090">+7 (8332) 35-00-90</a><a href="mailto:ebp@mail.ru">ebp@mail.ru</a></div>
       <div><a href="index.html#vh-catalog">Продукция</a><a href="docs.html">Документация</a><a href="uslugi.html">Сервис и поверка</a></div>
-      <div><a href="index.html?about">О компании</a><a href="news.html">Новости и отзывы</a><a href="contacts.html">Контакты</a></div>
+      <div><a href="about.html">О предприятии</a><a href="news.html">Новости и отзывы</a><a href="contacts.html">Контакты</a></div>
       <div><a href="index.html?order">Как купить</a><a href="faq.html">Вопрос-ответ</a><a href="docs/ebp_catalog.pdf" download>Каталог · PDF</a></div>
     </div>
     <div id="vh-footslot" class="vh-slot" hidden></div>
@@ -1869,7 +1869,6 @@ async function copyQuote(panel){
  }
 }
 const views={
- about:'<h3>О компании</h3><p>ООО «Электробезопасность-Вятка» входит в группу предприятий «Электробезопасность». В Кирове мы разрабатываем, производим и обслуживаем приборы для электросетевых, промышленных и транспортных предприятий.</p>'+action('go','trials','Опыт эксплуатации ↓'),
  docs:'<h3>Документация по моделям</h3><p><a href="docs.html">Все документы</a> · <a href="docs/ebp_catalog.pdf" download>Скачать каталог PDF</a></p>'+catalog.map(([id])=>action('doc',id,'<b>'+devices[id][0]+'</b><span>'+devices[id][1]+' →</span>','vh-docrow')).join(''),
  contacts:'<h3>Контакты производителя</h3><p>ООО «Электробезопасность-Вятка»<br>Киров, ул. Менделеева, 2, офис 16</p><p>+7 (8332) 32-17-54 &nbsp; · &nbsp; +7 (8332) 35-00-90<br><a href="mailto:ebp@mail.ru">ebp@mail.ru</a></p><a href="contacts.html">Все контакты →</a>',
  service:'<h3>Ремонт и поверка</h3><p>Для согласования ремонта сообщите модель, серийный номер и опишите неисправность. Перед отправкой свяжитесь с нами по телефону +7 (8332) 35-00-90 или по почте ebp@mail.ru.</p><p>Для «Дали» доступна поверка, для «Дали-2» — калибровка по договорённости.</p><a href="uslugi.html">Условия обслуживания →</a>',
@@ -1934,7 +1933,7 @@ if(zones.has(model)&&request.has('map')){
 if(request.has('order'))put(target('headslot'),views.order+'<p><a href="faq.html">Вопрос-ответ →</a></p>')
 if(location.hash==='#catalog' || location.hash.startsWith('#card-')) document.getElementById('vh-catalog').scrollIntoView()
 if(location.hash==='#safety-map') document.getElementById('vh-map').scrollIntoView()
-if(request.has('about') || location.hash==='#about')put(target('headslot'),views.about)
+if(request.has('about') || location.hash==='#about')location.replace('about.html')
 navigation.addEventListener('click',()=>showMenu(false))
 document.addEventListener('keydown',e=>{if(e.key==='Escape')showMenu(false)})
 if(request.has('quote'))put(target('headslot'),quote(zones.has(model)?model:undefined))
