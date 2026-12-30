@@ -48,4 +48,4 @@
  .eb-columns {grid-template-columns:1fr 1fr;gap:20px 12px}
  .eb-columns>div {gap:10px}
 }
-@media print {.eb-header,.eb-footer,#preview-versions {display:none}}
+@media print {.eb-header,.eb-footer {display:none}}
